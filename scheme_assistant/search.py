@@ -107,28 +107,34 @@ class Index:
         self.of = {i: np.array([k for k, p in enumerate(self.passages) if i in p["schemes"]]) for i in self.ids}
         self.ex_of = {i: np.flatnonzero(self.labels[:int(z["written"])] == str(i)) for i in self.ids}
 
+    def fixed_refusal(self, question: str) -> dict | None:
+        """Refusals that no model and no likeness may overrule: private numbers and schemes on hold."""
+        if _LONG_NUMBER.search(question):
+            return self.refusal("private_data")
+        for key, h in self.on_hold.items():
+            if any(n in question.lower() for n in h["names"]):
+                return self.refusal(key)
+        return None
+
     def route(self, question: str, qv: np.ndarray) -> dict | None:
         """A refusal, or None if the question should be answered."""
-        if _LONG_NUMBER.search(question):
-            return self._refusal("private_data")
-        if _STATES.search(question):
+        if not _LONG_NUMBER.search(question) and _STATES.search(question):
             return {"status": "not_covered", "reason": "other_state", **OTHER_STATE}
-        for key, h in self.on_hold.items():  # named outright: never leave this to similarity
-            if any(n in question.lower() for n in h["names"]):
-                return self._refusal(key)
+        if fixed := self.fixed_refusal(question):
+            return fixed
         # Compare the three closest examples on each side; one odd neighbour should not decide.
         sims = self.centred @ self._centre(qv)
         top = lambda mask: np.sort(sims[mask])[-3:].mean()  # noqa: E731
         if top(self.is_refusal) <= top(~self.is_refusal):
             return None
-        return self._refusal(self.labels[int(np.argmax(np.where(self.is_refusal, sims, -np.inf)))])
+        return self.refusal(self.labels[int(np.argmax(np.where(self.is_refusal, sims, -np.inf)))])
 
     def _centre(self, v: np.ndarray) -> np.ndarray:
         """This model puts all texts close together; removing the mean spreads them out."""
         v = v - self.mean
         return v / np.linalg.norm(v, axis=-1, keepdims=True)
 
-    def _refusal(self, key: str) -> dict:
+    def refusal(self, key: str) -> dict:
         g = self.refusals[key]
         if key in self.on_hold:
             h = self.on_hold[key]
@@ -162,12 +168,25 @@ class Index:
         lift = np.array([max(scheme[pos[i]] for i in p["schemes"]) for p in self.passages])
         return [self.ids[k] for k in np.argsort(-scheme, kind="stable")], list(np.argsort(-(passage + SCHEME_WEIGHT * lift), kind="stable"))
 
-    def search(self, question: str, limit: int = 5) -> dict:
+    def rank_schemes(self, question: str) -> list[int]:
+        return self.rank(question, embed([question], "query")[0])[0]
+
+    def search(self, question: str, limit: int = 5, scheme_ids: list[int] | None = None) -> dict:
+        """With scheme_ids, only those schemes are searched, and the caller has already judged the topic."""
         qv = embed([question], "query")[0]
-        refusal = self.route(question, qv)
+        refusal = self.fixed_refusal(question) if scheme_ids else self.route(question, qv)
         if refusal:
             return refusal
         schemes, order = self.rank(question, qv)
+        if scheme_ids:
+            schemes = [i for i in dict.fromkeys(scheme_ids) if i in self.schemes]
+            # The first scheme gets most of the room; the others share the rest.
+            rest = limit // 3 // max(1, len(schemes) - 1) if len(schemes) > 1 else 0
+            picked: list[int] = []
+            for n, i in enumerate(schemes):
+                own = [k for k in order if i in self.passages[k]["schemes"] and k not in picked]
+                picked += own[:rest if n else limit - rest * (len(schemes) - 1)]
+            order = picked
         return {
             "status": "answer",
             "named": named(question),
