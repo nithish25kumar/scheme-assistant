@@ -172,6 +172,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
           S(SUK, "not attained the age of ten years")),
         C("The family has fewer than two accounts (twins and triplets can be an exception)", ("sukanya_accounts_in_family",),
           lambda v: v < 2, S(SUK, "maximum of two girl children")),
+        no("daughter_already_has_account", "The girl has no Sukanya account yet", S(SUK, "Every account holder shall have a single account"), confirm_only=True),
     ),
     10: (
         one_of("course", {"class_8"}, "In Class 8, when the selection test is held", S(NMMS, "selection test conducted during class VIII")),
@@ -187,6 +188,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
         one_of("course", {"class_11_12", "iti", "diploma", "degree_3_year", "professional_degree", "postgraduate", "phd"},
                "In a recognised course after Class 10", S(SC, "recognized post-matriculation or post")),
         at_most("annual_family_income", 250_000, "Parents' income of Rs 2.5 lakh a year or less", S(SC, "does not exceed Rs. 2,50,000")),
+        no("repeats_same_stage", "Not a second course at the same stage, such as B.Com after B.A.", S(SC, "studying in the same stage of education in a different subject"), confirm_only=True),
         no("management_quota_seat", "Seat not from management quota, NRI quota or spot admission", S(SC, "management quota"), confirm_only=True),
         no("keeps_other_scholarship", "Not keeping another scholarship along with this one", S(SC, "will not hold any other scholarship"), confirm_only=True),
     ),
@@ -195,6 +197,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
         between("age", 18, 40, "Age 18 to 40 when joining", S(APY, "age group of 18 to 40 years")),
         yes("has_bank_account", "Has a bank account", S(APY, "bank account holders")),
         no("pays_tax_self", "Not an income tax payer", S(APY, "who are not income tax payers")),
+        no("has_apy_account", "Has no Atal Pension account yet", S("13-apy-dfs-faq.txt", "A subscriber can open only one APY account"), confirm_only=True),
     ),
     14: (
         between("age", 18, 50, "Age 18 to 50 when joining", S(INS, "aged 18–50 years")),

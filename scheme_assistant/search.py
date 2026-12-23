@@ -59,9 +59,9 @@ _ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
 # Words that belong to one scheme without being its name. They count only when no scheme is named.
 _TOPICS = {
     26: r"\bmaternity (?:scheme|benefit|money|assistance|help)|மகப்பேறு (?:உதவி|நிதி|திட்ட)", 25: r"\b50,?000 (?:fixed )?deposit|50,?000 வைப்பு",
-    2: r"\bfarmers?'?s? pension\b|\bpension (?:scheme )?for farmers\b|விவசாயி\S* ?ஓய்வூதிய", 14: r"\b436\b", 15: r"\b20 ?(?:rupees?|rs)\b.{0,20}\b(?:insurance|cover)|\brs\.? ?20\b.{0,20}\b(?:insurance|cover)|20 ரூபாய்.{0,15}காப்பீ",
-    12: r"\bvandana card\b", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
-    19: r"\bunmarried (?:\w+ )?women\b|திருமண(?:மாகாத|ம் ஆகாத)", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
+    2: r"\bfarmers?\b.{0,40}\b(?:3,?000|old age)\b|\bfarmers?'?s? pension\b|\bpension (?:scheme )?for farmers\b|விவசாயி\S* ?ஓய்வூதிய", 14: r"\b436\b", 15: r"\b20 ?(?:rupees?|rs)\b.{0,20}\b(?:insurance|cover)|\brs\.? ?20\b.{0,20}\b(?:insurance|cover)|20 ரூபாய்.{0,15}காப்பீ",
+    8: r"\bfree gas\b|\bgas connection\b|இலவச(?:க்)? ?(?:கேஸ்|எரிவாயு|சிலிண்டர்)|கேஸ் இணைப்பு", 12: r"\bvandana card\b|\b(?:rs\.? ?)?5 lakhs? (?:\w+ )?(?:card|treatment|cover)\b|5 லட்ச\S* (?:\S+ )?(?:அட்டை|சிகிச்சை)", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
+    19: r"\bunmarried (?:\w+ )?women\b|திருமண(?:மாகாத|ம் ஆகாத)", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|\b(?:pension|monthly|money)\b.{0,30}\b(?:disabled|handicapped)\b|ஊனமுற்ற\S*.{0,20}(?:பணம்|உதவி|ஓய்வூதிய)|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
     11: r"^(?!.*\b(?:bc|mbc|dnc|backward)\b).*?\bpost[- ]?matric|\bsc (?:post[- ]?matric|scholarship)|\b(?:sc|dalit|adi dravidar|scheduled caste)\b.{0,60}\b(?:scholarship|fees?|students?|allowance)\b|\bscholarship\b.{0,40}\b(?:sc|dalit|scheduled caste)\b|(?:ஆதி ?திராவிட|பட்டியல் (?:இன|சாதி|வகுப்)|(?<!பி\.)(?<!பி)(?<!எம்\.)(?<!எம்)(?<!பி\. )எஸ்\.?சி)\S*.{0,40}(?:உதவித்தொகை|மாணவ|கட்டண)",
     24: r"(?<![\u0b80-\u0bff.])பி\.?சி (?:மாணவ|பசங்க)|\b(?:backward class\w*|bc|mbc|dnc|denotified)\b.{0,60}\b(?:scholarship|fees?|students?)\b|\bscholarship\b.{0,40}\b(?:backward|bc|mbc|dnc)\b|பிற்படுத்தப்பட்ட|சீர்மரபின",
     3: r"\bcrop insurance|பயிர்க் ?காப்பீ|பயிர் ?காப்பீ|பயிருக்கு(?:க்)? ?காப்பீ", 4: r"\b(?:drip|sprinkler|micro irrigation)\b|சொட்டு ?நீர்|தெளிப்பு ?நீர்",

@@ -47,6 +47,7 @@ class Profile(BaseModel):
     family_public_office: bool | None = _f("A family member holds or held a constitutional post, or was a minister, MP, MLA, mayor or district panchayat chair", "குடும்பத்தில் யாராவது அமைச்சர், எம்.பி., எம்.எல்.ஏ., மேயர் போன்ற பதவியில் இருந்தார்களா?")
     family_registered_professional: bool | None = _f("A family member practises as a registered doctor, engineer, lawyer, chartered accountant or architect", "குடும்பத்தில் யாராவது பதிவு பெற்ற மருத்துவர், பொறியாளர், வழக்கறிஞர், கணக்காயர், கட்டடக் கலைஞராகத் தொழில் செய்கிறார்களா?")
     non_resident_indian: bool | None = _f("Is a Non Resident Indian (NRI)", "வெளிநாடு வாழ் இந்தியரா (NRI)?")
+    has_apy_account: bool | None = _f("Already has an Atal Pension Yojana account", "ஏற்கெனவே அடல் ஓய்வூதியக் கணக்கு உள்ளதா?")
     in_other_pension_scheme: bool | None = _f("Already in NPS, ESIC, EPFO, PM-SYM or PM-LVM", "NPS, ESIC, EPFO, PM-SYM போன்ற வேறு ஓய்வூதியத் திட்டத்தில் உள்ளீர்களா?")
 
     # Work
@@ -73,6 +74,7 @@ class Profile(BaseModel):
     daughters: int | None = _f("Number of daughters", "எத்தனை பெண் குழந்தைகள்?", ge=0)
     sons: int | None = _f("Number of sons", "எத்தனை ஆண் குழந்தைகள்?", ge=0)
     youngest_daughter_age: int | None = _f("Age of the daughter concerned (the youngest), in completed years", "(இளைய) மகளின் வயது என்ன?", ge=0)
+    daughter_already_has_account: bool | None = _f("This girl already has a Sukanya account", "இந்த மகளுக்கு ஏற்கெனவே செல்வமகள் கணக்கு உள்ளதா?")
     sukanya_accounts_in_family: int | None = _f("Sukanya Samriddhi accounts the family already has", "குடும்பத்தில் ஏற்கெனவே எத்தனை செல்வமகள் கணக்குகள் உள்ளன?", ge=0)
     parent_sterilised_before_49: bool | None = _f("Either parent was sterilised before the age of 49", "பெற்றோரில் ஒருவர் 49 வயதுக்கு முன் குடும்பக் கட்டுப்பாடு அறுவை சிகிச்சை செய்துள்ளாரா?")
     tn_domicile_10_years: bool | None = _f("Parents or grandparents have lived in Tamil Nadu for 10 years", "பெற்றோர் அல்லது தாத்தா பாட்டி 10 ஆண்டுகளாகத் தமிழ்நாட்டில் வசிக்கிறார்களா?")
@@ -87,6 +89,7 @@ class Profile(BaseModel):
     recognised_tn_college: bool | None = _f("College or institute is recognised and in Tamil Nadu", "தமிழ்நாட்டில் உள்ள அங்கீகரிக்கப்பட்ட கல்லூரியா?")
     first_higher_course: bool | None = _f("This is the first course after school", "பள்ளிக்குப் பிறகு இது முதல் படிப்பா?")
     management_quota_seat: bool | None = _f("The seat came through management quota, NRI quota or spot admission", "நிர்வாக ஒதுக்கீட்டில் (management quota) இடம் கிடைத்ததா?")
+    repeats_same_stage: bool | None = _f("Already finished another course at the same stage, such as B.Com after B.A.", "இதே நிலைப் படிப்பை (பி.ஏ. முடித்து பி.காம். போல) ஏற்கெனவே முடித்தவரா?")
     keeps_other_scholarship: bool | None = _f("Holds another scholarship and wants to keep it too", "வேறு கல்வி உதவித்தொகையும் பெறுகிறீர்களா?")
     distance_course: bool | None = _f("Distance or correspondence course", "தொலைதூரக் கல்வியா?")
 

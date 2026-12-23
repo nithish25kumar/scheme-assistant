@@ -23,7 +23,7 @@ _NOT_A_TRADE = r"\bfood delivery\b|\bdelivery (?:boy|agent|partner|man|company)\
                r"(?:grocery|provision|tea|mobile|vegetable|stationery|medical|clothes?) (?:shop|stall|store|vendor|seller|repair))\b|\bdrive an? (?:auto|taxi|cab|lorry|van)\b|" \
                r"ஆட்டோ ஓட்ட|டாக்ஸி ஓட்ட|வேன் ஓட்ட|லாரி ஓட்ட|ஓட்டுநர்|மளிகை|டீ ?கடை|தேநீர்க் ?கடை|எலக்ட்ரீஷியன்|பிளம்பர்|பெயிண்டர்|மெக்கானிக்|காய்கறி (?:கடை|விற்)|செக்யூரிட்டி"
 _MORE_TRADES = r"\b(?:tailoring|stitch(?:es|ing)? (?:clothes|blouses|dresses)|(?:make|makes|making) (?:clay |mud |earthen )?(?:pots|idols|dolls|toys|garlands|baskets|mats|brooms|boats|locks|gold jewell?ery|jewell?ery|shoes|slippers|chappals|fishing nets)|" \
-               r"pottery|carpentry|masonry|bricklayer|weav\w+ (?:baskets?|mats?)|cut(?:s|ting)? hair|(?:hair )?salon|laundry|wash(?:es|ing)? clothes|(?:tie|ties|string|strings) (?:flowers|garlands)|" \
+               r"pottery|carpentry|masonry|bricklayer|weav\w+ (?:baskets?|mats?)|cut(?:s|ting)? hair|(?:hair )?salon|laundry|wash(?:es|ing)? clothes|(?:tie|ties|string|strings|stringing|tying) (?:\w+ )?(?:flowers|garlands)|" \
                r"stone (?:carver|carving|breaker|breaking)|sculptor|goldsmith|blacksmith|cobbler|mend(?:s|ing)? shoes|basket ?maker|coir weaver)\b|" \
                r"துணி தை|தையல்|பானை|மண்பாண்ட|மர ?வேலை|தச்சு|ஆசாரி|பொற்கொல்ல|நகை செய்|பூ ?மாலை|பூக் ?கட்ட|பாய் (?:பின்ன|முடை)|கூடை (?:பின்ன|முடை)|முடி ?(?:திருத்|வெட்ட)|சலூன்|சலவை|" \
                r"பொம்மை செய்|வலை பின்ன|படகு செய்|சிலை செய்|சிற்ப|கல் ?உடைக்க|இரும்புப் ?பட்டறை|கொல்லுப் ?பட்டறை|கொத்தன|கொத்து வேலை|மேஸ்திரி"
@@ -70,7 +70,7 @@ def add_details(clauses: list[Clause], text: str, told_text: str, f: dict, money
     _other_work(f, whole)
     _children(clauses, whole, text, f, today)
     _study(clauses, whole, f)
-    _support(clauses, whole, f, money)
+    _support(clauses, whole, text, f, money)
 
     if re.search(r"\bno\b[^.?]{0,60}\b(?:epf|esi|nps|pf)\b|\bnot (?:in|a member of|covered by)\b[^.?]{0,40}\b(?:epf|esi|nps|pf)\b", text, re.I):
         f["in_other_pension_scheme"] = False
@@ -78,6 +78,9 @@ def add_details(clauses: list[Clause], text: str, told_text: str, f: dict, money
         put("in_other_pension_scheme", False)
     if "age" not in f:
         for c in clauses:
+            if m := re.fullmatch(r"\s*(?:just |only |now )?([1-9]\d)\s*", c.text):  # "never married, 57"
+                f["age"] = int(m[1])
+                break
             if m := c.has(r"\b(?:i have|i've|has|have|i) (?:just )?(?:completed|crossed|turned|finished) (\d\d)\b(?!\s*(?:years? of|%|acres|months))|(?:எனக்கு|அப்பாவுக்கு|அம்மாவுக்கு|தாத்தாவுக்கு|பாட்டிக்கு|கணவருக்கு|மனைவிக்கு) (\d\d)(?:\s*(?:ஆகி|முடிந்|தாண்டி|ஆகிறது)|\s*$)"):
                 f["age"] = int(m[1] or m[2])
                 break
@@ -91,6 +94,18 @@ def add_details(clauses: list[Clause], text: str, told_text: str, f: dict, money
             f["annual_family_income"] = v * 12 if monthly else v
             if f.pop("own_annual_income", None) is not None and f.get("unemployed") is False:
                 f.pop("unemployed")
+    if "gender" not in f:
+        if context(r"\b(?:can|could|will|would|is|for|does|should) my (?:wife|mother|mom|mum|sister|grandmother|grandma|mother-in-law)\b|(?:அக்கா|தங்கை|அம்மா|மனைவி|பாட்டி|மாமியார)[\u0b80-\u0bff]*க்கு"):
+            put("gender", "female")
+        elif context(r"\b(?:can|could|will|would|is|for|does|should) my (?:father|dad|brother|grandfather|grandpa|father-in-law)\b|(?:தம்பி|அண்ண|அப்பா|தாத்தா|மாமனார)[\u0b80-\u0bff]*க்கு"):
+            put("gender", "male")
+    if context(r"\balready (?:have|has|opened|got|in|joined|a member of) (?:an? |one |my )?(?:apy|atal)|\b(?:apy|atal pension) (?:account )?already\b|ஏற்கெனவே (?:ஒரு |1 )?அடல்|அடல்[^.?]{0,30}ஏற்கெனவே[^.?]{0,20}(?:உள்ள|சேர்ந்|இருக்)"):
+        put("has_apy_account", True)
+    if context(r"\b(?:she|my (?:only )?daughter|this girl) already has (?:an? |one )?(?:\w+ )?(?:sukanya|account)|\balready (?:opened|have) (?:an? |one )?(?:sukanya )?(?:account )?(?:for|in the name of) (?:her|my (?:only )?daughter)\b") and not context(r"\b(?:elder|older|first|other|second) (?:daughter|girl|one)"):
+        put("daughter_already_has_account", True)
+    for level in (r"b\.? ?(?:a|sc|com)|bca|bba|பி\.? ?(?:ஏ|எஸ்\.? ?சி|காம்)|ba|bsc|bcom", r"m\.? ?(?:a|sc|com)|mba|mca|எம்\.? ?(?:ஏ|எஸ்\.? ?சி|காம்)", r"diploma|டிப்ளமோ", r"iti|ஐடிஐ"):
+        if len(re.findall(rf"(?<![\w.])(?:{level})(?![\w])", whole, re.I)) > 1 and told(r"\b(?:finished|completed|did|have|passed|after)\b|முடித்|படித்து|பிறகு"):
+            put("repeats_same_stage", True)
     if context(r"\bNRI\b(?! quota)|\bnon[- ]resident indian|வெளிநாடு வாழ்"):
         put("non_resident_indian", not told(r"\bnot an? nri\b"))
     if told(r"\b(?:management|nri) quota\b|\bspot admission|நிர்வாக ஒதுக்கீ|மேனேஜ்மென்ட்"):
@@ -99,6 +114,8 @@ def add_details(clauses: list[Clause], text: str, told_text: str, f: dict, money
         put("keeps_other_scholarship", True)
     if any(c.has(r"\bpiped gas\b|\bpng\b|\bgas pipeline\b|குழாய் ?(?:எரிவாயு|கேஸ்)|பைப் ?கேஸ்") for c in clauses):
         put("household_has_piped_gas", not any(c.negative and c.has(r"\bpiped|\bpng|குழாய்|பைப்") for c in clauses))
+    if told(r"\b(?:cannot|can't|can not|unable to|not able to) work\b|வேலைக்கு(?:ப்)? ?போக (?:முடிய|இயல)|வேலை செய்ய முடிய"):
+        put("unemployed", True)
     if f.get("youngest_daughter_age", 0) >= 13 and "daughters" not in f:
         put("age", f["youngest_daughter_age"])  # she is the one who would apply
     if f.get("course") and "annual_family_income" not in f and "own_annual_income" not in f \
@@ -141,7 +158,7 @@ def _land(clauses, whole, text, f, today) -> None:
     put = f.setdefault
     land = r"\bland\b|\bacres?\b|\bfields?\b|\bpatta\b|\bfarm\b|நில|ஏக்கர்|வயல்|பட்டா"
     for c in clauses:
-        if c.has(r"\b(?:father|mother|husband|wife|grandfather|grandmother|brother|uncle|son|parents?)(?:'s|s'|-in-law's)? name|(?:அப்பா|தந்தை|அம்மா|தாத்தா|கணவர்|கணவன்|மனைவி|அண்ணன்|தம்பி|மாமனார்|பெற்றோர்)\S*\s+(?:பெயரில்|பேரில்)") \
+        if c.has(r"\b(?:father|dad|mother|mom|mum|husband|wife|grandfather|grandpa|grandmother|brother|uncle|son|parents?)(?:'s|s'|-in-law's)? name|(?:அப்பா|தந்தை|அம்மா|தாத்தா|கணவர்|கணவன்|மனைவி|அண்ணன்|தம்பி|மாமனார்|பெற்றோர்)\S*\s+(?:பெயரில்|பேரில்)") \
                 and re.search(land, whole, re.I) and not c.negative and not re.search(r"\bmy own name|came to my name|என் பெயருக்கு|என் பெயரில்", whole, re.I):
             f["owns_farmland"] = False
         if c.has(r"\bnotified\b|அறிவிக்கப்ப") and c.has(r"\bcrop|\bvillage|\barea|பயிர|ஊர|பகுதி|கிராம"):
@@ -154,7 +171,7 @@ def _land(clauses, whole, text, f, today) -> None:
                 put("has_water_source_with_pump", False)
             elif c.has(r"\bpump|\bmotor\b|\bbore|\btube|மோட்டார|பம்ப|போர்வெல்|ஆழ்துளை") and not c.has(r"\b(?:want|need|buy)\b|வேண்டும்"):
                 put("has_water_source_with_pump", True)
-        if c.mine and not c.negative and (c.has(r"\b(?:i|we|and) (?:grow|raise|plant|sow|planted|sowed|farm)\b|\bgrowing\b|\bcultivat|\b(?:planted|sowed|sown)\b|சாகுபடி|பயிர் ?(?:செய்|வை|போட்)|பயிரிட்")):
+        if c.mine and not c.negative and (c.has(r"(?:\b(?:i|we|and) |^\s*)(?:grow|raise|plant|sow|planted|sowed|farm)\b|\bgrowing\b|\bcultivat|\b(?:planted|sowed|sown)\b|சாகுபடி|பயிர் ?(?:செய்|வை|போட்)|பயிரிட்")):
             put("farms_land", True)
         if c.mine and not c.negative and c.has(r"\bcoolie\b[^,]*\b(?:farm|field|agri)|\b(?:farm|field|agricultur\w+) (?:work|labou?r|coolie|wages)\b|\bwork\w* (?:for (?:daily )?wages )?(?:on|in) (?:other|others'?|other people's|someone(?: else)?'s) (?:\w+ )?(?:farms?|fields?|lands?)|"
                                             r"விவசாயக் ?கூலி|வயல் ?வேலை|வயல\S* .{0,12}கூலி|கூலி .{0,12}வயல|(?:மற்றவர்|பிறர்|அடுத்தவர்)\S* (?:நில|வயல்|தோட்ட)\S* .*வேலை|விவசாய வேலை"):
@@ -258,7 +275,7 @@ def _work(clauses, whole, f, today) -> None:
                 put("traditional_trade", True)
             elif c.has(_NOT_A_TRADE):
                 put("traditional_trade", False)
-            if c.has(r"\bwork(?:ing)? for myself\b|\bon my own\b|\b(?:my|own|run|runs|have|with) (?:an? |my )?(?:\w+ ){0,3}(?:shop|business|workshop|stall|salon|small unit)\b|\bfrom (?:my )?home\b|\bfreelanc|\bunorgani[sz]ed\b|"
+            if c.has(r"\bwork(?:ing)? for myself\b|\bon my own\b|\b(?:my|own|run|runs|have|with) (?:an? |my )?(?:\w+ ){0,3}(?:shop|business|workshop|stall|salon|small unit)\b|\b(?:from|at) (?:my )?home\b|\bmy own (?:small |little )?work\b|\bfreelanc|\bunorgani[sz]ed\b|"
                      r"சுயமாக|சொந்தமாக(?:த்|க்)? ?(?:தொழில்|கடை|வேலை|தைய|செய்)|கடை (?:வைத்|நடத்)|பட்டறை (?:வைத்|நடத்)|வீட்டிலிருந்தே|அமைப்பு ?சாரா"):
                 put("self_employed", True)
             if c.has(r"\b(?:work|works|working|employed|job) (?:in|at|for|with) an? (?:\w+ )*(?:company|factory|firm|mill|office|shop|bank)|\bsalaried\b|(?:நிறுவனத்தில்|தொழிற்சாலையில்|கம்பெனியில்|மில்லில்)"):
@@ -363,6 +380,8 @@ def _children(clauses, whole, text, f, today) -> None:
         if m := re.search(rf"\btwin (?:girls|daughters)\b.{{0,20}}?{N}", whole, re.I):
             f["youngest_daughter_age"] = int(float(m[1]))
             f.pop("age", None)
+        if m := re.search(rf"(?:சின்னவ|இளையவ|சிறியவ)[{T}]*க்கு\s*(?:வயது\s*)?(\d+)", whole):
+            f["youngest_daughter_age"] = int(m[1])
         if ages:
             f["youngest_daughter_age"] = int(min(float(ages[1]), float(ages[2])))
         if "youngest_daughter_age" not in f and (m := re.search(r"(?:daughter|girl)[^,]*\bborn in (20\d\d)|(20\d\d)-?(?:ல்|இல்) பிறந்த (?:மகள்|பெண்)", whole, re.I)):
@@ -428,9 +447,14 @@ def _study(clauses, whole, f) -> None:
             put("distance_course", False)
         if c.has(r"\bcorrespondence\b|\bdistance\b[^,]*\b(?:education|course|mode|learning|university)|\bby distance\b|அஞ்சல் ?வழி|தொலை(?:தூர|நிலை)"):
             put("distance_course", not c.negative)
+    # "Private to Class 8, then government": it counts only for a Right to Education seat, so the app has to ask.
+    if f.get("school_6_to_12") == "private" and re.search(r"(?:\bto|\btill|\buntil|\bup to) (?:class )?8|8-ம் வகுப்பு வரை", whole, re.I) and re.search(r"\b(?:government|govt)\b|அரசு", whole, re.I):
+        del f["school_6_to_12"]
+    if f.get("course") in ("diploma", "degree_3_year", "professional_degree", "postgraduate", "phd") and "institution" in f and not re.search(r"\bcolleges?\b|\buniversity\b|\bpolytechnic\b|\binstitut|\biti\b|கல்லூரி|பல்கலை|பாலிடெக்னிக்|நிறுவன", whole, re.I):
+        del f["institution"]  # that was the school, not the college
     # Class 11 and 12 in a private school break the years in a government school.
     past = [c for c in clauses if c.has(r"\bstudied\b|\bschool(?:ing|ed)?\b|\bclass(?:es)?\b|படித்|வகுப்") and not c.has(r"\bcollege\b|கல்லூரி")]
-    if "school_6_to_12" not in f and any(c.has(r"\bprivate\b|தனியார்") and c.has(r"\b(?:11|12|9|10|6|7|8)(?:th)?\b") for c in past) and any(c.has(r"\b(?:government|govt)\b|அரசு") for c in past):
+    if "school_6_to_12" not in f and any(c.has(r"\bprivate\b|தனியார்") and c.has(r"\b(?:11|12|9|10|6|7)(?:th)?\b") for c in past) and any(c.has(r"\b(?:government|govt)\b|அரசு") for c in past):
         f["school_6_to_12"] = "private"
     if f.get("course") == "iti" and "school_6_to_12" not in f and any(c.has(r"\b(?:government|govt) (?:\w+ )?school|அரசு(?:ப்)? ?(?:\S+ )?பள்ளி") and c.has(r"\b(?:8|9|10)(?:th)?\b|(?:8|9|10)-ம்") for c in clauses):
         f["school_6_to_12"] = "government"
@@ -455,7 +479,7 @@ def _study(clauses, whole, f) -> None:
         f["institution"] = "government"
 
 
-def _support(clauses, whole, f, money) -> None:
+def _support(clauses, whole, text, f, money) -> None:
     put = f.setdefault
     for c in clauses:
         if c.has(r"\b(?:no one|nobody|no family|no relatives?|none)\b[^,]*\b(?:support|look after|care|help|depend|with me)|\bno (?:family |other )?(?:support|income|means)\b|\bwithout (?:any )?(?:support|income|help)\b|\bdestitute\b|\borphan|"
@@ -469,7 +493,7 @@ def _support(clauses, whole, f, money) -> None:
         own = r"\b(?:house|home|plot|site|building|flat|property|assets?|land)\b|வீடு|வீட்டு|மனை|நில|சொத்து|கட்டட"
         if c.has(own):
             free = c.has(r"\bfree (?:government )?house|\bgiven by the government|\bgovernment gave|இலவச|அரசு (?:கொடுத்த|தந்த|வழங்கிய)")
-            worth = c.has(r"\b(?:worth|value[ds]?|costs?|assets?|property)\b|மதிப்பு|பெறுமான|சொத்து")
+            worth = c.has(r"\b(?:worth|value[ds]?|costs?|assets?|property)\b|மதிப்பு|பெறுமான|சொத்து|(?:லட்சத்துக்கு|ஆயிரத்துக்கு|ரூபாய்க்கு)")
             if worth and not free and (v := money(re.sub(rf"{N}\s*(?:acres?|cents?|ஏக்கர்|சென்ட்|years?|வயது)\S*", " ", c.text, flags=re.I))) and v >= 1000:
                 put("fixed_assets", v)
             elif c.negative and c.has(r"\bno (?:\w+ )?(?:property|assets?|house)\b|\b(?:not|n't) (?:own|have) (?:any(?:thing)?|a house)|சொத்து\S*\s*(?:எதுவும் |எதுவுமே |ஒன்றும் |ஏதும் )?(?:இல்ல|கிடையாது)"):
@@ -487,8 +511,8 @@ def _support(clauses, whole, f, money) -> None:
             f["marital_status"], f["gender"] = "widowed", "male"
         elif c.has(r"\bhusband (?:has |had )?(?:walked out|ran away|went away|left|abandon|desert|gone)|\b(?:i am|i'm|been|got|living) separated|\bseparated from my husband|கணவ\S* (?:\S+ )?(?:பிரிந்து|கைவிட்|விட்டுவிட்டு|விட்டுப்|ஓடி)") and not c.negative:
             put("marital_status", "deserted")
-            f.setdefault("gender", "female")
-        if c.has(rf"{N}\s*(?:%|percent|per cent|சதவீத|சதவிகித)") and "disability_percent" not in f and re.search(r"\bdisab|\bhandicap|\bblind|\bdeaf|\bpolio|ஊன|மாற்றுத் ?திறன|பார்வை|செவித்", whole, re.I) and not c.has(r"\b(?:class|marks?|scored)\b|மதிப்பெண்|வகுப்"):
+            f["gender"] = "female"
+        if c.has(rf"{N}\s*(?:%|percent|per cent|சதவீத|சதவிகித)") and "disability_percent" not in f and re.search(r"\bdisab|\bhandicap|\bblind|\bdeaf|\bpolio|ஊன|மாற்றுத் ?திறன|பார்வை|செவித்", text, re.I) and not c.has(r"\b(?:class|marks?|scored)\b|மதிப்பெண்|வகுப்"):
             f["disability_percent"] = int(float(c.has(rf"{N}\s*(?:%|percent|per cent|சதவீத|சதவிகித)")[1]))
     if f.get("marital_status") == "deserted" and "years_deserted" not in f:
         spans = re.findall(rf"{N}\s*(?:years?(?![- ]old)|வருட|ஆண்டு)", whole, re.I)
@@ -535,13 +559,19 @@ def _wedding(clauses, whole, text, f, money, today) -> None:
     elif re.search(r"\b(?:getting|will get|going to get|about to get|to be) married\b|\bwedding (?:is )?(?:in|on|fixed|next|this|soon)|\bwill marry\b|\bengaged\b|(?:திருமண|கல்யாண)\S*\s*(?:\S+\s+)?(?:நடக்க|நிச்சய|வைத்திருக்|வரப்போ|உள்ளது|இருக்கிறது)", everything, re.I):
         put("getting_married", True)
 
+    if "land_acres" not in f and (m := re.search(rf"{N}\s*(?:acres?|ஏக்கர்)\b", everything, re.I)):
+        f["land_acres"] = float(m[1])
+        if kind := re.search(r"\b(wet|nanjai)\b|நன்செய்|\b(dry|punjai)\b|புன்செய்", everything, re.I):
+            put("land_type", "wet" if kind[1] or "நன்" in kind[0] else "dry")
     bride = re.search(r"\bbride(?: is|,)? (?:aged )?(\d\d)|\b(?:daughter|sister|she)\b[^,]{0,20}?\b(\d\d)\b(?! (?:days|lakh|acres))|(?:மணமகளுக்கு|மகளுக்கு|பெண்ணுக்கு|தங்கைக்கு)\s*(?:வயது )?(\d\d)", whole, re.I)
-    groom = re.search(r"\b(?:bride)?groom(?: is|,)? (?:aged )?(\d\d)|(?:மணமகனுக்கு|மாப்பிள்ளைக்கு)\s*(?:வயது )?(\d\d)", whole, re.I)
+    groom = re.search(r"\b(?:bride)?groom(?: is|,)? (?:aged )?(\d\d)|(?:மணமகனுக்கு|மாப்பிள்ளைக்கு|மகனுக்கு)\s*(?:வயது )?(\d\d)", whole, re.I)
     b, g = (int(next(x for x in m.groups() if x)) if m else None for m in (bride, groom))
     if b is None and re.search(r"\bI am getting married|\bmy (?:own )?wedding\b|என் (?:திருமண|கல்யாண)|எனக்கு(?:த்)? (?:திருமண|கல்யாண)", everything, re.I) and f.get("gender") != "male":
         b = f.get("age")
     if b is None and g is not None and f.get("gender") != "male":
         b = f.get("age")
+    if any(not c.negative and c.has(r"\b(?:father|dad|mother|mom|brother|sister|parents?)\b|அப்பா|அம்மா|அண்ணன்|தம்பி|அக்கா") and c.has(r"\b(?:government|govt)\b(?! hospital)|அரசு") and c.has(r"\b(?:teach\w*|works?|job|employee|driver|clerk|nurse|officer|staff|servant)\b|ஆசிரிய|வேலை|ஊழிய|ஓட்டுநர்|பணி") for c in clauses):
+        put("family_government_or_elected", True)
     if f.get("family_government_job") is False and f.get("family_public_office") is False:
         put("family_government_or_elected", False)
     if b is not None and b < 18 or g is not None and g < 21:
