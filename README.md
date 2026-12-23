@@ -69,9 +69,15 @@ Each set has 100 new questions (50 English, 50 Tamil), sent once to a frozen ver
 | 7e9c047 | 30/35 | 20/35 | 11/40 | 21/25 |
 | 501236c | 32/35 | 25/35 | 16/40 | 20/25 |
 
-In the last run the app gave a yes or no on 12 of the 40 eligibility questions, and all 12 were right. Most of the others got a follow-up question instead. The questions and expected answers have not been independently reviewed.
+In the last run the app gave a yes or no on 12 of the 40 eligibility questions, and all 12 were right. Most of the others got a follow-up question instead. One expected answer in that set was corrected after scoring, against the state social welfare charter; with the correction the score is 17/40. The questions and expected answers have not been independently reviewed.
 
-`python scripts/evaluate_conversations.py <conversations.json>` scores whole conversations: a person types a first message and then answers what the app asks. `eval/conversations_dev.json` has 62 practice people and `eval/replies_dev.json` has 336 short replies; both were used for fixes.
+`python scripts/evaluate_conversations.py <conversations.json>` scores whole conversations: a person types a first message and then answers what the app asks. `eval/conversations_dev.json` has 62 practice people and `eval/replies_dev.json` has 340 short replies; both were used for fixes.
+
+| Version | Whole conversations: right scheme and right final result | English | Tamil | Yes or no answers that were right | Questions asked on average |
+|---|---|---|---|---|---|
+| 7b3cf2f | 50/60 | 25/30 | 25/30 | 46/50 | 2.6 |
+
+These are 60 new people (29 eligible, 26 not eligible, 5 undecidable), run once on a frozen version with scoring rules set beforehand. This is a different and easier test than the first message alone, because the app gets to ask for what is missing. In 12 of the 60 the person first had to press the "check if I can get it" button. One of the 50 was right for a wrong reason: the app read a widow as a man. The set's description, read before the version was frozen, named three facts the app then gained rules for. The misses, including the four wrong yes or no answers, have since been fixed, so the set can't be used for a new score. The people and the expected results have not been independently reviewed.
 
 Read the scores with these limits in mind:
 
