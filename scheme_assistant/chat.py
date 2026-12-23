@@ -19,6 +19,7 @@ from . import wording as w
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
 from .sorting import by_facts, personal_yes_no
+from .spoken import in_english_letters, written
 
 Call = Callable[[str, dict], Awaitable[dict]]
 Lang = Literal["en", "ta"]
@@ -102,7 +103,7 @@ _DECISIVE = ("age", "gender", "marital_status", "disability_percent", "pregnant_
 
 
 def language(text: str, current: Lang) -> Lang:
-    if re.search(rf"[{T}]", text):
+    if re.search(rf"[{T}]", text) or in_english_letters(text):
         return "ta"
     # A bare number, or "SC", does not switch a Tamil conversation to English.
     return "en" if len(re.findall(r"[A-Za-z]{2,}", text)) >= 3 else current
@@ -225,10 +226,13 @@ class Conversation:
                     self.learn({**read_facts(text), ask: got})
                     return await self.go_on()
 
-        found = await self.call("search_schemes", {"question": text, "limit": 8})
+        plain = written(text)
+        facts = read_facts(plain)
+        personal = personal_yes_no(plain, facts)
+        found = await self.call("search_schemes", {"question": text, "limit": 8, "about_person": personal and len(facts) > 1})
+        text = plain
         refused = found["status"] != "answer"
         broad = bool(_DISCOVER.search(text))
-        facts = read_facts(text)
         if refused and (found["reason"] not in _SOFT or not (broad or (facts and not is_question(text)))):
             if found["reason"] == "other_topic" and ask:
                 self.say("not_understood")
@@ -248,7 +252,7 @@ class Conversation:
         ids = [s["id"] for s in found["schemes"]]
         kind = aspect(text)
         short, sure = [self.short(a) for a in found["answers"]], any(a["sure"] for a in found["answers"])
-        if personal_yes_no(text, facts) or (_CAN_I.search(text) and not (_HOW.search(text) and kind != "who") and kind != "documents"):
+        if personal or (_CAN_I.search(text) and not (_HOW.search(text) and kind != "who") and kind != "documents"):
             scheme = ids[0] if found["named"] else by_facts(text, self.known()) or await self.most_likely(ids)
             self.blocks += short if scheme == ids[0] and sure else []
             await self.check_one(scheme)

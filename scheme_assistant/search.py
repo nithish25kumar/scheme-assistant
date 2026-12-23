@@ -17,6 +17,7 @@ import numpy as np
 
 from .embed import embed
 from .sorting import refuse
+from .spoken import written
 from .text import tokens
 
 DATA = Path(__file__).parent / "data"
@@ -26,9 +27,9 @@ STRONG_MATCH = 10.0  # BM25 score of a clear keyword match
 KEYWORD_WEIGHT, SCHEME_WEIGHT = 0.3, 2.0
 # A short answer is shown only when the question is close enough to one the answer was written for,
 # and below SURE it is shown as the closest thing found, not as the answer.
-WORD_WEIGHT, ANSWER_FLOOR, SURE, NEAR_TIE = 0.35, 0.42, 0.5, 0.08
+WORD_WEIGHT, ANSWER_FLOOR, SURE, NEAR_TIE = 0.35, 0.42, 0.53, 0.08
 # A refusal decided by likeness alone gives way when it was close and a short answer fits well.
-CLOSE_CALL, GOOD_ANSWER = 0.06, 0.58
+CLOSE_CALL, GOOD_ANSWER, SURE_ANSWER = 0.06, 0.58, 0.9
 
 NOT_COVERED = {
     "message_en": "I don't know. The official documents I have don't cover this.",
@@ -45,22 +46,24 @@ _STATES = re.compile(
     r"|கேரள|கர்நாடக|ஆந்திர|தெலங்கான|தெலுங்கான|புதுச்சேரி|மகாராஷ்டிர|குஜராத்|கோவா|ஒடிசா|பீகார்|ராஜஸ்தான்|பஞ்சாப்|டெல்லி|மேற்கு வங்க", re.I)
 # Proper names only. A question that names a scheme is about that scheme, whatever else it mentions.
 _NAMES = {
-    1: r"pm[- ]?kisan(?![- ]?ma)|kisan samman|பிஎம் ?கிசான்(?! மா)|கிசான் சம்மான்", 2: r"pm-?kmy|kisan ma+n ?dhan|கிசான் மான்த[னா]|maan?dhan", 3: r"pmfby|fasal bima",
-    5: r"mgnrega|\bnrega|vb-?g ram ?g|100 நாள் வேலை|நூறு நாள் வேலை|125 நாள் வேலை|\b1[02][05][- ]days?\b.{0,20}\b(?:work|job|employment|scheme)|\b(?:rural|village) (?:job|work|employment) (?:guarantee|scheme)|ஊரக வேலை", 6: r"vishwakarma|விஸ்வகர்மா", 7: r"pmmvy|matru vandana|மாத்ரு வந்தனா",
+    1: r"pm[- ]?kisan(?![- ]?ma)|kisan samman|பிஎம் ?கிசான்(?! மா)|(?<!மான்தன் )கிசான் (?:பணம்|காசு|தவணை|திட்ட)|கிசான் சம்மான்", 2: r"pm-?kmy|kisan ma+n ?dhan|கிசான் மான்த[னா]|maan?dhan", 3: r"pmfby|fasal bima",
+    5: r"mgnrega|\bnrega|vb-?g ram ?g|100 நாள் வேலை|நூறு நாள் வேலை|125 நாள் வேலை|\b1[02][05][- ]days?\b.{0,20}\b(?:work|job|employment|scheme)|\b(?:rural|village) (?:job|work|employment) (?:guarantee|scheme)|ஊரக வேலை", 6: r"vishwakarma|வி(?:ஸ்|ஷ்)வகர்மா", 7: r"pmmvy|matru vandana|மாத்ரு வந்தனா",
     8: r"pmuy|ujjwala|உஜ்வலா", 9: r"sukanya|selvamagal|செல்வமகள்|சுகன்யா", 10: r"\bnmms|means[- ]cum[- ]merit|வருவாய் வழி", 12: r"vay vandana|வய வந்தனா",
     13: r"\bapy\b|atal pension|அடல் ?(?:ஓய்|பென்|பெ)|அடல்", 14: r"pmjjby|jeevan jyoti|ஜீவன் ஜோதி", 15: r"pmsby|suraksha bima|சுரக்ஷா",
-    16: r"old age pension|முதியோர் (?:உதவித்தொகை|ஓய்வூதியம்)", 17: r"widow'?s? pension|விதவை (?:உதவித்தொகை|ஓய்வூதியம்)", 18: r"deserted wi(?:fe|ves) pension|கைவிடப்பட்ட பெண்கள்",
-    20: r"(?:disability|differently abled) pension|மாற்றுத்திறனாளி\S* (?:உதவித்தொகை|ஓய்வூதியம்)", 21: r"cmupt|uzhavar pathukap+u|உழவர் பாதுகாப்பு",
-    22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child (?:protection|deposit|fixed deposit|scheme)|பெண் குழந்தை பாதுகாப்பு", 27: r"annan se+r|அண்ணன் ?சீர்",
+    16: r"old age pension|முதியோர் (?:உதவித்தொகை|ஓய்வூதிய)", 17: r"widow'?s? pension|விதவை (?:உதவித்தொகை|ஓய்வூதிய)", 18: r"deserted wi(?:fe|ves) pension|கைவிடப்பட்ட பெண்கள்|கணவர் கைவிட்ட",
+    20: r"(?:disability|differently abled) pension|(?:மாற்றுத்திறனாளி|ஊனமுற்றோ)\S* (?:உதவித்தொகை|ஓய்வூதிய)", 21: r"cmupt|uzhavar pathukap+u|உழவர் பாதுகாப்பு",
+    22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child (?:protection|deposit|fixed deposit|scheme)|பெண் குழந்தை(?:கள்)?(?:ப்|த்)? ?(?:பாதுகாப்பு|திட்ட)", 27: r"annan se+r|அண்ணன் ?சீர்",
     26: r"mrmbs|muth?ulakshmi|முத்துலட்சுமி",
 }
 _ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
 # Words that belong to one scheme without being its name. They count only when no scheme is named.
 _TOPICS = {
+    26: r"\bmaternity (?:scheme|benefit|money|assistance|help)|மகப்பேறு (?:உதவி|நிதி|திட்ட)", 25: r"\b50,?000 (?:fixed )?deposit|50,?000 வைப்பு",
+    2: r"\bfarmers?'?s? pension\b|\bpension (?:scheme )?for farmers\b|விவசாயி\S* ?ஓய்வூதிய", 14: r"\b436\b", 15: r"\b20 ?(?:rupees?|rs)\b.{0,20}\b(?:insurance|cover)|\brs\.? ?20\b.{0,20}\b(?:insurance|cover)|20 ரூபாய்.{0,15}காப்பீ",
     12: r"\bvandana card\b", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
-    19: r"\bunmarried (?:\w+ )?women\b|திருமணமாகாத (?:\S+ )?பெண்", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
-    11: r"\bsc (?:post[- ]?matric|scholarship)|\b(?:sc|dalit|adi dravidar|scheduled caste)\b.{0,60}\b(?:scholarship|fees?|students?|allowance)\b|\bscholarship\b.{0,40}\b(?:sc|dalit|scheduled caste)\b|(?:ஆதி ?திராவிட|பட்டியல் (?:இன|சாதி|வகுப்)|எஸ்\.?சி)\S*.{0,40}(?:உதவித்தொகை|மாணவ|கட்டண)",
-    24: r"\b(?:backward class\w*|bc|mbc|dnc|denotified)\b.{0,60}\b(?:scholarship|fees?|students?)\b|\bscholarship\b.{0,40}\b(?:backward|bc|mbc|dnc)\b|பிற்படுத்தப்பட்ட|சீர்மரபின",
+    19: r"\bunmarried (?:\w+ )?women\b|திருமண(?:மாகாத|ம் ஆகாத)", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
+    11: r"^(?!.*\b(?:bc|mbc|dnc|backward)\b).*?\bpost[- ]?matric|\bsc (?:post[- ]?matric|scholarship)|\b(?:sc|dalit|adi dravidar|scheduled caste)\b.{0,60}\b(?:scholarship|fees?|students?|allowance)\b|\bscholarship\b.{0,40}\b(?:sc|dalit|scheduled caste)\b|(?:ஆதி ?திராவிட|பட்டியல் (?:இன|சாதி|வகுப்)|(?<!பி\.)(?<!பி)(?<!எம்\.)(?<!எம்)(?<!பி\. )எஸ்\.?சி)\S*.{0,40}(?:உதவித்தொகை|மாணவ|கட்டண)",
+    24: r"(?<![\u0b80-\u0bff.])பி\.?சி (?:மாணவ|பசங்க)|\b(?:backward class\w*|bc|mbc|dnc|denotified)\b.{0,60}\b(?:scholarship|fees?|students?)\b|\bscholarship\b.{0,40}\b(?:backward|bc|mbc|dnc)\b|பிற்படுத்தப்பட்ட|சீர்மரபின",
     3: r"\bcrop insurance|பயிர்க் ?காப்பீ|பயிர் ?காப்பீ|பயிருக்கு(?:க்)? ?காப்பீ", 4: r"\b(?:drip|sprinkler|micro irrigation)\b|சொட்டு ?நீர்|தெளிப்பு ?நீர்",
 }
 _PAPERS = re.compile(r"\b(?:documents?|papers)\b|ஆவண", re.I)
@@ -135,7 +138,7 @@ class Index:
         self.of = {i: np.array([k for k, p in enumerate(self.passages) if i in p["schemes"]]) for i in self.ids}
         self.ex_of = {i: np.flatnonzero(self.labels[:int(z["written"])] == str(i)) for i in self.ids}
 
-    def route(self, question: str, qv: np.ndarray) -> dict | None:
+    def route(self, question: str, qv: np.ndarray, about_person: bool = False) -> dict | None:
         """A refusal, or None if the question should be answered."""
         if _LONG_NUMBER.search(question):
             return self._refusal("private_data")
@@ -146,15 +149,18 @@ class Index:
                 return self._refusal(key)
         if key := refuse(question):
             return self._refusal(key)
+        if about_person:  # a person who states their facts and asks "can I get it?" goes to the rules
+            return None
         # Compare the three closest examples on each side; one odd neighbour should not decide.
         sims = self.centred @ self._centre(qv)
         top = lambda mask: np.sort(sims[mask])[-3:].mean()  # noqa: E731
         margin = top(self.is_refusal) - top(~self.is_refusal)
         if margin <= 0:
             return None
-        if margin < CLOSE_CALL:
-            if named(question) or (short := self.answer(question, self.rank(question, qv)[0][0])) and short[0][0] >= GOOD_ANSWER:
-                return None
+        short = self.answer(question, self.rank(question, qv)[0][0])
+        fit = short[0][0] if short else 0
+        if fit >= SURE_ANSWER or margin < CLOSE_CALL and (named(question) or fit >= GOOD_ANSWER):
+            return None
         return self._refusal(self.labels[int(np.argmax(np.where(self.is_refusal, sims, -np.inf)))])
 
     def _load_answers(self, asks: np.ndarray, owner: np.ndarray) -> None:
@@ -226,9 +232,10 @@ class Index:
         lift = np.array([max(scheme[pos[i]] for i in p["schemes"]) for p in self.passages])
         return [self.ids[k] for k in np.argsort(-scheme, kind="stable")], list(np.argsort(-(passage + SCHEME_WEIGHT * lift), kind="stable"))
 
-    def search(self, question: str, limit: int = 5) -> dict:
+    def search(self, question: str, limit: int = 5, about_person: bool = False) -> dict:
+        question = written(question)
         qv = embed([question], "query")[0]
-        refusal = self.route(question, qv)
+        refusal = self.route(question, qv, about_person)
         if refusal:
             return refusal
         schemes, order = self.rank(question, qv)

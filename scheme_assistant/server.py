@@ -30,10 +30,11 @@ SchemeIds = Annotated[list[int] | None, Field(description="Scheme ids to check. 
 def search_schemes(
     question: Annotated[str, Field(description="The user's question in Tamil or English", min_length=1, max_length=500)],
     limit: Annotated[int, Field(ge=1, le=10)] = 5,
+    about_person: Annotated[bool, Field(description="True when the user has stated facts about themselves and asks whether they can get a scheme")] = False,
 ) -> dict:
     """Find passages in the official scheme documents. Returns status 'answer' with passages and sources,
     or 'not_covered', 'rules_not_confirmed' or 'declined' with a message to give the user."""
-    return index().search(question, limit)
+    return index().search(question, limit, about_person)
 
 
 @mcp.tool()

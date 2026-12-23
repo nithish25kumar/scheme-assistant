@@ -167,7 +167,9 @@
    "punishment for false information",
    "will money be taken back if I was not eligible",
    "தவறான தகவல் கொடுத்தால் என்ன ஆகும்",
-   "தகுதி இல்லாமல் வாங்கிய பணத்தைத் திருப்பிக் கேட்பார்களா"
+   "தகுதி இல்லாமல் வாங்கிய பணத்தைத் திருப்பிக் கேட்பார்களா",
+   "took the money with wrong details, what will happen",
+   "தவறான விவரம் கொடுத்துப் பணம் வாங்கினால் என்ன ஆகும்"
   ]
  },
  {
@@ -305,7 +307,8 @@
    "what pension will I get after turning 60",
    "monthly amount in old age",
    "60 வயதுக்குப் பிறகு மாதம் எவ்வளவு",
-   "ஓய்வூதியத் தொகை எவ்வளவு"
+   "ஓய்வூதியத் தொகை எவ்வளவு",
+   "மாதம் எவ்வளவு ஓய்வூதியம் தருவார்கள்"
   ]
  },
  {
@@ -376,7 +379,9 @@
    "member dies before 60 while still paying",
    "farmer died before reaching 60, what happens to the contributions",
    "60 வயதுக்கு முன் உறுப்பினர் இறந்தால் என்ன ஆகும்",
-   "கட்டிக்கொண்டிருக்கும்போது இறந்தால்"
+   "கட்டிக்கொண்டிருக்கும்போது இறந்தால்",
+   "my husband was paying and passed away, can I carry on",
+   "கணவர் கட்டிக்கொண்டிருந்தார், இறந்துவிட்டார், நான் தொடரலாமா"
   ]
  },
  {
@@ -615,7 +620,9 @@
    "seeds did not germinate",
    "எந்த இழப்புகளுக்குக் காப்பீடு",
    "அறுவடைக்குப் பின் மழையால் சேதம்",
-   "விதை முளைக்கவில்லை"
+   "விதை முளைக்கவில்லை",
+   "no rain so I could not sow, do I get anything",
+   "மழை இல்லாமல் விதைக்க முடியவில்லை, ஏதாவது கிடைக்குமா"
   ]
  },
  {
@@ -687,7 +694,9 @@
    "is drip free for small and marginal farmers",
    "சிறு விவசாயிக்கு எவ்வளவு மானியம்",
    "எத்தனை ஹெக்டேர் வரை",
-   "முழு மானியம் யாருக்கு"
+   "முழு மானியம் யாருக்கு",
+   "சொட்டுநீருக்கு எவ்வளவு மானியம்",
+   "how much subsidy for drip"
   ]
  },
  {
@@ -886,7 +895,10 @@
    "are wages paid in cash or to the bank",
    "கூலி எப்போது கிடைக்கும்",
    "எத்தனை நாளில் சம்பளம் வரும்",
-   "கூலி வங்கிக்கு வருமா"
+   "கூலி வங்கிக்கு வருமா",
+   "will the wage come within 15 days",
+   "சம்பளம் எப்போது வரும்",
+   "கூலி எப்போது வரும், 15 நாளுக்குள் வருமா"
   ]
  },
  {
@@ -940,7 +952,8 @@
    "is my old MGNREGA job card still valid",
    "do I need a new card",
    "பழைய வேலை அட்டை செல்லுமா",
-   "புதிய அட்டை வாங்க வேண்டுமா"
+   "புதிய அட்டை வாங்க வேண்டுமா",
+   "is my old job card still useful"
   ]
  },
  {
@@ -1155,7 +1168,11 @@
    "incentive for digital payments",
    "reward for UPI transactions",
    "டிஜிட்டல் பரிவர்த்தனைக்கு எவ்வளவு ஊக்கத்தொகை",
-   "யுபிஐ பயன்படுத்தினால்"
+   "யுபிஐ பயன்படுத்தினால்",
+   "incentive for taking digital payments",
+   "money for using GPay or PhonePe",
+   "ஜிபே, போன்பேயில் பணம் வாங்கினால் ஊக்கத்தொகை எவ்வளவு",
+   "டிஜிட்டல் பரிவர்த்தனைக்கு ஊக்கத்தொகை"
   ]
  },
  {
@@ -1242,7 +1259,8 @@
   "asks": [
    "amount for the first baby",
    "முதல் குழந்தைக்கு எவ்வளவு",
-   "முதல் பிரசவத்துக்கு எவ்வளவு"
+   "முதல் பிரசவத்துக்கு எவ்வளவு",
+   "எத்தனை தவணையாக வரும், எவ்வளவு"
   ]
  },
  {
@@ -1299,7 +1317,9 @@
    "website",
    "ஆன்லைனில் விண்ணப்பிக்கத் தெரியாது யார் உதவுவார்கள்",
    "எங்கே விண்ணப்பிப்பது",
-   "எந்த இணையதளம்"
+   "எந்த இணையதளம்",
+   "can I apply on my phone",
+   "போனிலேயே விண்ணப்பிக்க முடியுமா"
   ]
  },
  {
@@ -1408,7 +1428,8 @@
    "என்னென்ன இலவசம்",
    "அடுப்பு இலவசமா",
    "முதல் சிலிண்டர் இலவசமா",
-   "வைப்புத்தொகை கட்ட வேண்டுமா"
+   "வைப்புத்தொகை கட்ட வேண்டுமா",
+   "அடுப்பும் இலவசமாக தருவார்களா"
   ]
  },
  {
@@ -1641,7 +1662,9 @@
    "எவ்வளவு பணத்தில் கணக்குத் தொடங்கலாம்",
    "the least I can deposit in a year",
    "lowest yearly deposit",
-   "ஒரு வருடத்தில் குறைந்தபட்சம் எவ்வளவு கட்ட வேண்டும்"
+   "ஒரு வருடத்தில் குறைந்தபட்சம் எவ்வளவு கட்ட வேண்டும்",
+   "வருடத்துக்கு குறைந்தது எவ்வளவு போட வேண்டும்",
+   "வருடத்துக்கு குறைவாக எவ்வளவு போடணும்"
   ]
  },
  {
@@ -1678,7 +1701,9 @@
   "asks": [
    "for how many years do I have to pay",
    "how long can I deposit",
-   "எத்தனை வருடம் பணம் கட்ட வேண்டும்"
+   "எத்தனை வருடம் பணம் கட்ட வேண்டும்",
+   "how many years do I have to keep depositing",
+   "for how long must I pay"
   ]
  },
  {
@@ -1785,7 +1810,9 @@
    "penalty for missed deposit",
    "what if I cannot pay one year",
    "ஒரு வருடம் பணம் கட்டவில்லை என்றால்",
-   "அபராதம் எவ்வளவு"
+   "அபராதம் எவ்வளவு",
+   "I forgot to put in money last year, how do I set it right",
+   "போன வருடம் பணம் போடவில்லை, என்ன செய்வது"
   ]
  },
  {
@@ -1969,7 +1996,9 @@
    "pass mark in the scholarship test",
    "cut-off marks",
    "தேர்வில் தேர்ச்சி பெற எத்தனை மதிப்பெண்",
-   "தேர்ச்சி மதிப்பெண்"
+   "தேர்ச்சி மதிப்பெண்",
+   "எத்தனை மதிப்பெண் எடுத்தால் பாஸ்",
+   "marks to pass the exam"
   ]
  },
  {
@@ -2344,7 +2373,8 @@
    "எவ்வளவு ரூபாய் வரை சிகிச்சை",
    "வருடத்துக்கு எவ்வளவு",
    "how much treatment is free",
-   "எவ்வளவு ரூபாய் வரை இலவச சிகிச்சை"
+   "எவ்வளவு ரூபாய் வரை இலவச சிகிச்சை",
+   "அட்டையில் எவ்வளவு வரைக்கும் சிகிச்சை இலவசம்"
   ]
  },
  {
@@ -2508,7 +2538,9 @@
    "withdraw early",
    "stop the scheme",
    "60 வயதுக்கு முன் விலகலாமா",
-   "பாதியில் பணம் எடுக்கலாமா"
+   "பாதியில் பணம் எடுக்கலாமா",
+   "நடுவில் வெளியே வர முடியுமா",
+   "பாதியில் நிறுத்த முடியுமா"
   ]
  },
  {
@@ -2661,7 +2693,9 @@
    "சேர்ந்த உடனே இறந்தால் கிடைக்குமா",
    "died within a month of joining",
    "death from illness a week after joining",
-   "heart attack soon after joining"
+   "heart attack soon after joining",
+   "took the insurance and died of illness two weeks later",
+   "சேர்ந்து இரண்டு வாரத்தில் நோயால் இறந்தால் பணம் வருமா"
   ]
  },
  {
@@ -2757,7 +2791,9 @@
    "விபத்தில் இறந்தால் எவ்வளவு கிடைக்கும்",
    "what is covered",
    "what does it cover",
-   "எதற்கெல்லாம் பணம் கிடைக்கும்"
+   "எதற்கெல்லாம் பணம் கிடைக்கும்",
+   "my husband died in an accident, how much will we get",
+   "விபத்தில் கணவர் இறந்துவிட்டார் எவ்வளவு கிடைக்கும்"
   ]
  },
  {
@@ -2779,7 +2815,8 @@
    "partial disability after an accident",
    "விபத்தில் பகுதி ஊனம் ஏற்பட்டால் எவ்வளவு கிடைக்கும்",
    "ஒரு கண் பார்வை போனால் எவ்வளவு",
-   "one eye or one hand lost"
+   "one eye or one hand lost",
+   "விபத்தில் கை போனால் எவ்வளவு தருவார்கள்"
   ]
  },
  {
@@ -3081,6 +3118,24 @@
    "வயது வரம்பு",
    "கணவர் பிரிந்து எத்தனை வருடம் ஆக வேண்டும்",
    "proof that the husband deserted"
+  ]
+ },
+ {
+  "id": "18.3",
+  "schemes": [
+   18
+  ],
+  "en": "Yes, the state's document list asks for a court order copy.",
+  "ta": "ஆம், அரசின் ஆவணப் பட்டியலில் நீதிமன்ற உத்தரவு நகல் கேட்கப்பட்டுள்ளது.",
+  "quote": "5. Court order copy",
+  "file": "16-21-tn-esevai-document-list.txt",
+  "page": null,
+  "asks": [
+   "is a court paper needed",
+   "court order copy document",
+   "do I need divorce papers",
+   "கோர்ட் ஆவணம் வேண்டுமா",
+   "நீதிமன்ற உத்தரவு ஆவணம் தேவையா"
   ]
  },
  {
@@ -3526,7 +3581,9 @@
    "அக்கா தங்கை இருவருக்கும் கிடைக்குமா",
    "ஒரு வீட்டில் எத்தனை பேருக்கு",
    "மூன்று பேரும் படித்தால்",
-   "two sisters both in college"
+   "two sisters both in college",
+   "இரண்டு பெண்கள் கல்லூரி போகிறார்கள், இருவருக்கும் வருமா",
+   "ஒரே குடும்பத்தில் எத்தனை பேருக்கு"
   ]
  },
  {
@@ -3713,6 +3770,23 @@
   ]
  },
  {
+  "id": "22.13",
+  "schemes": [
+   22
+  ],
+  "en": "Indian Bank, Canara Bank, Indian Overseas Bank and SBI are the banks named for opening student accounts.",
+  "ta": "மாணவர் கணக்கு தொடங்க இந்தியன் வங்கி, கனரா வங்கி, இந்தியன் ஓவர்சீஸ் வங்கி, எஸ்பிஐ ஆகியவை குறிப்பிடப்பட்டுள்ளன.",
+  "quote": "Four core banks viz., Indian Bank, Canara Bank, Indian Overseas Bank and SBI have been identified to open bank accounts",
+  "file": "22-pudhumai-penn.html",
+  "page": null,
+  "asks": [
+   "which bank can I open the account in",
+   "is an SBI account fine",
+   "எந்த வங்கியில் கணக்கு தொடங்கலாம்",
+   "எந்த பேங்க் அக்கவுண்ட் வேண்டும்"
+  ]
+ },
+ {
   "id": "24.1",
   "schemes": [
    24
@@ -3818,7 +3892,9 @@
    "plus two student fee",
    "MBC school student exam fee",
    "11, 12-ம் வகுப்புத் தேர்வுக் கட்டணம்",
-   "பிளஸ் டூ மாணவர் கட்டணம்"
+   "பிளஸ் டூ மாணவர் கட்டணம்",
+   "is the plus two exam fee refunded",
+   "12-ம் வகுப்புத் தேர்வுக் கட்டணம் திரும்பக் கிடைக்குமா"
   ]
  },
  {
@@ -4111,7 +4187,9 @@
    "முதல் தவணை எவ்வளவு",
    "எத்தனை தவணை",
    "பிரசவத்துக்குப் பிறகு எப்போது பணம்",
-   "when does the money come after delivery"
+   "when does the money come after delivery",
+   "when does the second instalment come after the birth",
+   "இரண்டாவது தவணை பிறந்து எத்தனை மாதம் கழித்து வரும்"
   ]
  },
  {
@@ -4200,7 +4278,10 @@
    "how many grams of gold",
    "what will my daughter get for her wedding",
    "திருமணத்துக்கு எத்தனை கிராம் தங்கம்",
-   "பட்டுப்புடவை கிடைக்குமா"
+   "பட்டுப்புடவை கிடைக்குமா",
+   "கல்யாணப் பெண்ணுக்கு என்னென்ன தருவார்கள்",
+   "what all will the bride be given",
+   "எத்தனை பவுன் தருவார்கள்"
   ]
  },
  {
