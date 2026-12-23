@@ -126,6 +126,7 @@ _LATIN = {
     "வங்கி": "bank", "காப்பீடு": "insurance", "தனியார்": "private", "பள்ளி": "school schoolu", "பள்ளியில்": "schoolla", "கல்லூரி": "college collegeu", "கல்லூரியில்": "collegela", "அரசு": "government govt arasu", "இருந்து": "irundhu irunthu", "விபத்து": "vibathu vibaththu", "மழை": "mazhai", "போனால்": "pona-l ponaal", "கை": "kai", "கால்": "kaal", "மாற்றுத்திறனாளி": "maatruthiranali matruthiranali", "முதியோர்": "mudhiyor muthiyor",
     "கணக்கு": "account accountu", "கடன்": "loan loanu", "வாங்கினேன்": "vaanginen vanginen vangunen", "வாங்கிவிட்டேன்": "vaangiten vangiten", "போன": "pona", "வரை": "varaikum varaikkum", "செய்யலாமா": "pannalama panlama", "செய்யலாம்": "pannalam", "சம்பளம்": "sambalam", "கூலி ": "coolie", "வரும்": "varum", "வருமா": "varuma", "நடுவில்": "nadula naduvula", "வெளியே": "veliya veliye", "வர": "vara", "செல்வமகள்": "selvamagal", "தங்கம்": "thangam", "கார்": "caru", "அண்ணன்": "annan-", "தங்கைக்கு": "thangachiku thangaiku", "தம்பிக்கு": "thambiku thambikku", "மனைவிக்கு": "manaiviku pondattiku", "கணவருக்கு": "purushanuku", "கட்டுகிறோம்": "kattrom katturom", "கட்டுகிறேன்": "kattren katturen", "எல்லாரும்": "ellarum ellorum", "பார்த்து": "paathu parthu", "என்ன ஆச்சு": "ennaachu", "ஆனது": "aachu", "விண்ணப்பம்": "application", "சதவீதம்": "sathaveetham",
     "போக": "poga", "முடியவில்லை": "mudiyala mudiyalai", "ஊனம்": "disability oonam",
+    "பாட்டிக்கு": "paatikku paatiku", "ஊனமுற்றோர்": "oonamutror oonamutror", "கடை": "kadai", "வைத்திருக்கிறேன்": "vachiruken vachirukken vechiruken", "நடத்துகிறேன்": "nadathuren", "அட்டை": "card cardu attai",
     "மருந்து": "marunthu", "மாத்திரை": "mathirai", "காய்ச்சல்": "kaichal", "இன்று": "innaiku inniku", "இப்போது": "ippo ippa", "சொல்லுங்கள்": "sollunga", "விதவை": "vidhavai vithavai", "ஊனம்": "oonam", "தையல்": "thaiyal thayal", "தச்சர்": "thachar", "மட்டும்": "mattum", "காப்பீட்டு": "kaapeetu kaappeettu kappeettu", "அட்டை": "attai", "மகள்கள்": "ponnunga-", "சரியாக": "sariyaa sariya",
 }
 _BY_SOUND = {_sound(w): ta for ta, words in _LATIN.items() for w in words.split() if "-" not in w}
@@ -138,7 +139,7 @@ _SURE = {_sound(w) for w in "varuma mazhai enaku vayasu vayathu kidaikuma iruku 
 # Short replies to a question: one of these is enough, as the app already knows what was asked.
 _REPLY = {
     "ஆமா": "ama aama amam aamaa aam", "இல்லை": "illa illai ille illainga illanga", "தான்": "dhan than thaan dhaan", "உள்ளது": "iruku irukku irukkunga irukunga", "இன்னும்": "innum", "கட்டவில்லை": "kattala kattalai", "வாங்கவில்லை": "vaangala vangala",
-    "கிராமம்": "gramam kiramam graamam", "ஆண்": "aan", "பெண்": "ponnu pen", "நன்செய்": "nanjai nansei", "புன்செய்": "punjai punsei", "நானே": "naane nane", "செய்வேன்": "seiven seyven", "சொத்து": "sothu soththu", "கார்": "car", "குத்தகை": "kuthagai kuththagai",
+    "கிராமம்": "gramam kiramam graamam", "ஆண்": "aan aambala aambalai", "பெண்": "ponnu pen pombala pombalai", "நன்செய்": "nanjai nansei", "புன்செய்": "punjai punsei", "நானே": "naane nane", "செய்வேன்": "seiven seyven", "சொத்து": "sothu soththu", "கார்": "car", "குத்தகை": "kuthagai kuththagai",
     "எதுவும்": "edhuvum ethuvum edhum", "பள்ளி": "palli pallikoodam", "ஏக்கர்": "acre yekkar", "6": "aaru aru", "7": "ezhu elu yelu", "8": "ettu", "9": "onbathu ombathu", "வருடம்": "varusham", "ஒன்றரை": "onnarai onrarai", "அரை": "arai", "குழந்தை": "kuzhandhai kulanthai",
     "தெரியாது": "theriyathu theriyadhu theriyala theriyathunga", "கிடையாது": "kidaiyathu kidayadhu", "பெயரில்": "perla peyaril", "மகள்கள்": "ponnunga", "அரசு": "arasu", "போகவில்லை": "pogala pogalai", "தமிழ்நாட்டில்": "tamilnadula", "வங்கியில்": "bankla",
 }
@@ -151,7 +152,7 @@ def in_english_letters(text: str) -> bool:
 
 def _reply_words(t: str) -> str:
     known = _BY_SOUND | {_sound(w): ta for ta, words in _REPLY.items() for w in words.split()}
-    clear = {_sound(w) for w in "ama aama amam illa illai dhan dhaan iruku irukku naane rendu moonu ponnu kooli yaarum innum nanjai punjai gramam varusham vayasu latcham edhuvum seiven panren pandren kattala vaangala vanginen aagala mudhal kuthagai arasu palli sothu theriyathu theriyala kidaiyathu paiyan velai aan perla pogala sondhama sonthama onnu maasam rendavathu".split()}
+    clear = {_sound(w) for w in "pombala aambala ama aama amam illa illai dhan dhaan iruku irukku naane rendu moonu ponnu kooli yaarum innum nanjai punjai gramam varusham vayasu latcham edhuvum seiven panren pandren kattala vaangala vanginen aagala mudhal kuthagai arasu palli sothu theriyathu theriyala kidaiyathu paiyan velai aan perla pogala sondhama sonthama onnu maasam rendavathu".split()}
     words = re.findall(r"[A-Za-z]+", t)
     if not any(_sound(w) in clear and w.lower() not in _ENGLISH for w in words):
         return t

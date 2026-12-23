@@ -110,8 +110,11 @@ def language(text: str, current: Lang) -> Lang:
     return "en" if len(re.findall(r"[A-Za-z]{2,}", text)) >= 3 else current
 
 
+_WILL_THEY = re.compile(r"\b(?:will|would|can|could|does) (?:the )?(?:govt|government|they|state)\b", re.I)
+
+
 def is_question(text: str) -> bool:
-    return bool("?" in text or _CAN_I.search(text) or _HOW.search(text) or _DISCOVER.search(text))
+    return bool("?" in text or _WILL_THEY.search(text) or _CAN_I.search(text) or _HOW.search(text) or _DISCOVER.search(text))
 
 
 def aspect(text: str) -> str:
@@ -214,7 +217,7 @@ class Conversation:
 
         # An answer to the question just asked
         ask = self.s.asking
-        if ask and not is_question(text) and not re.search(r"(?:\d[ -]?){10,}", text):
+        if ask and (not is_question(text) or "?" not in text and re.search(r"\bi (?:don'?t|do not) know\b", text, re.I)) and not re.search(r"(?:\d[ -]?){10,}", text):
             if ask in w.GROUPS and re.search(r"^\s*(?:no|none|nobody|no one)\b|இல்லை|யாரும்", text, re.I) and len(text.split()) < 5:
                 self.learn({f: False for f in w.GROUPS[ask][1]})
                 return await self.go_on()

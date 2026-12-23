@@ -237,6 +237,10 @@ def read_facts(text: str) -> dict:
         person = carrying
     elif len(relatives) == 1 and not any(re.search(_ME, c, re.I) for c, _ in clauses):
         person = relatives[0]
+    asked = " ".join(x for x in re.split(r"(?<=[?.!])\s*", text) if "?" in x)
+    if person in ("husband", "wife") and person != carrying and re.search(r"\b(?:i|me)\b|எனக்கு|(?<![\u0b80-\u0bff])நான்", asked, re.I) and not re.search(r"\b(?:he|him|she|her)\b|அவருக்கு|அவளுக்கு|அவர்", asked, re.I):
+        f["gender"] = "female" if person == "husband" else "male"  # "My husband passed. Will they give me ...?"
+        person = "me"
     if person in ("son", "daughter") and person != carrying:
         pass  # set below, only if the child is a student: otherwise the parent is the one applying
     elif person in _FEMALE:

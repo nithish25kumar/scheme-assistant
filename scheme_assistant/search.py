@@ -51,22 +51,24 @@ _NAMES = {
     8: r"pmuy|ujjwala|உஜ்வலா", 9: r"sukanya|selvamagal|செல்வமகள்|சுகன்யா", 10: r"\bnmms|means[- ]cum[- ]merit|வருவாய் வழி", 12: r"vay vandana|வய வந்தனா",
     13: r"\bapy\b|atal pension|அடல் ?(?:ஓய்|பென்|பெ)|அடல்", 14: r"pmjjby|jeevan jyoti|ஜீவன் ஜோதி", 15: r"pmsby|suraksha bima|சுரக்ஷா",
     16: r"old age pension|முதியோர் (?:உதவித்தொகை|ஓய்வூதிய)", 17: r"widow'?s? pension|விதவை (?:உதவித்தொகை|ஓய்வூதிய)", 18: r"deserted wi(?:fe|ves) pension|கைவிடப்பட்ட பெண்கள்|கணவர் கைவிட்ட",
-    20: r"(?:disability|differently abled) pension|(?:மாற்றுத்திறனாளி|ஊனமுற்றோ)\S* (?:உதவித்தொகை|ஓய்வூதிய)", 21: r"cmupt|uzhavar pathukap+u|உழவர் பாதுகாப்பு",
+    20: r"(?:disability|differently abled) pension|(?:மாற்றுத்திறனாளி|ஊனமுற்றோ)\S* (?:உதவித்தொகை|ஓய்வூதிய|pension)", 21: r"cmupt|uzhavar pathukap+u|உழவர் பாதுகாப்பு",
     22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child (?:protection|deposit|fixed deposit|scheme)|பெண் குழந்தை(?:கள்)?(?:ப்|த்)? ?(?:பாதுகாப்பு|திட்ட)", 27: r"annan se+r|அண்ணன் ?சீர்",
     26: r"mrmbs|muth?ulakshmi|முத்துலட்சுமி",
 }
 _ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
 # Words that belong to one scheme without being its name. They count only when no scheme is named.
 _TOPICS = {
+    7: r"^(?=.*\b(?:pregnan\w*|expecting)\b).*\bcentral (?:government|govt)\b",
     26: r"\bmaternity (?:scheme|benefit|money|assistance|help)|மகப்பேறு (?:உதவி|நிதி|திட்ட)", 25: r"\b50,?000 (?:fixed )?deposit|50,?000 வைப்பு",
     2: r"\bfarmers?\b.{0,40}\b(?:3,?000|old age)\b|\bfarmers?'?s? pension\b|\bpension (?:scheme )?for farmers\b|விவசாயி\S* ?ஓய்வூதிய", 14: r"\b436\b", 15: r"\b20 ?(?:rupees?|rs)\b.{0,20}\b(?:insurance|cover)|\brs\.? ?20\b.{0,20}\b(?:insurance|cover)|20 ரூபாய்.{0,15}காப்பீ",
-    8: r"\bfree gas\b|\bgas connection\b|இலவச(?:க்)? ?(?:கேஸ்|எரிவாயு|சிலிண்டர்)|கேஸ் இணைப்பு", 12: r"\bvandana card\b|\b(?:rs\.? ?)?5 lakhs? (?:\w+ )?(?:card|treatment|cover)\b|5 லட்ச\S* (?:\S+ )?(?:அட்டை|சிகிச்சை)", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
+    8: r"\bfree gas\b|\bgas connection\b|இலவச(?:க்)? ?(?:கேஸ்|எரிவாயு|சிலிண்டர்)|கேஸ் இணைப்பு", 12: r"\bvandana card\b|\b(?:rs\.? ?)?5 lakhs? (?:\w+ )?(?:card|treatment|cover)\b|5 லட்ச\S* (?:\S+ )?(?:அட்டை|card|சிகிச்சை)", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
     19: r"\bunmarried (?:\w+ )?women\b|திருமண(?:மாகாத|ம் ஆகாத)", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|\b(?:pension|monthly|money)\b.{0,30}\b(?:disabled|handicapped)\b|ஊனமுற்ற\S*.{0,20}(?:பணம்|உதவி|ஓய்வூதிய)|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
     11: r"^(?!.*\b(?:bc|mbc|dnc|backward)\b).*?\bpost[- ]?matric|\bsc (?:post[- ]?matric|scholarship)|\b(?:sc|dalit|adi dravidar|scheduled caste)\b.{0,60}\b(?:scholarship|fees?|students?|allowance)\b|\bscholarship\b.{0,40}\b(?:sc|dalit|scheduled caste)\b|(?:ஆதி ?திராவிட|பட்டியல் (?:இன|சாதி|வகுப்)|(?<!பி\.)(?<!பி)(?<!எம்\.)(?<!எம்)(?<!பி\. )எஸ்\.?சி)\S*.{0,40}(?:உதவித்தொகை|மாணவ|கட்டண)",
     24: r"(?<![\u0b80-\u0bff.])பி\.?சி (?:மாணவ|பசங்க)|\b(?:backward class\w*|bc|mbc|dnc|denotified)\b.{0,60}\b(?:scholarship|fees?|students?)\b|\bscholarship\b.{0,40}\b(?:backward|bc|mbc|dnc)\b|பிற்படுத்தப்பட்ட|சீர்மரபின",
     3: r"\bcrop insurance|பயிர்க் ?காப்பீ|பயிர் ?காப்பீ|பயிருக்கு(?:க்)? ?காப்பீ", 4: r"\b(?:drip|sprinkler|micro irrigation)\b|சொட்டு ?நீர்|தெளிப்பு ?நீர்",
 }
 _PAPERS = re.compile(r"\b(?:documents?|papers)\b|ஆவண", re.I)
+_FOR_ME = re.compile(r"\bis there any (?:money|help)\b|(?:கிடைக்குமா|வருமா|தருவார்களா|தொடங்கலாமா|சேரலாமா|பெறலாமா|சேர முடியுமா|வாங்க முடியுமா)\s*[?.]?\s*$|\b(?:can|could|will|would) (?:i|we|he|she|my \w+) (?:get|join|open|have|receive)\b", re.I)
 _LONG_NUMBER = re.compile(r"(?<!\d)(?:\d[ -]?){10,}(?!\d)")  # phone, Aadhaar or account number
 
 
@@ -149,7 +151,7 @@ class Index:
                 return self._refusal(key)
         if key := refuse(question):
             return self._refusal(key)
-        if about_person:  # a person who states their facts and asks "can I get it?" goes to the rules
+        if about_person or _FOR_ME.search(question) and (named(question) or topic(question)):  # a person who states their facts and asks "can I get it?" goes to the rules
             return None
         # Compare the three closest examples on each side; one odd neighbour should not decide.
         sims = self.centred @ self._centre(qv)

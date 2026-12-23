@@ -189,7 +189,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
                "In a recognised course after Class 10", S(SC, "recognized post-matriculation or post")),
         at_most("annual_family_income", 250_000, "Parents' income of Rs 2.5 lakh a year or less", S(SC, "does not exceed Rs. 2,50,000")),
         no("repeats_same_stage", "Not a second course at the same stage, such as B.Com after B.A.", S(SC, "studying in the same stage of education in a different subject"), confirm_only=True),
-        no("management_quota_seat", "Seat not from management quota, NRI quota or spot admission", S(SC, "management quota"), confirm_only=True),
+        C("Seat not from management quota, NRI quota or spot admission", ("management_quota_seat", "course"), lambda seat, course: False if seat else True if seat is False or course != "professional_degree" else None, S(SC, "management quota")),
         no("keeps_other_scholarship", "Not keeping another scholarship along with this one", S(SC, "will not hold any other scholarship"), confirm_only=True),
     ),
     12: (at_least("age", 70, "Age 70 or above, whatever the income", S(VAY, "aged 70 years and above")),),

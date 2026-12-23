@@ -10,7 +10,7 @@ T = "\u0b80-\u0bff"
 _NUM = r"(\d+(?:\.\d+)?)"
 UNKNOWN = object()
 
-_DONT_KNOW = r"^\s*(?:i )?(?:really |honestly )?(?:don'?t know|do not know|not sure|no idea|can'?t say|skip)\b|தெரியாது|தெரியல|தெரியவில்லை"
+_DONT_KNOW = r"\bi (?:really |honestly )?(?:don'?t|do not) know\b|^\s*(?:i )?(?:really |honestly )?(?:don'?t know|do not know|not sure|no idea|can'?t say|skip)\b|தெரியாது|தெரியல|தெரியவில்லை"
 # "No" and "yes" settle the reply when they open it, unless they belong to a phrase such as "no job".
 _NO_FIRST = rf"^\s*(?:no|nope|nah|never|not (?:yet|really|at all))\b(?! (?:one|body|job|work|income|family|land|support|help|sons?|daughters?|house|gas|child\w*)\b)|^\s*(?:இல்லை|கிடையாது|வேண்டாம்)(?![{T}])(?=.*\S)"
 _YES_FIRST = rf"^\s*(?:yes|yeah|yep|yup|ya|y|true|ok|okay|sure|correct|right|of course)\b|^\s*(?:ஆம்|ஆமா|ஆமாம்|ஆமாங்க|சரி)(?![{T}])"
@@ -33,7 +33,7 @@ _YES_NO: dict[str, tuple[str, str]] = {  # field: (means yes, means no); checked
     "new_child_is_girl": (r"\b(?:girl|daughter|female)\b|பெண்|மகள்", r"\b(?:boy|son|male)\b|மகன்|ஆண்"),
     "disadvantaged_card": (r"\b(?:e-?shram|ration|job card|nfsa|pmjay|anganwadi|asha|pm-?kisan)\b|ஷ்ரம்|ரேஷன்|அட்டை|அங்கன்வாடி|ஆஷா", r"\$^"),
     "household_has_lpg": (r"\b(?:cylinder|indane|hp gas|bharat gas)\b|சிலிண்டர்", r"\bfire ?wood\b|விறகு"),
-    "destitute": (r"\b(?:no one|nobody|alone|no income|no family|no support|no help|orphan)\b|யாரும் (?:\S+ )?(?:இல்லை|\S*வில்லை|\S*தில்லை)|ஆள் இல்லை|ஆதரவு இல்லை|வருமானம் இல்லை|தனியாக",
+    "destitute": (r"\b(?:no one|nobody|alone|no income|no family|no support|no help|orphan)\b|(?:யாரும்|ஆளும்|ஆள்) (?:\S+ )?(?:இல்லை|\S*வில்லை|\S*தில்லை)|ஆதரவு(?:ம்)? இல்லை|வருமான(?:ம்|மும்) இல்லை|தனியாக",
                   r"\b(?:sons?|daughters?|children|family|brother|husband) (?:\w+ )?(?:looks?|takes?|supports?|gives?|sends?|helps?)\b|(?:மகன்|மகள்|பிள்ளை)\S* (?:\S+ )?(?:பார்த்துக்|கவனி|பணம்)"),
     "first_higher_course": (r"\b(?:first|straight|right after|after (?:12|school|plus))\b|முதல்|பள்ளி முடித்", r"\b(?:second|already|before|earlier|another)\b|இரண்டாவது|ஏற்கெனவே|முன்பே"),
     "government_quota_seat": (r"\bcounsell?ing\b|\bgovernment quota\b|கவுன்சிலிங்|கலந்தாய்வு|அரசு ஒதுக்கீ", r"\bmanagement\b|நிர்வாக|மேனேஜ்மென்ட்"),
@@ -67,7 +67,8 @@ _CHOICE: dict[str, tuple[tuple[str, str], ...]] = {
 
 
 def _amount(t: str) -> float | None:
-    m = re.search(rf"{_NUM}\s*(lakhs?|lacs?|லட்ச|இலட்ச|crores?|கோடி|thousand|ஆயிர|k\b)?", t, re.I)
+    unit = r"(?:lakhs?|lacs?|லட்ச|இலட்ச|crores?|கோடி|thousand|ஆயிர)"  # "one plot, 2.5 lakh" is 2.5 lakh, not 1
+    m = re.search(rf"{_NUM}\s*({unit})", t, re.I) or re.search(rf"{_NUM}\s*(lakhs?|lacs?|லட்ச|இலட்ச|crores?|கோடி|thousand|ஆயிர|k\b)?", t, re.I)
     if not m:
         return None
     u = (m[2] or "").lower()

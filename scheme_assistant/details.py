@@ -148,7 +148,7 @@ def add_details(clauses: list[Clause], text: str, told_text: str, f: dict, money
             put("area", "rural")
         elif not c.negative and c.has(r"\b(?:live|lives|living|stay|staying|reside|residing) in (?:\w+ )?(?:chennai|\w+ (?:city|town))\b(?! district)|\b(?:city|town) (?:dweller|resident)|சென்னையில|நகரில|மாநகர|நகர்ப்புற"):
             put("area", "urban")
-        if c.has(r"\b(?:cook\w*|use|only)\b[^,]*\b(?:fire ?wood|wood stove)\b|விறகு"):
+        if c.has(r"\b(?:no|without|never had)\b[^,]*\b(?:gas|lpg|cylinder)\b|\bonly (?:use |have |on )?(?:a )?(?:fire ?wood|wood stove)\b|(?:கேஸ்|சிலிண்டர்|எரிவாயு)\S* (?:இணைப்பு )?இல்ல"):
             put("household_has_lpg", False)
         elif not c.negative and c.has(r"\b(?:have|has|got|use) (?:an? |the )?(?:indane|hp|bharat|lpg|cooking) ?(?:gas|cylinder)\b"):
             put("household_has_lpg", True)
@@ -305,7 +305,7 @@ def _work(clauses, whole, f, today) -> None:
 
 
 _GIRL = r"\bdaughters?\b|\bgirls?\b|மகள்|மகளு|பெண் ?குழந்தை|பெண்கள்|பொண்ணு|பெண் பிள்ளை"
-_EXPECTING = r"\bpregnant\b|\bexpecting\b(?! to)|\b(?:child|baby|third one|second one|first one|one) on the way\b|\bexpectant\b|கர்ப்ப|மாசமாக|முழுகாம"
+_EXPECTING = r"\b(?:i am|i'm|she is|she's|wife is) expecting\b(?! to)|\bpregnant\b|\bexpecting\b(?! to)|\b(?:child|baby|third one|second one|first one|one) on the way\b|\bexpectant\b|கர்ப்ப|மாசமாக|முழுகாம"
 _BABY = r"\b(?:baby|child|newborn|infant|son|daughter|boy|girl|delivery|birth|delivered)\b|குழந்தை|பிரசவ|மகன்|மகள்"
 
 
@@ -318,7 +318,7 @@ def _other_work(f: dict, whole: str) -> None:
 
 def _children(clauses, whole, text, f, today) -> None:
     put = f.setdefault
-    maternity = re.search(r"\bpregnan|\bmaternity|\bmatru|\bpmmvy|\bmrmbs|\bmuth?ulakshmi|கர்ப்ப|மகப்பேறு|மாத்ரு|முத்துலட்சுமி|பிரசவ", text, re.I)
+    maternity = re.search(r"\bpregnan|\b(?:i am|i'm|she is|she's|wife is) expecting\b(?! to)|\bmaternity|\bmatru|\bpmmvy|\bmrmbs|\bmuth?ulakshmi|கர்ப்ப|மகப்பேறு|மாத்ரு|முத்துலட்சுமி|பிரசவ", text, re.I)
     pregnant = f.get("pregnant_or_new_mother") is True
 
     # How old is the baby? The central scheme counts 270 days from the birth.
@@ -483,7 +483,7 @@ def _support(clauses, whole, text, f, money) -> None:
     put = f.setdefault
     for c in clauses:
         if c.has(r"\b(?:no one|nobody|no family|no relatives?|none)\b[^,]*\b(?:support|look after|care|help|depend|with me)|\bno (?:family |other )?(?:support|income|means)\b|\bwithout (?:any )?(?:support|income|help)\b|\bdestitute\b|\borphan|"
-                 r"(?:யாரும்|யாருமே|எவரும்|ஆளில்ல|ஆள்)\s*(?:\S+\s+)?(?:இல்ல|கிடையாது)|(?:பார்த்து|கவனித்து)க் ?கொள்ள[^,]*(?:இல்ல|கிடையாது)|(?:ஆதரவு|துணை|வருமானம்|உதவி)(?: யாரும்| எதுவும்| என்று)*\s*(?:இல்ல|கிடையாது)|ஆதரவற்ற|அனாதை|நிர்க்கதி") \
+                 r"(?:யாரும்|யாருமே|எவரும்|ஆளில்ல|ஆள்|ஆளும்)\s*(?:\S+\s+)?(?:இல்ல|கிடையாது)|(?:பார்த்து|கவனித்து)க் ?கொள்ள[^,]*(?:இல்ல|கிடையாது)|(?:ஆதரவு|ஆதரவும்|துணை|துணையும்|வருமானம்|வருமானமும்|உதவி|உதவியும்)(?: யாரும்| எதுவும்| என்று)*\s*(?:இல்ல|கிடையாது)|ஆதரவற்ற|அனாதை|நிர்க்கதி") \
                 and not c.has(r"\bnot destitute|\btax|\bpension|\bgovernment|\bjob\b|வரி|ஓய்வூதிய|அரசு|வேலை|பள்ளி|கல்லூரி|விஸ்வகர்மா|திட்ட|நிலம்|மருத்துவர|வழக்கறிஞர|டாக்டர|பதவி|கணக்கு|கடன|குழந்தை"):
             put("destitute", True)
         elif (not c.negative or c.has(r"\bnot destitute")) and c.has(r"\b(?:sons?|daughters?|children|family|brothers?|husband) (?:\w+ )?(?:supports?|looks? after|takes? (?:good )?care of|(?:sends?|gives?) (?:me )?money)\b|\bnot destitute\b|\b(?:regular|steady|good) (?:income|salary|pension)\b|"
@@ -503,7 +503,7 @@ def _support(clauses, whole, text, f, money) -> None:
         if c.has(r"\b(?:never got married|never married|not married|spinster|single woman|i am single|stayed single)\b|(?:திருமண|கல்யாண)\S*\s*(?:செய்து ?கொள்ள|பண்ணிக்க|செய்ய|ஆக)(?:வில்லை|வே இல்லை|ாத|ாமல்|ல\b)"):
             if f.get("marital_status") in (None, "married"):
                 f["marital_status"] = "unmarried"
-        if c.has(r"\bhusband(?:'s)? (?:has |is |was )?(?:dead|died|expired|passed away|death|no more)|\blate husband|\bhusband\b[^,]*\b(?:died|passed away|death)\b|(?:கணவர்|கணவன்|வீட்டுக்காரர்)\S*\s+(?:\S+\s+){0,3}(?:இறந்|காலமா|தவறி|இறப்பு)|கணவ(?:ரை|னை) இழந்") and not c.has(r"\bmy (?:mother|sister|daughter)'s"):
+        if c.has(r"\bhusband(?:'s)? (?:has |is |was )?(?:dead|died|expired|passed away|death|no more)|\bhusband (?:has )?passed\b|\blate husband|\bhusband\b[^,]*\b(?:died|passed away|death)\b|(?:கணவர்|கணவன்|வீட்டுக்காரர்)\S*\s+(?:\S+\s+){0,3}(?:இறந்|காலமா|தவறி|இறப்பு)|கணவ(?:ரை|னை) இழந்") and not c.has(r"\bmy (?:mother|sister|daughter)'s"):
             f["marital_status"], f["gender"] = "widowed", "female"
         if c.mine and not c.negative and c.has(r"\bremarried\b|\bmarried again\b|மறுமணம்|மீண்டும் திருமணம்"):
             f["marital_status"] = "married"
