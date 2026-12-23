@@ -120,10 +120,10 @@ SCHEMES = [
 ]
 
 ON_HOLD = [
-    dict(id="H1", name_en="Magalir Urimai Thogai (women's monthly assistance)", name_ta="மகளிர் உரிமைத் தொகை", names=["magalir urimai", "மகளிர் உரிமைத்"], url="https://kmut.tn.gov.in",
+    dict(id="H1", name_en="Magalir Urimai Thogai (women's monthly assistance)", name_ta="மகளிர் உரிமைத் தொகை", names=["magalir urimai", "மகளிர் உரிமைத்", "மகளிர் உரிமை தொகை", "kalaignar magalir"], url="https://kmut.tn.gov.in",
          why_en="The rules, amount and payment dates could not be confirmed on an official page.", why_ta="விதிகள், தொகை, தேதி ஆகியவை அதிகாரப்பூர்வப் பக்கத்தில் உறுதி செய்யப்படவில்லை."),
     dict(id="H2", name_en="Chief Minister's Comprehensive Health Insurance", name_ta="முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்",
-         names=["cmchis", "chief minister's health insurance", "chief minister's comprehensive health"], url="https://www.cmchistn.com",
+         names=["cmchis", "chief minister's health insurance", "chief minister's comprehensive health", "chief minister health insurance", "cm health insurance", "kalaignar insurance", "kalaignar kaap", "முதலமைச்சர் காப்பீ", "முதல்வர் காப்பீ", "முதலமைச்சர் மருத்துவ", "முதல்வர் மருத்துவ", "முதலமைச்சரின் மருத்துவ", "முதலமைச்சரின் காப்பீ", "கலைஞர் காப்பீ"], url="https://www.cmchistn.com",
          why_en="The official documents give an income limit of Rs 1.2 lakh, but a later change has been reported and is not confirmed officially.",
          why_ta="அதிகாரப்பூர்வ ஆவணங்களில் வருமான வரம்பு ரூ.1.2 லட்சம். பின்னர் மாற்றப்பட்டதாக வந்த செய்தி அதிகாரப்பூர்வமாக உறுதியாகவில்லை."),
 ]
