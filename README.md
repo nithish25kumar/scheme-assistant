@@ -34,7 +34,8 @@ Someone asks in Tamil or English, answers short questions and gets each verdict 
 - **Facts are shown back.** The person can remove anything that was misread. Doubtful facts are left out and asked about instead.
 - **When the exact detail is missing, it says so.** Related passages are labelled as possibly not holding the answer.
 - **Nothing is stored.** Answers stay in the browser tab and travel with each request. Messages are not logged.
-- **Not covered:** Tamil typed in English letters ("enakku 65 vayasu"). Questions outside the fixed kinds get quoted passages, usually in English.
+- **Spoken Tamil:** `spoken.py` turns spoken Tamil ("வயசு", "புருஷன்") and common Tamil typed in English letters ("enakku 65 vayasu") into written Tamil before anything else reads it. Rare spellings are still missed.
+- **Not covered:** Questions outside the fixed kinds get quoted passages, usually in English.
 
 - **Short answers come first.** `data/answers.json` holds 239 one or two sentence answers in both languages. Each carries the exact words of the document it rests on, and a test checks those words are there.
 
@@ -55,7 +56,7 @@ To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses a
 
 `python scripts/evaluate.py <test-questions.json>` scores the 100 questions. `eval/results.json` has the latest scores and `eval/results-first-run.json` has the first run, before any fixes.
 
-`eval/chat_dev.json` has 264 questions written while improving the patterns. Every miss in it was used to fix something, so it guards against regressions and is not an accuracy score.
+`eval/chat_dev.json` has 384 questions written while improving the patterns. Every miss in it was used to fix something, so it guards against regressions and is not an accuracy score.
 
 Read the scores with these limits in mind:
 
