@@ -36,7 +36,7 @@ _WORDS = {
     # question words
     "எவ்ளோ": "எவ்வளவு", "எவ்ளவு": "எவ்வளவு", "எத்தன": "எத்தனை", "எப்போ": "எப்போது", "எப்ப": "எப்போது", "எங்கே": "எங்கே", "என்னெல்லாம்": "என்னென்ன", "என்னவெல்லாம்": "என்னென்ன", "யாரு": "யார்",
     "வேணும்": "வேண்டும்", "வேணுமா": "வேண்டுமா", "வேணாம்": "வேண்டாம்", "குடுப்பாங்களா": "தருவார்களா", "தருவாங்களா": "தருவார்களா", "தருவாங்க": "தருவார்கள்", "குடுப்பாங்க": "தருவார்கள்", "கேப்பாங்க": "கேட்பார்கள்",
-    "கெடைக்குமா": "கிடைக்குமா", "கிடைக்காதா": "கிடைக்குமா", "கெடைக்காதா": "கிடைக்குமா", "சேர்ப்பாங்களா": "சேர முடியுமா", "சேத்துப்பாங்களா": "சேர முடியுமா", "சேர்த்துப்பாங்களா": "சேர முடியுமா", "சேரலாங்களா": "சேரலாமா",
+    "தருமா": "தருவார்களா", "கேக்கலாமா": "கேட்கலாமா", "எடுக்கலாமா": "பெறலாமா", "கெடைக்குமா": "கிடைக்குமா", "கிடைக்காதா": "கிடைக்குமா", "கெடைக்காதா": "கிடைக்குமா", "சேர்ப்பாங்களா": "சேர முடியுமா", "சேத்துப்பாங்களா": "சேர முடியுமா", "சேர்த்துப்பாங்களா": "சேர முடியுமா", "சேரலாங்களா": "சேரலாமா",
     # time and small words
     "இப்போ": "இப்போது", "இப்ப": "இப்போது", "இன்னைக்கு": "இன்று", "நாளைக்கு": "நாளை", "முன்னாடி": "முன்பு", "முன்னாடியே": "முன்பே", "அப்புறம்": "பிறகு", "பின்னாடி": "பிறகு", "வேற": "வேறு", "மட்டுந்தான்": "மட்டும்",
     "யாருமே": "யாரும்", "எதுவுமே": "எதுவும்", "ஒண்ணும்": "எதுவும்", "ஒன்னும்": "எதுவும்", "சொந்தமா": "சொந்தமாக", "சுயமா": "சுயமாக", "மாசாமாசம்": "மாதந்தோறும்", "ஏற்கனவே": "ஏற்கெனவே", "ரொம்ப": "மிகவும்",
@@ -56,6 +56,8 @@ _WORDS = {
 }
 # Beginnings of words, so that case endings survive: பொண்ணுக்கு -> மகளுக்கு
 _STEMS = (
+    (rf"{B}வயி(?:த்துல|ற்றில்|த்தில்)(?=\s*(?:[.,]|$))", "கர்ப்பமாக உள்ளது"), (rf"{B}(?:வெ|வ)ச்சிருக்", "வைத்திருக்"), (rf"{B}செத்து{E}", "இறந்து"), (rf"{B}(?:பாத்து|பார்த்து)க்க?[றி]", "பார்த்துக்கொள்கிற"), (rf"{B}பாடுபட(?:ு)?[றகி][{T}]*", "விவசாயம் செய்கிறேன்"), (rf"{B}(?:மூத்தவ|பெரியவ)(?=[ளன]ுக்கு)", "மூத்தவ"),
+    (rf"{B}(?:கல்யாணம்|திருமணம்) ஆகாத பொண்ணு{E}", "திருமணம் ஆகாத பெண்"), (rf"(?<=சதவீதம்)னு{E}", ""), (rf"{B}பி\.?எ(?:ச்|ஸ்)\.?டி\.?", "PhD"),
     (rf"{B}(மாசம்|மாதம்|மாசா|மாத)\s+ஆயிரம்{E}", r"\1 1000"), (rf"{B}லோன(?=[{T}])", "கடன"), (rf"{B}(?:ரிட்டயர்டு?|ரிட்டையர்டு?)(?: ஆன)?", "ஓய்வுபெற்ற"), (rf"{B}முடிஞ்சு{E}", "முடிந்து"), (rf"{B}(?:பிரிஞ்சு)", "பிரிந்து"),
     (r"(?<![\d.])(\d{1,2})th\b(?=[^.]*[\u0b80-\u0bff])", r"\1-ம் வகுப்பு"),
     (r"((?:19|20)\d\d) ?(?:ல|லே|இல|ல்ல)(?![\u0b80-\u0bff])", r"\1 இல்"), (rf"(?<!\d )(?<!\d){B}மாசமா(?:க)?(?= ?இருக்)", "கர்ப்பமாக"), (rf"{B}வயி(?:த்துல|ற்றில்|த்தில)\s*(?=இருக்|வளர|உள்ள)", "கர்ப்பமாக "),
@@ -84,10 +86,11 @@ def _in_tamil(t: str) -> str:
     # Places: நிலத்துல, தமிழ்நாட்டுல, பள்ளியில
     t = re.sub(rf"(?<=[{T}])த்துல{E}", "த்தில்", t)
     t = re.sub(rf"(?<=[{T}])ட்டுல{E}", "ட்டில்", t)
-    t = re.sub(rf"(?<=[{T}]{{3}})(?<!ஆங்க)ில{E}", "ில்", t)
+    t = re.sub(rf"(?<=[{T}]{{3}})(?<!ஆங்க)(?<!மாந)ில{E}", "ில்", t)
     t = re.sub(rf"(?<=[{T}])ைல{E}", "ையில்", t)
     # வாங்குறார் -> வாங்குகிறார்
     t = re.sub(rf"(?<=[{T}])ுற(?=(?:ார்?|ேன்|ான்|ாள்|ோம்|ாங்க){E})", "ுகிற", t)
+    t = re.sub(rf"தில்ல{E}", "தில்லை", t)
     t = re.sub(rf"{B}ஐடிஐல{E}", "ஐடிஐ", t)
     # From one class to another
     t = re.sub(rf"(\d+)-ம் வகுப்பு(?:ல|ில்|ுல)?\s*(?:இருந்து|லேர்ந்து|முதல்)\s*(\d+|பன்னிரண்டு|பன்னெண்டு)(?:-ம் வகுப்பு)?\s*(?:வரைக்கும்|வரை)?", lambda m: f"{m[1]} முதல் {m[2] if m[2].isdigit() else 12} வரை", t)
@@ -122,6 +125,7 @@ _LATIN = {
     "1": "onnu", "2": "rendu", "3": "moonu", "4": "naalu", "5": "anju", "10": "pathu", "20": "iruvathu irubathu", "30": "muppathu", "40": "naapathu narpathu", "50": "ambathu aimbathu", "60": "aruvathu arubathu", "70": "eluvathu ezhubathu", "தவறான": "thappaana thappana", "கொடுத்து": "kuduthu koduthu", "வாங்கினால்": "vaangita vaangitta vanginal", "என்ன ஆகும்": "enna-aagum", "ஆகும்": "aagum agum",
     "வங்கி": "bank", "காப்பீடு": "insurance", "தனியார்": "private", "பள்ளி": "school schoolu", "பள்ளியில்": "schoolla", "கல்லூரி": "college collegeu", "கல்லூரியில்": "collegela", "அரசு": "government govt arasu", "இருந்து": "irundhu irunthu", "விபத்து": "vibathu vibaththu", "மழை": "mazhai", "போனால்": "pona-l ponaal", "கை": "kai", "கால்": "kaal", "மாற்றுத்திறனாளி": "maatruthiranali matruthiranali", "முதியோர்": "mudhiyor muthiyor",
     "கணக்கு": "account accountu", "கடன்": "loan loanu", "வாங்கினேன்": "vaanginen vanginen vangunen", "வாங்கிவிட்டேன்": "vaangiten vangiten", "போன": "pona", "வரை": "varaikum varaikkum", "செய்யலாமா": "pannalama panlama", "செய்யலாம்": "pannalam", "சம்பளம்": "sambalam", "கூலி ": "coolie", "வரும்": "varum", "வருமா": "varuma", "நடுவில்": "nadula naduvula", "வெளியே": "veliya veliye", "வர": "vara", "செல்வமகள்": "selvamagal", "தங்கம்": "thangam", "கார்": "caru", "அண்ணன்": "annan-", "தங்கைக்கு": "thangachiku thangaiku", "தம்பிக்கு": "thambiku thambikku", "மனைவிக்கு": "manaiviku pondattiku", "கணவருக்கு": "purushanuku", "கட்டுகிறோம்": "kattrom katturom", "கட்டுகிறேன்": "kattren katturen", "எல்லாரும்": "ellarum ellorum", "பார்த்து": "paathu parthu", "என்ன ஆச்சு": "ennaachu", "ஆனது": "aachu", "விண்ணப்பம்": "application", "சதவீதம்": "sathaveetham",
+    "போக": "poga", "முடியவில்லை": "mudiyala mudiyalai", "ஊனம்": "disability oonam",
     "மருந்து": "marunthu", "மாத்திரை": "mathirai", "காய்ச்சல்": "kaichal", "இன்று": "innaiku inniku", "இப்போது": "ippo ippa", "சொல்லுங்கள்": "sollunga", "விதவை": "vidhavai vithavai", "ஊனம்": "oonam", "தையல்": "thaiyal thayal", "தச்சர்": "thachar", "மட்டும்": "mattum", "காப்பீட்டு": "kaapeetu kaappeettu kappeettu", "அட்டை": "attai", "மகள்கள்": "ponnunga-", "சரியாக": "sariyaa sariya",
 }
 _BY_SOUND = {_sound(w): ta for ta, words in _LATIN.items() for w in words.split() if "-" not in w}
@@ -131,18 +135,38 @@ _ENGLISH = set("a an i in on is it of to or no not so do go me my we he she the 
 _SURE = {_sound(w) for w in "varuma mazhai enaku vayasu vayathu kidaikuma iruku irukku illai evlo evvalavu epdi eppadi eppo naan venum panam maasam varusham mudiyuma seralama velai udhavi ponnu paiyan kalyanam padikiren iruken pandren poranthu porandhu yaarum pannala ethana".split()}
 
 
+# Short replies to a question: one of these is enough, as the app already knows what was asked.
+_REPLY = {
+    "ஆமா": "ama aama amam aamaa aam", "இல்லை": "illa illai ille illainga illanga", "தான்": "dhan than thaan dhaan", "உள்ளது": "iruku irukku irukkunga irukunga", "இன்னும்": "innum", "கட்டவில்லை": "kattala kattalai", "வாங்கவில்லை": "vaangala vangala",
+    "கிராமம்": "gramam kiramam graamam", "ஆண்": "aan", "பெண்": "ponnu pen", "நன்செய்": "nanjai nansei", "புன்செய்": "punjai punsei", "நானே": "naane nane", "செய்வேன்": "seiven seyven", "சொத்து": "sothu soththu", "கார்": "car", "குத்தகை": "kuthagai kuththagai",
+    "எதுவும்": "edhuvum ethuvum edhum", "பள்ளி": "palli pallikoodam", "ஏக்கர்": "acre yekkar", "6": "aaru aru", "7": "ezhu elu yelu", "8": "ettu", "9": "onbathu ombathu", "வருடம்": "varusham", "ஒன்றரை": "onnarai onrarai", "அரை": "arai", "குழந்தை": "kuzhandhai kulanthai",
+    "தெரியாது": "theriyathu theriyadhu theriyala theriyathunga", "கிடையாது": "kidaiyathu kidayadhu", "பெயரில்": "perla peyaril", "மகள்கள்": "ponnunga", "அரசு": "arasu", "போகவில்லை": "pogala pogalai", "தமிழ்நாட்டில்": "tamilnadula", "வங்கியில்": "bankla",
+}
+
+
 def in_english_letters(text: str) -> bool:
     words = [_sound(w) for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in _ENGLISH]
     return sum(w in _SURE for w in words) >= 1 and sum(w in _BY_SOUND for w in words) >= 2
 
 
-def written(text: str) -> str:
-    """The message in written Tamil. English questions come back unchanged."""
+def _reply_words(t: str) -> str:
+    known = _BY_SOUND | {_sound(w): ta for ta, words in _REPLY.items() for w in words.split()}
+    clear = {_sound(w) for w in "ama aama amam illa illai dhan dhaan iruku irukku naane rendu moonu ponnu kooli yaarum innum nanjai punjai gramam varusham vayasu latcham edhuvum seiven panren pandren kattala vaangala vanginen aagala mudhal kuthagai arasu palli sothu theriyathu theriyala kidaiyathu paiyan velai aan perla pogala sondhama sonthama onnu maasam rendavathu".split()}
+    words = re.findall(r"[A-Za-z]+", t)
+    if not any(_sound(w) in clear and w.lower() not in _ENGLISH for w in words):
+        return t
+    return re.sub(r"[A-Za-z]+", lambda m: m[0] if m[0].lower() in _ENGLISH - {"acre"} else known.get(_sound(m[0]), m[0]), t)
+
+
+def written(text: str, reply: bool = False) -> str:
+    """The message in written Tamil. English comes back unchanged. reply: it answers a question the app asked."""
     t = unicodedata.normalize("NFC", text).replace("\u200c", "").replace("\u200d", "")
     if not re.search(rf"[{T}]", t):  # quick typing: "im 41", "dont"
         for a, b in ((r"\bim\b", "I'm"), (r"\bive\b", "I've"), (r"\b(do|does|did|is|are|was|has|have|ca|wo)nt\b(?<!\bwont\b(?= ))", r"\1n't"), (r"\bcannot\b", "can not")):
             t = re.sub(a, b, t, flags=re.I)
-    if in_english_letters(t):
+    if reply and not re.search(rf"[{T}]", t):
+        t = _reply_words(t)
+    elif in_english_letters(t):
         t = re.sub(r"[A-Za-z]+", lambda m: m[0] if m[0].lower() in _ENGLISH - {"nan"} else _BY_SOUND.get(_sound(m[0]), m[0]), t)
         t = re.sub(r"-?\b(?:la|le)\b", " ", t)
     return _in_tamil(t) if re.search(rf"[{T}]", t) else t

@@ -1,0 +1,1682 @@
+[
+{
+"field": "age",
+"reply": "34",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "I'm 34",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "im 34 now",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "34 aagudhu",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "34 vayasu",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "முப்பத்தி நாலு",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "34 ஆகுது",
+"value": "34"
+},
+{
+"field": "age",
+"reply": "she is 71",
+"value": "71"
+},
+{
+"field": "age",
+"reply": "அவருக்கு 71 ஆச்சு",
+"value": "71"
+},
+{
+"field": "age",
+"reply": "he turned 71 last month",
+"value": "71"
+},
+{
+"field": "age",
+"reply": "around 45 i think",
+"value": "45"
+},
+{
+"field": "age",
+"reply": "sixty two",
+"value": "62"
+},
+{
+"field": "gender",
+"reply": "female",
+"value": "female"
+},
+{
+"field": "gender",
+"reply": "I'm a woman",
+"value": "female"
+},
+{
+"field": "gender",
+"reply": "பொண்ணு",
+"value": "female"
+},
+{
+"field": "gender",
+"reply": "பொம்பள",
+"value": "female"
+},
+{
+"field": "gender",
+"reply": "ஆம்பளை",
+"value": "male"
+},
+{
+"field": "gender",
+"reply": "ponnu",
+"value": "female"
+},
+{
+"field": "gender",
+"reply": "male",
+"value": "male"
+},
+{
+"field": "gender",
+"reply": "he is a man",
+"value": "male"
+},
+{
+"field": "gender",
+"reply": "aan",
+"value": "male"
+},
+{
+"field": "gender",
+"reply": "lady",
+"value": "female"
+},
+{
+"field": "state",
+"reply": "Tamil Nadu",
+"value": "tamil_nadu"
+},
+{
+"field": "state",
+"reply": "tamilnadu la dhan",
+"value": "tamil_nadu"
+},
+{
+"field": "state",
+"reply": "தமிழ்நாடு தான்",
+"value": "tamil_nadu"
+},
+{
+"field": "state",
+"reply": "yes in tamil nadu, near Salem",
+"value": "tamil_nadu"
+},
+{
+"field": "area",
+"reply": "village",
+"value": "rural"
+},
+{
+"field": "area",
+"reply": "கிராமம் தான்",
+"value": "rural"
+},
+{
+"field": "area",
+"reply": "gramam",
+"value": "rural"
+},
+{
+"field": "area",
+"reply": "in a village near Erode",
+"value": "rural"
+},
+{
+"field": "area",
+"reply": "டவுன்ல இருக்கோம்",
+"value": "urban"
+},
+{
+"field": "area",
+"reply": "town",
+"value": "urban"
+},
+{
+"field": "area",
+"reply": "கிராமத்துல தான்",
+"value": "rural"
+},
+{
+"field": "community",
+"reply": "SC",
+"value": "sc"
+},
+{
+"field": "community",
+"reply": "we are bc",
+"value": "bc"
+},
+{
+"field": "community",
+"reply": "எம்பிசி",
+"value": "mbc"
+},
+{
+"field": "community",
+"reply": "MBC dhan",
+"value": "mbc"
+},
+{
+"field": "community",
+"reply": "பிசி",
+"value": "bc"
+},
+{
+"field": "community",
+"reply": "எஸ்சி",
+"value": "sc"
+},
+{
+"field": "community",
+"reply": "பிற்படுத்தப்பட்டோர்",
+"value": "bc"
+},
+{
+"field": "annual_family_income",
+"reply": "2 lakh",
+"value": "200000"
+},
+{
+"field": "annual_family_income",
+"reply": "about 80 thousand",
+"value": "80000"
+},
+{
+"field": "annual_family_income",
+"reply": "ரெண்டு லட்சம் இருக்கும்",
+"value": "200000"
+},
+{
+"field": "annual_family_income",
+"reply": "மாசம் 12000",
+"value": "144000"
+},
+{
+"field": "annual_family_income",
+"reply": "12000 a month",
+"value": "144000"
+},
+{
+"field": "annual_family_income",
+"reply": "80k",
+"value": "80000"
+},
+{
+"field": "annual_family_income",
+"reply": "ஒன்றரை லட்சம்",
+"value": "150000"
+},
+{
+"field": "annual_family_income",
+"reply": "rendu latcham",
+"value": "200000"
+},
+{
+"field": "annual_family_income",
+"reply": "தொண்ணூறாயிரம்",
+"value": "90000"
+},
+{
+"field": "annual_family_income",
+"reply": "around 1.5 lakhs a year",
+"value": "150000"
+},
+{
+"field": "annual_family_income",
+"reply": "எம்பதாயிரம் ரூபா",
+"value": "80000"
+},
+{
+"field": "below_poverty_line",
+"reply": "yes we have the BPL card",
+"value": "True"
+},
+{
+"field": "below_poverty_line",
+"reply": "ஆமா, பிபிஎல் கார்டு இருக்கு",
+"value": "True"
+},
+{
+"field": "below_poverty_line",
+"reply": "no we are not bpl",
+"value": "False"
+},
+{
+"field": "below_poverty_line",
+"reply": "illa",
+"value": "False"
+},
+{
+"field": "below_poverty_line",
+"reply": "ama",
+"value": "True"
+},
+{
+"field": "below_poverty_line",
+"reply": "aama iruku",
+"value": "True"
+},
+{
+"field": "pays_tax_self",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "pays_tax_self",
+"reply": "no i don't pay",
+"value": "False"
+},
+{
+"field": "pays_tax_self",
+"reply": "இல்ல கட்டறதில்ல",
+"value": "False"
+},
+{
+"field": "pays_tax_self",
+"reply": "இல்லைங்க",
+"value": "False"
+},
+{
+"field": "pays_tax_self",
+"reply": "illa kattala",
+"value": "False"
+},
+{
+"field": "pays_tax_self",
+"reply": "yes every year",
+"value": "True"
+},
+{
+"field": "pays_tax_self",
+"reply": "ஆமா கட்டறேன்",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "yes, in SBI",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "இருக்குங்க",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "iruku",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "ama iruku",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "yep canara bank",
+"value": "True"
+},
+{
+"field": "has_bank_account",
+"reply": "not yet",
+"value": "False"
+},
+{
+"field": "has_bank_account",
+"reply": "இன்னும் இல்ல",
+"value": "False"
+},
+{
+"field": "has_bank_account",
+"reply": "இந்தியன் பேங்க்ல இருக்கு",
+"value": "True"
+},
+{
+"field": "pays_income_tax",
+"reply": "no one",
+"value": "False"
+},
+{
+"field": "pays_income_tax",
+"reply": "யாரும் கட்டல",
+"value": "False"
+},
+{
+"field": "pays_income_tax",
+"reply": "nobody does",
+"value": "False"
+},
+{
+"field": "pays_income_tax",
+"reply": "yaarum illa",
+"value": "False"
+},
+{
+"field": "pays_income_tax",
+"reply": "my husband does",
+"value": "True"
+},
+{
+"field": "pays_income_tax",
+"reply": "ஆமா, என் வீட்டுக்காரர் கட்டறார்",
+"value": "True"
+},
+{
+"field": "owns_farmland",
+"reply": "yes 2 acres",
+"value": "True"
+},
+{
+"field": "owns_farmland",
+"reply": "its in my name",
+"value": "True"
+},
+{
+"field": "owns_farmland",
+"reply": "என் பேர்ல தான்",
+"value": "True"
+},
+{
+"field": "owns_farmland",
+"reply": "இல்ல, அப்பா பேர்ல இருக்கு",
+"value": "False"
+},
+{
+"field": "owns_farmland",
+"reply": "no, it's my father's",
+"value": "False"
+},
+{
+"field": "owns_farmland",
+"reply": "illa kuthagai dhan",
+"value": "False"
+},
+{
+"field": "farms_land",
+"reply": "yes paddy",
+"value": "True"
+},
+{
+"field": "farms_land",
+"reply": "ஆமா நெல்லு போடறோம்",
+"value": "True"
+},
+{
+"field": "farms_land",
+"reply": "we grow vegetables",
+"value": "True"
+},
+{
+"field": "farms_land",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "land_acres",
+"reply": "2 acres",
+"value": "2.0"
+},
+{
+"field": "land_acres",
+"reply": "rendu acre",
+"value": "2.0"
+},
+{
+"field": "land_acres",
+"reply": "ஒன்றரை ஏக்கர்",
+"value": "1.5"
+},
+{
+"field": "land_acres",
+"reply": "one and a half",
+"value": "1.5"
+},
+{
+"field": "land_acres",
+"reply": "அரை ஏக்கர்",
+"value": "0.5"
+},
+{
+"field": "land_acres",
+"reply": "80 cent",
+"value": "0.8"
+},
+{
+"field": "land_acres",
+"reply": "மூணு",
+"value": "3.0"
+},
+{
+"field": "land_acres",
+"reply": "no land",
+"value": "0.0"
+},
+{
+"field": "land_acres",
+"reply": "நிலம் இல்ல",
+"value": "0.0"
+},
+{
+"field": "land_type",
+"reply": "dry",
+"value": "dry"
+},
+{
+"field": "land_type",
+"reply": "புஞ்சை",
+"value": "dry"
+},
+{
+"field": "land_type",
+"reply": "nanjai",
+"value": "wet"
+},
+{
+"field": "land_type",
+"reply": "நஞ்சை நிலம்",
+"value": "wet"
+},
+{
+"field": "land_type",
+"reply": "its wet land",
+"value": "wet"
+},
+{
+"field": "land_acquired",
+"reply": "bought in 2015",
+"value": "before_feb_2019"
+},
+{
+"field": "land_acquired",
+"reply": "2010 la vanginen",
+"value": "before_feb_2019"
+},
+{
+"field": "land_acquired",
+"reply": "2012ல வாங்கினேன்",
+"value": "before_feb_2019"
+},
+{
+"field": "land_acquired",
+"reply": "got it from my father when he died in 2021",
+"value": "inherited_later"
+},
+{
+"field": "land_acquired",
+"reply": "தாத்தா காலத்துல இருந்து இருக்கு",
+"value": "before_feb_2019"
+},
+{
+"field": "land_acquired",
+"reply": "bought it in 2022",
+"value": "bought_later"
+},
+{
+"field": "land_acquired",
+"reply": "before 2019",
+"value": "before_feb_2019"
+},
+{
+"field": "land_acquired",
+"reply": "அப்பா 2021ல இறந்ததும் என் பேருக்கு வந்துச்சு",
+"value": "inherited_later"
+},
+{
+"field": "in_land_records_aug_2019",
+"reply": "yes it was",
+"value": "True"
+},
+{
+"field": "in_land_records_aug_2019",
+"reply": "ஆமா இருந்துச்சு",
+"value": "True"
+},
+{
+"field": "cultivates_directly",
+"reply": "yes i do it myself",
+"value": "True"
+},
+{
+"field": "cultivates_directly",
+"reply": "நானே தான் செய்றேன்",
+"value": "True"
+},
+{
+"field": "cultivates_directly",
+"reply": "naane dhan",
+"value": "True"
+},
+{
+"field": "crop_and_area_notified",
+"reply": "yes the officer told me",
+"value": "True"
+},
+{
+"field": "crop_and_area_notified",
+"reply": "ஆமா அறிவிச்சிருக்காங்க",
+"value": "True"
+},
+{
+"field": "crop_and_area_notified",
+"reply": "no idea",
+"value": "?"
+},
+{
+"field": "has_water_source_with_pump",
+"reply": "yes borewell with motor",
+"value": "True"
+},
+{
+"field": "has_water_source_with_pump",
+"reply": "போர் இருக்கு, மோட்டார் இருக்கு",
+"value": "True"
+},
+{
+"field": "has_water_source_with_pump",
+"reply": "we share one with my brother",
+"value": "True"
+},
+{
+"field": "has_water_source_with_pump",
+"reply": "no well",
+"value": "False"
+},
+{
+"field": "farm_worker_type",
+"reply": "farm labourer",
+"value": "agricultural_labourer"
+},
+{
+"field": "farm_worker_type",
+"reply": "கூலி வேலை",
+"value": "agricultural_labourer"
+},
+{
+"field": "farm_worker_type",
+"reply": "small farmer",
+"value": "small_farmer"
+},
+{
+"field": "farm_worker_type",
+"reply": "சின்ன விவசாயி",
+"value": "small_farmer"
+},
+{
+"field": "farm_worker_type",
+"reply": "none of these",
+"value": "none"
+},
+{
+"field": "farm_worker_type",
+"reply": "எதுவும் இல்ல",
+"value": "none"
+},
+{
+"field": "farm_worker_type",
+"reply": "வயல்ல கூலி வேலை",
+"value": "agricultural_labourer"
+},
+{
+"field": "farm_worker_type",
+"reply": "tea estate",
+"value": "fishing_or_plantation_worker"
+},
+{
+"field": "farm_worker_type",
+"reply": "kooli velai",
+"value": "agricultural_labourer"
+},
+{
+"field": "farm_worker_type",
+"reply": "i fish in the lake",
+"value": "fishing_or_plantation_worker"
+},
+{
+"field": "family_government_job",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "family_government_job",
+"reply": "yes my husband is a teacher in govt school",
+"value": "True"
+},
+{
+"field": "family_government_job",
+"reply": "யாரும் இல்ல",
+"value": "False"
+},
+{
+"field": "family_monthly_pension",
+"reply": "none",
+"value": "0"
+},
+{
+"field": "family_monthly_pension",
+"reply": "no pension",
+"value": "0"
+},
+{
+"field": "family_monthly_pension",
+"reply": "0",
+"value": "0"
+},
+{
+"field": "family_monthly_pension",
+"reply": "யாருக்கும் இல்ல",
+"value": "0"
+},
+{
+"field": "family_monthly_pension",
+"reply": "my father gets 25000",
+"value": "25000"
+},
+{
+"field": "family_monthly_pension",
+"reply": "இல்ல",
+"value": "0"
+},
+{
+"field": "family_monthly_pension",
+"reply": "nobody gets one",
+"value": "0"
+},
+{
+"field": "family_public_office",
+"reply": "no way",
+"value": "False"
+},
+{
+"field": "family_registered_professional",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "non_resident_indian",
+"reply": "no, i live here",
+"value": "False"
+},
+{
+"field": "in_other_pension_scheme",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "in_other_pension_scheme",
+"reply": "yes PF is cut from salary",
+"value": "True"
+},
+{
+"field": "in_other_pension_scheme",
+"reply": "பிஎஃப் பிடிக்கிறாங்க",
+"value": "True"
+},
+{
+"field": "in_other_pension_scheme",
+"reply": "இல்ல எதுவும் இல்ல",
+"value": "False"
+},
+{
+"field": "will_do_manual_work",
+"reply": "yes ready",
+"value": "True"
+},
+{
+"field": "will_do_manual_work",
+"reply": "தயாரா இருக்கேன்",
+"value": "True"
+},
+{
+"field": "will_do_manual_work",
+"reply": "செய்வேன்",
+"value": "True"
+},
+{
+"field": "will_do_manual_work",
+"reply": "ama seiven",
+"value": "True"
+},
+{
+"field": "will_do_manual_work",
+"reply": "sure, any work",
+"value": "True"
+},
+{
+"field": "traditional_trade",
+"reply": "yes i am a potter",
+"value": "True"
+},
+{
+"field": "traditional_trade",
+"reply": "ஆமா தச்சு வேலை",
+"value": "True"
+},
+{
+"field": "traditional_trade",
+"reply": "no i drive an auto",
+"value": "False"
+},
+{
+"field": "traditional_trade",
+"reply": "tailor",
+"value": "True"
+},
+{
+"field": "self_employed",
+"reply": "yes own shop",
+"value": "True"
+},
+{
+"field": "self_employed",
+"reply": "சொந்தமா தான் பண்றேன்",
+"value": "True"
+},
+{
+"field": "self_employed",
+"reply": "no i work for a company",
+"value": "False"
+},
+{
+"field": "self_employed",
+"reply": "sondhama dhan panren",
+"value": "True"
+},
+{
+"field": "similar_loan_last_5_years",
+"reply": "never",
+"value": "False"
+},
+{
+"field": "similar_loan_last_5_years",
+"reply": "இல்ல வாங்கினதே இல்ல",
+"value": "False"
+},
+{
+"field": "similar_loan_last_5_years",
+"reply": "took mudra loan 2 years ago",
+"value": "True"
+},
+{
+"field": "similar_loan_last_5_years",
+"reply": "yes mudra, two years back",
+"value": "True"
+},
+{
+"field": "family_member_in_vishwakarma",
+"reply": "no one",
+"value": "False"
+},
+{
+"field": "unemployed",
+"reply": "yes no job",
+"value": "True"
+},
+{
+"field": "unemployed",
+"reply": "வேலை இல்ல",
+"value": "True"
+},
+{
+"field": "unemployed",
+"reply": "வேலைக்கு போகல",
+"value": "True"
+},
+{
+"field": "unemployed",
+"reply": "no i work in a shop",
+"value": "False"
+},
+{
+"field": "unemployed",
+"reply": "வேலைக்குப் போறேன்",
+"value": "False"
+},
+{
+"field": "unemployed",
+"reply": "he can't work",
+"value": "True"
+},
+{
+"field": "poor_household",
+"reply": "yes we are poor",
+"value": "True"
+},
+{
+"field": "poor_household",
+"reply": "ஆமா தர முடியும்",
+"value": "True"
+},
+{
+"field": "household_has_lpg",
+"reply": "no we use firewood",
+"value": "False"
+},
+{
+"field": "household_has_lpg",
+"reply": "இல்ல விறகு அடுப்பு தான்",
+"value": "False"
+},
+{
+"field": "household_has_lpg",
+"reply": "yes one cylinder",
+"value": "True"
+},
+{
+"field": "household_has_piped_gas",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "pregnant_or_new_mother",
+"reply": "yes 5 months",
+"value": "True"
+},
+{
+"field": "pregnant_or_new_mother",
+"reply": "ஆமா அஞ்சு மாசம்",
+"value": "True"
+},
+{
+"field": "pregnant_or_new_mother",
+"reply": "baby is 3 months old",
+"value": "True"
+},
+{
+"field": "pregnant_or_new_mother",
+"reply": "கர்ப்பமா இருக்கேன்",
+"value": "True"
+},
+{
+"field": "birth_order",
+"reply": "first",
+"value": "1"
+},
+{
+"field": "birth_order",
+"reply": "first baby",
+"value": "1"
+},
+{
+"field": "birth_order",
+"reply": "second one",
+"value": "2"
+},
+{
+"field": "birth_order",
+"reply": "மொத குழந்தை",
+"value": "1"
+},
+{
+"field": "birth_order",
+"reply": "ரெண்டாவது",
+"value": "2"
+},
+{
+"field": "birth_order",
+"reply": "mudhal kuzhandhai",
+"value": "1"
+},
+{
+"field": "birth_order",
+"reply": "2nd",
+"value": "2"
+},
+{
+"field": "birth_order",
+"reply": "மூணாவது",
+"value": "3"
+},
+{
+"field": "new_child_is_girl",
+"reply": "girl",
+"value": "True"
+},
+{
+"field": "new_child_is_girl",
+"reply": "பெண் குழந்தை",
+"value": "True"
+},
+{
+"field": "new_child_is_girl",
+"reply": "it's a boy",
+"value": "False"
+},
+{
+"field": "new_child_is_girl",
+"reply": "பையன்",
+"value": "False"
+},
+{
+"field": "new_child_is_girl",
+"reply": "ponnu dhan",
+"value": "True"
+},
+{
+"field": "disadvantaged_card",
+"reply": "yes e-shram",
+"value": "True"
+},
+{
+"field": "disadvantaged_card",
+"reply": "ரேஷன் கார்டு இருக்கு",
+"value": "True"
+},
+{
+"field": "disadvantaged_card",
+"reply": "e-shram card iruku",
+"value": "True"
+},
+{
+"field": "daughters",
+"reply": "one",
+"value": "1"
+},
+{
+"field": "daughters",
+"reply": "ஒரு பொண்ணு",
+"value": "1"
+},
+{
+"field": "daughters",
+"reply": "two girls",
+"value": "2"
+},
+{
+"field": "daughters",
+"reply": "rendu ponnu",
+"value": "2"
+},
+{
+"field": "daughters",
+"reply": "ஒண்ணு தான்",
+"value": "1"
+},
+{
+"field": "daughters",
+"reply": "none",
+"value": "0"
+},
+{
+"field": "sons",
+"reply": "no sons",
+"value": "0"
+},
+{
+"field": "sons",
+"reply": "பையன் இல்ல",
+"value": "0"
+},
+{
+"field": "sons",
+"reply": "0",
+"value": "0"
+},
+{
+"field": "sons",
+"reply": "ஒரு பையன்",
+"value": "1"
+},
+{
+"field": "sons",
+"reply": "paiyan illa",
+"value": "0"
+},
+{
+"field": "sons",
+"reply": "one son",
+"value": "1"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "she is 4",
+"value": "4"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "4 வயசு",
+"value": "4"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "நாலு",
+"value": "4"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "8 months",
+"value": "0"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "ஒன்றரை வயசு",
+"value": "1"
+},
+{
+"field": "youngest_daughter_age",
+"reply": "just born",
+"value": "0"
+},
+{
+"field": "sukanya_accounts_in_family",
+"reply": "none yet",
+"value": "0"
+},
+{
+"field": "sukanya_accounts_in_family",
+"reply": "ஒண்ணும் இல்ல",
+"value": "0"
+},
+{
+"field": "sukanya_accounts_in_family",
+"reply": "one, for my elder girl",
+"value": "1"
+},
+{
+"field": "sukanya_accounts_in_family",
+"reply": "இன்னும் ஆரம்பிக்கல",
+"value": "0"
+},
+{
+"field": "sukanya_accounts_in_family",
+"reply": "innum illa",
+"value": "0"
+},
+{
+"field": "parent_sterilised_before_49",
+"reply": "yes i did at 32",
+"value": "True"
+},
+{
+"field": "parent_sterilised_before_49",
+"reply": "ஆமா 35 வயசுல",
+"value": "True"
+},
+{
+"field": "parent_sterilised_before_49",
+"reply": "not done",
+"value": "False"
+},
+{
+"field": "tn_domicile_10_years",
+"reply": "yes since birth",
+"value": "True"
+},
+{
+"field": "tn_domicile_10_years",
+"reply": "பொறந்ததுல இருந்து இங்க தான்",
+"value": "True"
+},
+{
+"field": "tn_domicile_10_years",
+"reply": "30 years",
+"value": "True"
+},
+{
+"field": "tn_domicile_10_years",
+"reply": "ஆமா பரம்பரையா",
+"value": "True"
+},
+{
+"field": "course",
+"reply": "BSc",
+"value": "degree_3_year"
+},
+{
+"field": "course",
+"reply": "8th",
+"value": "class_8"
+},
+{
+"field": "course",
+"reply": "எட்டாவது",
+"value": "class_8"
+},
+{
+"field": "course",
+"reply": "class 8",
+"value": "class_8"
+},
+{
+"field": "course",
+"reply": "b.com first year",
+"value": "degree_3_year"
+},
+{
+"field": "course",
+"reply": "BE civil",
+"value": "professional_degree"
+},
+{
+"field": "course",
+"reply": "டிப்ளமா",
+"value": "diploma"
+},
+{
+"field": "course",
+"reply": "ITI",
+"value": "iti"
+},
+{
+"field": "course",
+"reply": "பி.ஏ.",
+"value": "degree_3_year"
+},
+{
+"field": "course",
+"reply": "பிளஸ் டூ",
+"value": "class_11_12"
+},
+{
+"field": "course",
+"reply": "nursing",
+"value": "professional_degree"
+},
+{
+"field": "course",
+"reply": "MA",
+"value": "postgraduate"
+},
+{
+"field": "course",
+"reply": "phd",
+"value": "phd"
+},
+{
+"field": "institution",
+"reply": "government",
+"value": "government"
+},
+{
+"field": "institution",
+"reply": "govt college",
+"value": "government"
+},
+{
+"field": "institution",
+"reply": "கவர்மெண்ட்",
+"value": "government"
+},
+{
+"field": "institution",
+"reply": "தனியார் காலேஜ்",
+"value": "private"
+},
+{
+"field": "institution",
+"reply": "private",
+"value": "private"
+},
+{
+"field": "institution",
+"reply": "government school",
+"value": "government"
+},
+{
+"field": "institution",
+"reply": "arasu palli",
+"value": "government"
+},
+{
+"field": "institution",
+"reply": "உதவி பெறும் பள்ளி",
+"value": "aided"
+},
+{
+"field": "government_quota_seat",
+"reply": "yes through counselling",
+"value": "True"
+},
+{
+"field": "government_quota_seat",
+"reply": "ஆமா கவுன்சிலிங்",
+"value": "True"
+},
+{
+"field": "class_7_marks",
+"reply": "68%",
+"value": "68.0"
+},
+{
+"field": "class_7_marks",
+"reply": "68",
+"value": "68.0"
+},
+{
+"field": "class_7_marks",
+"reply": "68 percent",
+"value": "68.0"
+},
+{
+"field": "class_7_marks",
+"reply": "அறுபத்தஞ்சு",
+"value": "65.0"
+},
+{
+"field": "school_6_to_12",
+"reply": "govt school",
+"value": "government"
+},
+{
+"field": "school_6_to_12",
+"reply": "all in government school",
+"value": "government"
+},
+{
+"field": "school_6_to_12",
+"reply": "அரசுப் பள்ளி தான்",
+"value": "government"
+},
+{
+"field": "school_6_to_12",
+"reply": "கவர்மெண்ட் ஸ்கூல்",
+"value": "government"
+},
+{
+"field": "school_6_to_12",
+"reply": "private",
+"value": "private"
+},
+{
+"field": "school_6_to_12",
+"reply": "private matric school",
+"value": "private"
+},
+{
+"field": "school_6_to_12",
+"reply": "aided school",
+"value": "aided"
+},
+{
+"field": "school_6_to_12",
+"reply": "government",
+"value": "government"
+},
+{
+"field": "school_medium",
+"reply": "tamil",
+"value": "tamil"
+},
+{
+"field": "school_medium",
+"reply": "தமிழ் மீடியம்",
+"value": "tamil"
+},
+{
+"field": "school_medium",
+"reply": "english medium",
+"value": "english"
+},
+{
+"field": "recognised_tn_college",
+"reply": "yes in Madurai",
+"value": "True"
+},
+{
+"field": "recognised_tn_college",
+"reply": "ஆமா கோயம்புத்தூர்ல",
+"value": "True"
+},
+{
+"field": "recognised_tn_college",
+"reply": "yes anna university",
+"value": "True"
+},
+{
+"field": "first_higher_course",
+"reply": "yes right after 12th",
+"value": "True"
+},
+{
+"field": "first_higher_course",
+"reply": "ஆமா இது தான் மொத",
+"value": "True"
+},
+{
+"field": "first_higher_course",
+"reply": "no i finished a diploma before",
+"value": "False"
+},
+{
+"field": "management_quota_seat",
+"reply": "no, counselling",
+"value": "False"
+},
+{
+"field": "keeps_other_scholarship",
+"reply": "no other scholarship",
+"value": "False"
+},
+{
+"field": "keeps_other_scholarship",
+"reply": "வேற எதுவும் வாங்கல",
+"value": "False"
+},
+{
+"field": "distance_course",
+"reply": "no regular college",
+"value": "False"
+},
+{
+"field": "distance_course",
+"reply": "இல்ல ரெகுலர் தான்",
+"value": "False"
+},
+{
+"field": "marital_status",
+"reply": "widow",
+"value": "widowed"
+},
+{
+"field": "marital_status",
+"reply": "my husband died",
+"value": "widowed"
+},
+{
+"field": "marital_status",
+"reply": "புருஷன் இறந்துட்டார்",
+"value": "widowed"
+},
+{
+"field": "marital_status",
+"reply": "not married",
+"value": "unmarried"
+},
+{
+"field": "marital_status",
+"reply": "கல்யாணம் ஆகல",
+"value": "unmarried"
+},
+{
+"field": "marital_status",
+"reply": "married",
+"value": "married"
+},
+{
+"field": "marital_status",
+"reply": "ஆயிடுச்சு",
+"value": "married"
+},
+{
+"field": "marital_status",
+"reply": "he left me",
+"value": "deserted"
+},
+{
+"field": "marital_status",
+"reply": "kalyanam aagala",
+"value": "unmarried"
+},
+{
+"field": "marital_status",
+"reply": "divorced",
+"value": "divorced"
+},
+{
+"field": "destitute",
+"reply": "yes nobody helps me",
+"value": "True"
+},
+{
+"field": "destitute",
+"reply": "ஆமா யாரும் பாத்துக்கறதில்ல",
+"value": "True"
+},
+{
+"field": "destitute",
+"reply": "no my sons look after me",
+"value": "False"
+},
+{
+"field": "destitute",
+"reply": "yaarum illa",
+"value": "True"
+},
+{
+"field": "destitute",
+"reply": "பசங்க பாத்துக்கறாங்க",
+"value": "False"
+},
+{
+"field": "destitute",
+"reply": "no income, no family",
+"value": "True"
+},
+{
+"field": "fixed_assets",
+"reply": "nothing",
+"value": "0"
+},
+{
+"field": "fixed_assets",
+"reply": "எதுவும் இல்ல",
+"value": "0"
+},
+{
+"field": "fixed_assets",
+"reply": "around 50,000",
+"value": "50000"
+},
+{
+"field": "fixed_assets",
+"reply": "small hut worth 40000",
+"value": "40000"
+},
+{
+"field": "fixed_assets",
+"reply": "அம்பதாயிரம்",
+"value": "50000"
+},
+{
+"field": "fixed_assets",
+"reply": "2 lakhs",
+"value": "200000"
+},
+{
+"field": "fixed_assets",
+"reply": "sothu edhuvum illa",
+"value": "0"
+},
+{
+"field": "years_deserted",
+"reply": "7 years",
+"value": "7.0"
+},
+{
+"field": "years_deserted",
+"reply": "ஏழு வருஷம்",
+"value": "7.0"
+},
+{
+"field": "years_deserted",
+"reply": "aaru varusham",
+"value": "6.0"
+},
+{
+"field": "legal_separation",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "legal_separation",
+"reply": "yes from the court",
+"value": "True"
+},
+{
+"field": "legal_separation",
+"reply": "கோர்ட்ல வாங்கியாச்சு",
+"value": "True"
+},
+{
+"field": "disability_percent",
+"reply": "60%",
+"value": "60"
+},
+{
+"field": "disability_percent",
+"reply": "60",
+"value": "60"
+},
+{
+"field": "disability_percent",
+"reply": "அறுபது சதவீதம்",
+"value": "60"
+},
+{
+"field": "disability_percent",
+"reply": "no disability",
+"value": "0"
+},
+{
+"field": "getting_married",
+"reply": "yes next month",
+"value": "True"
+},
+{
+"field": "getting_married",
+"reply": "ஆமா என் பொண்ணுக்கு",
+"value": "True"
+},
+{
+"field": "days_to_marriage",
+"reply": "next month",
+"value": "30"
+},
+{
+"field": "days_to_marriage",
+"reply": "அடுத்த மாசம்",
+"value": "30"
+},
+{
+"field": "days_to_marriage",
+"reply": "3 weeks",
+"value": "21"
+},
+{
+"field": "days_to_marriage",
+"reply": "20 days",
+"value": "20"
+},
+{
+"field": "days_to_marriage",
+"reply": "ரெண்டு வாரம்",
+"value": "14"
+},
+{
+"field": "days_to_marriage",
+"reply": "married last week",
+"value": "-7"
+},
+{
+"field": "couple_of_legal_age",
+"reply": "yes 23 and 27",
+"value": "True"
+},
+{
+"field": "couple_of_legal_age",
+"reply": "ஆமா 22, 26",
+"value": "True"
+},
+{
+"field": "couple_of_legal_age",
+"reply": "bride is 17",
+"value": "False"
+},
+{
+"field": "bride_in_ration_card",
+"reply": "yes her name is there",
+"value": "True"
+},
+{
+"field": "bride_in_ration_card",
+"reply": "ஆமா இருக்கு",
+"value": "True"
+},
+{
+"field": "other_marriage_assistance",
+"reply": "not taken",
+"value": "False"
+},
+{
+"field": "other_marriage_assistance",
+"reply": "வாங்கல",
+"value": "False"
+},
+{
+"field": "family_owns_car",
+"reply": "no only a bike",
+"value": "False"
+},
+{
+"field": "family_owns_car",
+"reply": "இல்ல பைக் தான்",
+"value": "False"
+},
+{
+"field": "family_owns_car",
+"reply": "yes a swift",
+"value": "True"
+},
+{
+"field": "family_owns_car",
+"reply": "car illa",
+"value": "False"
+},
+{
+"field": "electricity_over_3600_units",
+"reply": "no about 100 a month",
+"value": "False"
+},
+{
+"field": "electricity_over_3600_units",
+"reply": "இல்ல கம்மி தான்",
+"value": "False"
+},
+{
+"field": "family_government_or_elected",
+"reply": "no",
+"value": "False"
+},
+{
+"field": "family_government_or_elected",
+"reply": "அப்பா அரசு பஸ் டிரைவர்",
+"value": "True"
+},
+{
+"field": "gst_business_over_50_lakh",
+"reply": "no business",
+"value": "False"
+},
+{
+"field": "gst_business_over_50_lakh",
+"reply": "தொழில் எதுவும் இல்ல",
+"value": "False"
+}
+]

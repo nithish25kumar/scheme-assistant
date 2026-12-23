@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import wording as w
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
-from .sorting import by_facts, personal_yes_no
+from .sorting import by_facts, personal_yes_no, refuse
 from .spoken import in_english_letters, written
 
 Call = Callable[[str, dict], Awaitable[dict]]
@@ -32,6 +32,7 @@ class State(BaseModel):
     skipped: list[str] = Field(default=[], max_length=80)
     focus: list[int] = Field(default=[], max_length=40)  # the schemes being checked
     asking: str | None = Field(default=None, max_length=40)
+    asked_again: str | None = Field(default=None, max_length=40)
 
 
 class Turn(BaseModel):
@@ -223,20 +224,21 @@ class Conversation:
                     self.s.skipped.append(ask)
                     return await self.go_on()
                 if got is not None:
-                    self.learn({**read_facts(text), ask: got})
+                    # A short reply is about what was asked. It may add facts, but never changes one already told.
+                    told = {k: v for k, v in read_facts(text).items() if getattr(self.s.profile, k) is None and k not in ("gender", "institution")} if len(text.split()) > 3 else {}
+                    self.learn({**told, ask: got})
                     return await self.go_on()
 
         plain = written(text)
         facts = read_facts(plain)
         personal = personal_yes_no(plain, facts)
-        found = await self.call("search_schemes", {"question": text, "limit": 8, "about_person": personal and len(facts) > 1})
+        found = await self.call("search_schemes", {"question": text, "limit": 8, "about_person": personal and (len(facts) > 1 or bool(facts.keys() & {"disability_percent", "marital_status"}))})
         text = plain
         refused = found["status"] != "answer"
         broad = bool(_DISCOVER.search(text))
         if refused and (found["reason"] not in _SOFT or not (broad or (facts and not is_question(text)))):
-            if found["reason"] == "other_topic" and ask:
-                self.say("not_understood")
-                return await self.go_on()
+            if ask and not is_question(text) and found["reason"] != "private_data" and not refuse(text):
+                return await self.not_understood(ask)
             self.blocks.append({"type": "refusal", "status": found["status"], "text": found["message_ta" if self.i else "message_en"]})
             return
         self.learn(facts)
@@ -247,8 +249,7 @@ class Conversation:
             if facts:
                 return await self.go_on() if self.s.focus else self.situations()
             if ask:
-                self.say("not_understood")
-                return await self.go_on()
+                return await self.not_understood(ask)
         ids = [s["id"] for s in found["schemes"]]
         kind = aspect(text)
         short, sure = [self.short(a) for a in found["answers"]], any(a["sure"] for a in found["answers"])
@@ -264,6 +265,15 @@ class Conversation:
             self.blocks += short
             await self.about(ids[0], "benefit" if short and kind == "other" else kind, found["passages"])
         self.blocks.append({"type": "also", "schemes": [{"id": s["id"], "name": self.name(s)} for s in found["schemes"][1:3]]})
+
+    async def not_understood(self, ask: str) -> None:
+        """Ask once more; after a second reply that can't be read, move on as if it were unknown."""
+        if self.s.asked_again == ask and ask in Profile.model_fields:
+            self.s.skipped.append(ask)
+        else:
+            self.s.asked_again = ask
+            self.say("not_understood")
+        await self.go_on()
 
     def short(self, a: dict) -> dict:
         """A one or two sentence answer with the words of the document it rests on."""

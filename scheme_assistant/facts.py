@@ -12,6 +12,7 @@ import unicodedata
 from .details import Clause, add_details
 from .numbers import digits
 from .profile import Profile
+from .replies import UNKNOWN, read_reply
 from .spoken import written
 
 T = "\u0b80-\u0bff"  # Tamil letters and signs
@@ -60,13 +61,15 @@ _SHORT_FORMS = (
 )
 
 
-def _normal(text: str) -> str:
-    t = written(text).replace("\u2019", "'")
+def _normal(text: str, reply: bool = False) -> str:
+    t = written(text, reply).replace("\u2019", "'")
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
     t = re.sub(r"\b(rs|dr|st|std|no)\.\s*", r"\1 ", t, flags=re.I)
     for p, plain in _SHORT_FORMS:
         t = re.sub(p, plain, t, flags=re.I)
     t = digits(t)
+    # "We are not SC or ST" says nothing about which community it is.
+    t = re.sub(r"\b(?:not|neither|nor|isn't|aren't) (?:an? |from )?(?:sc|st)(?:\s*(?:/|,|or|and|nor)\s*(?:sc|st))*\b", "from another community", t, flags=re.I)
     words = "|".join(sorted(_WORDS, key=len, reverse=True))
     return re.sub(rf"(?<![{T}\w])({words})(?=\s+{_UNIT})", lambda m: str(_WORDS[m[1].lower()]), t, flags=re.I)
 
@@ -319,7 +322,7 @@ def read_facts(text: str) -> dict:
             if v is None and not neg:
                 v = _amount(c, c, "year") if not age else None
             if v is not None and v >= 1000:
-                if has(r"\b(?:family|parents?|our|we|household|father|mother|dad|mum|mom|husband and i)\b|குடும்ப|பெற்றோ|எங்க|அப்பா|அம்மா"):
+                if has(r"\b(?:family|parents?|our|we|household|father|mother|dad|mum|mom|husband and i)\b|குடும்ப|பெற்றோ|எங்க|அப்பா|அம்மா|வீட்டு"):
                     put("annual_family_income", v)
                 elif subject == "me" or has(r"\bmy\b|என் |என்னுடைய"):
                     put("own_annual_income", v)
@@ -438,7 +441,7 @@ def read_facts(text: str) -> dict:
         if mine or subject in ("son", "daughter"):
             now = re.sub(rf"(?:\bafter (?:class )?\d+\w*|{_SCHOOL_SPAN}).*?(?=\s|$)", " ", c, flags=re.I)
             if not (past or teaching or neg):
-                studying = re.search(r"\bstud(?:y|ies|ying|ent)\b|\bdoing\b|\bjoin\w*\b|\bin (?:class|std|iti|college|polytechnic)\b|\b(?:first|second|third|final|1st|2nd|3rd)[- ]year\b|முதல் வருட|(?:1|2|3)-?(?:ம்|ஆம்) ஆண்டு|\bpursuing\b|\bcourse\b|படிக்|படிப்ப|மாணவ|சேர", now, re.I)
+                studying = re.search(r"\bstud(?:y|ies|ying|ent)\b|\bdoing\b|செய்கிற|\bjoin\w*\b|\bin (?:class|std|iti|college|polytechnic)\b|\b(?:first|second|third|final|1st|2nd|3rd)[- ]year\b|முதல் வருட|(?:1|2|3)-?(?:ம்|ஆம்) ஆண்டு|\bpursuing\b|\bcourse\b|படிக்|படிப்ப|மாணவ|சேர", now, re.I)
                 level = next((v for v, p in _COURSES if re.search(p, now, re.I)), None)
                 n = re.search(r"\b(?:class|std|standard|grade)\s*(\d{1,2})\b|\b(\d{1,2})(?:th)? (?:class|std|standard)\b|(\d{1,2})\s*-?\s*(?:ஆம்|ம்|வது)?\s*வகுப்பு|(\+2)", now, re.I)
                 if studying and level:
@@ -508,42 +511,15 @@ def _valid(facts: dict) -> dict:
     return good
 
 
-_YES = r"^\s*(?:yes|yeah|yep|y|true|ok|sure|correct)\b|^\s*(?:ஆம்|ஆமா|உள்ளது|இருக்கு|இருக்கிறது|உண்டு|சரி|தயார்)"
-_NO = r"^\s*(?:no|nope|not|n|never|none|don't|i don't)\b|^\s*(?:இல்லை|இல்ல|கிடையாது|வேண்டாம்)"
-_DONT_KNOW = r"^\s*(?:i )?(?:don'?t know|do not know|not sure|no idea|skip)\b|தெரியாது|தெரியல|தெரியவில்லை"
-UNKNOWN = object()
-
-
 def read_answer(field: str, text: str, options: dict[str, tuple[str, str]] | None = None):
     """The answer to the question just asked, UNKNOWN for "I don't know", or None if this is not an answer."""
-    t = _normal(text).strip()
-    if re.search(_DONT_KNOW, t, re.I):
-        return UNKNOWN
-    told = read_facts(text)
-    if field in told:
-        return told[field]
-    if len(t.split()) > 6:
-        return None
-    value = None
+    t = _normal(text, reply=True).strip()
+    low = t.lower().strip(" .!")
+    exact = [k for k, labels in (options or {}).items() if low in (k, *(x.lower() for x in labels))]
     kind = str(Profile.model_fields[field].annotation)
-    if "bool" in kind:
-        value = False if re.search(_NO, t, re.I) else True if re.search(_YES, t, re.I) else None
-    elif "Literal" in kind:
-        low = t.lower().strip(" .!")
-        exact = [k for k, labels in (options or {}).items() if low in (k, *(x.lower() for x in labels))]
-        value = exact[0] if len(exact) == 1 else None
-    else:
-        v = _money(t)
-        if v and field == "days_to_marriage" and re.search(r"^\s*[-\u2212]|\bago\b|முன்பு|முன்னாடி|ஆகிவிட்டது", t, re.I):
-            v = -v
-        if v is None:
-            words = [n for w, n in _WORDS.items() if re.search(rf"(?<![{T}\w]){w}(?![{T}\w])", t, re.I)]
-            v = words[0] if len(words) == 1 else 0 if re.search(_NO, t, re.I) else None
-        elif "float" in kind:
-            v = float(re.search(_NUM, t)[1])
-        if v is not None and field == "land_acres":
-            v = v * 0.01 if re.search(r"cent|சென்ட்", t, re.I) else v * 2.471 if re.search(r"hect|ஹெக்", t, re.I) else v
-        if v is not None and field in ("annual_family_income", "own_annual_income") and re.search(_MONTHLY, t, re.I):
-            v *= 12
-        value = v
+    value = exact[0] if len(exact) == 1 and "Literal" in kind else read_reply(field, t, kind)
+    if value is UNKNOWN:
+        return UNKNOWN
+    if value is None:
+        value = read_facts(text).get(field)
     return None if value is None else _valid({field: value}).get(field)
