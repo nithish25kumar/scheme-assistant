@@ -1,0 +1,32 @@
+[project]
+name = "scheme-assistant"
+version = "0.1.0"
+description = "MCP server that finds Indian government schemes, checks eligibility with fixed rules and cites the official source."
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.4,<3",
+  "pydantic>=2.12",
+  "numpy>=2",
+  "onnxruntime>=1.20",
+  "sentencepiece>=0.2",
+  "huggingface-hub>=1",
+  "starlette>=1",
+  "uvicorn>=0.30",
+]
+
+[project.scripts]
+scheme-assistant = "scheme_assistant.server:main"
+scheme-assistant-web = "scheme_assistant.web:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scheme_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
