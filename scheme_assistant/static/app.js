@@ -152,6 +152,8 @@ const draw = {
   },
   also: b => b.schemes.length ? el("div", { class: "box also" }, el("p", { class: "small" }, t().also),
     el("div", { class: "actions" }, ...b.schemes.map(s => button(s.name, "link", () => send({ action: "about", scheme_id: s.id }, s.name))))) : null,
+  answer: b => el("div", { class: "box answer" }, el("p", {}, b.text), ...(b.quote ? [el("h4", {}, t().quoteLang),
+    b.quote.warning ? el("p", { class: "note" }, b.quote.warning) : "", el("blockquote", {}, b.quote.text, " ", source(b.quote))] : [])),
   about: b => {
     const u = t(), s = b.scheme, c = el("article", { class: "box" }, el("h3", {}, s.name));
     const benefit = el("p", {}, s.benefit), who = b.rules.length ? [el("h4", {}, u.rules), list(b.rules)] : [];
@@ -218,7 +220,7 @@ async function send(turn, shown) {
   }
   state = reply.state; lastBlocks = reply.blocks;
   paint(); showFacts(reply.facts);
-  const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => draw[b.type](b)).filter(Boolean));
+  const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => Object.hasOwn(draw, b.type) ? draw[b.type](b) : null).filter(Boolean));
   wait.replaceWith(box);
   if (first) scrollTo(0, 0); else (shown ? box.previousElementSibling : box).scrollIntoView({ block: "start" });
   busy = false; $("send").disabled = false;
