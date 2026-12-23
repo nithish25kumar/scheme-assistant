@@ -7,7 +7,7 @@ Answers come from saved official documents, and fixed rules in code decide eligi
 
 | Tool | What it does |
 | --- | --- |
-| `search_schemes` | Finds passages in the official documents, each with its link and date checked. Refuses when it should not answer. |
+| `search_schemes` | Finds a short answer and passages in the official documents, each with its link and date checked. Refuses when it should not answer. |
 | `get_scheme_details` | Benefit, documents needed, how to apply and sources for one scheme. |
 | `check_eligibility` | `eligible`, `not eligible` or `needs more info`, with the rule and the words in the document behind it. |
 | `list_missing_details` | The next questions to ask, in both languages, most useful first. |
@@ -36,6 +36,8 @@ Someone asks in Tamil or English, answers short questions and gets each verdict 
 - **Nothing is stored.** Answers stay in the browser tab and travel with each request. Messages are not logged.
 - **Not covered:** Tamil typed in English letters ("enakku 65 vayasu"). Questions outside the fixed kinds get quoted passages, usually in English.
 
+- **Short answers come first.** `data/answers.json` holds 239 one or two sentence answers in both languages. Each carries the exact words of the document it rests on, and a test checks those words are there.
+
 `python scripts/evaluate_chat.py <test-questions.json>` sends each question through the whole conversation. `eval/results-chat-first-run.json` has the first run and `eval/results-chat.json` the latest. The fact patterns were written after seeing the 100 questions, so neither is an unseen score.
 
 To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses about 310 MB of memory while running.
@@ -43,12 +45,17 @@ To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses a
 ## How it works
 
 - **Search:** BM25 keywords and multilingual-e5-small embeddings, joined by reciprocal rank. Scheme names in both languages are attached to each passage, so a Tamil question can find an English document.
+- **Short answers:** the question, without the scheme's name, is compared with example questions written for each answer. A weak match is shown as the closest thing found, not as the answer.
+- **Sorting:** narrow patterns (`sorting.py`) catch requests to hide facts, check an application or fill in a form, and spot yes or no questions about the person, which go to the eligibility rules.
 - **Refusals:** other states, long numbers and schemes on hold are caught by plain rules. Otherwise the question is compared with example questions the app should and should not answer (`data/intents.json`).
+- **Facts:** `facts.py` reads each clause and `details.py` reads what needs the whole message, such as how land was acquired or a wedding date. Numbers in words work in both languages (`numbers.py`).
 - **Eligibility:** each condition is met, not met or unknown (`rules.py`). An unknown fact never counts as a failure. A test checks that every cited phrase is in the saved document.
 
 ## Accuracy
 
 `python scripts/evaluate.py <test-questions.json>` scores the 100 questions. `eval/results.json` has the latest scores and `eval/results-first-run.json` has the first run, before any fixes.
+
+`eval/chat_dev.json` has 264 questions written while improving the patterns. Every miss in it was used to fix something, so it guards against regressions and is not an accuracy score.
 
 Read the scores with these limits in mind:
 
