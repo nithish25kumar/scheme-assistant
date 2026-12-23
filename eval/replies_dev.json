@@ -1678,5 +1678,9 @@
 "field": "gst_business_over_50_lakh",
 "reply": "தொழில் எதுவும் இல்ல",
 "value": "False"
-}
+},
+ {"field": "destitute", "reply": "வருமானமும் இல்ல, பார்த்துக்க ஆளும் இல்ல", "value": "True"},
+ {"field": "fixed_assets", "reply": "மனை ஒண்ணு இருக்கு, ரெண்டரை லட்சம் போகும்", "value": "250000"},
+ {"field": "gender", "reply": "pombala", "value": "female"},
+ {"field": "gender", "reply": "aambala", "value": "male"}
 ]

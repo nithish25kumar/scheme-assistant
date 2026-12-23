@@ -137,3 +137,25 @@ def test_web_page_and_bad_requests():
         assert http.post("/api/chat", json={"action": "message", "text": "x" * 501}).status_code == 400
         assert http.post("/api/chat", content=b"{" * 20_000).status_code == 413
         assert http.post("/api/chat", json={"action": "answer", "value": 900, "state": {"asking": "age"}}).status_code == 400
+
+
+def test_a_widow_asking_for_herself_is_a_woman():
+    for text in ("managing alone since my husband passed. widow pension, will they give me?", "என் வீட்டுக்காரர் போய் ஆறு மாசம் ஆச்சு. விதவை உதவித்தொகை எனக்குத் தருவாங்களா?"):
+        r = talk(say(text))[-1]
+        assert r["state"]["profile"]["gender"] == "female" and not block(r, "results")
+
+
+def test_a_firewood_stove_does_not_mean_the_home_has_no_gas():
+    r = talk(say("still cooking on firewood stove. can i get the free ujjwala gas"))[-1]
+    assert r["state"]["profile"].get("household_has_lpg") is None
+
+
+def test_professional_courses_are_asked_about_management_seats():
+    r = talk(say("SC student here, just joined B.Tech. Will the post matric scholarship cover me?"), say("about 2 lakh"), say("yes, through management"))
+    assert r[1]["state"]["asking"] == "management_quota_seat"
+    assert block(r[2], "results")["no"]
+
+
+def test_not_knowing_a_value_is_an_answer():
+    r = talk(say("I am a 39 year old widow. Can I get the widow pension?"), say("no income and nobody supports me"), say("there's an old house in my name, I don't know what it's worth"))[-1]
+    assert block(r, "results")["more"]

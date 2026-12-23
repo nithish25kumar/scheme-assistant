@@ -916,12 +916,14 @@
   "facts": {
    "community": "sc",
    "course": "professional_degree",
-   "annual_family_income": 180000.0
+   "annual_family_income": 180000.0,
+   "management_quota_seat": false
   },
   "answers": {
    "community": "yes SC",
    "course": "BSc nursing",
-   "annual_family_income": "15000 a month"
+   "annual_family_income": "15000 a month",
+   "management_quota_seat": "no, through counselling"
   },
   "expected_final": "eligible"
  },
