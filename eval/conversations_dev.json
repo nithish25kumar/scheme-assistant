@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "T001",
+  "language": "English",
+  "scheme_numbers": "1",
+  "question": "My husband has a little farm land. Can he get the PM Kisan money?",
+  "facts": {
+   "owns_farmland": true,
+   "land_acquired": "before_feb_2019",
+   "pays_income_tax": false,
+   "family_government_job": false,
+   "family_monthly_pension": 0.0,
+   "family_public_office": false,
+   "family_registered_professional": false,
+   "land_acres": 2.0
+  },
+  "answers": {
+   "owns_farmland": "yes its in his name",
+   "land_acquired": "he got it in 2009",
+   "pays_income_tax": "no one pays",
+   "family_government_job": "no govt job",
+   "family_monthly_pension": "nobody",
+   "family_public_office": "no",
+   "family_registered_professional": "no",
+   "land_acres": "2 acres"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T002",
+  "language": "Tamil",
+  "scheme_numbers": "1",
+  "question": "எங்களுக்கு PM கிசான் கிடைக்குமா? விவசாயம் தான் பண்றோம்.",
+  "facts": {
+   "owns_farmland": true,
+   "land_acquired": "bought_later",
+   "pays_income_tax": false,
+   "family_government_job": false,
+   "family_monthly_pension": 0.0,
+   "family_public_office": false,
+   "family_registered_professional": false
+  },
+  "answers": {
+   "owns_farmland": "ஆமா என் பேர்ல தான்",
+   "land_acquired": "2021ல வாங்கினேன்",
+   "pays_income_tax": "இல்ல",
+   "family_government_job": "யாரும் இல்ல",
+   "family_monthly_pension": "இல்ல",
+   "family_public_office": "இல்ல",
+   "family_registered_professional": "இல்ல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T003",
+  "language": "English",
+  "scheme_numbers": "2",
+  "question": "I want the farmer pension with 3000 a month. Am I ok for it?",
+  "facts": {
+   "age": 44.0,
+   "owns_farmland": true,
+   "land_acres": 2.0,
+   "in_land_records_aug_2019": true
+  },
+  "answers": {
+   "age": "I am 44",
+   "owns_farmland": "yes",
+   "land_acres": "2",
+   "in_land_records_aug_2019": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T004",
+  "language": "Tamil",
+  "scheme_numbers": "3",
+  "question": "பயிர் காப்பீடு எனக்கு கிடைக்குமா?",
+  "facts": {
+   "farms_land": true,
+   "crop_and_area_notified": true
+  },
+  "answers": {
+   "farms_land": "ஆமா நெல்லு தான்",
+   "crop_and_area_notified": "ஆமா அறிவிச்சிருக்காங்க"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T005",
+  "language": "English",
+  "scheme_numbers": "4",
+  "question": "can i get drip irrigation subsidy",
+  "facts": {
+   "farms_land": true,
+   "has_water_source_with_pump": false,
+   "land_acres": 3.0,
+   "owns_farmland": true
+  },
+  "answers": {
+   "farms_land": "yes i grow chilli",
+   "has_water_source_with_pump": "no well yet",
+   "land_acres": "3 acres",
+   "owns_farmland": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T006",
+  "language": "Tamil",
+  "scheme_numbers": "5",
+  "question": "வேலை உறுதித் திட்டத்துல எனக்கு வேலை கிடைக்குமா?",
+  "facts": {
+   "area": "rural",
+   "age": 39.0,
+   "will_do_manual_work": true
+  },
+  "answers": {
+   "area": "கிராமம் தான்",
+   "age": "39 ஆகுது",
+   "will_do_manual_work": "செய்வேன்"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T007",
+  "language": "Tamil",
+  "scheme_numbers": "6",
+  "question": "Naan thachar. Vishwakarma kidaikuma?",
+  "facts": {
+   "age": 41.0,
+   "traditional_trade": true,
+   "self_employed": true,
+   "similar_loan_last_5_years": false,
+   "family_government_job": false,
+   "family_member_in_vishwakarma": false
+  },
+  "answers": {
+   "age": "41",
+   "traditional_trade": "ama",
+   "self_employed": "sondhama dhan panren",
+   "similar_loan_last_5_years": "illa vaangala",
+   "family_government_job": "yaarum illa",
+   "family_member_in_vishwakarma": "illa"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T008",
+  "language": "English",
+  "scheme_numbers": "6",
+  "question": "I sew blouses at home. Will I get Vishwakarma help?",
+  "facts": {
+   "age": 33.0,
+   "traditional_trade": true,
+   "self_employed": true,
+   "similar_loan_last_5_years": true,
+   "family_government_job": false,
+   "family_member_in_vishwakarma": false
+  },
+  "answers": {
+   "age": "33",
+   "traditional_trade": "yes",
+   "self_employed": "yes from home",
+   "similar_loan_last_5_years": "yes i took a mudra loan in 2024",
+   "family_government_job": "no",
+   "family_member_in_vishwakarma": "no"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T009",
+  "language": "Tamil",
+  "scheme_numbers": "7",
+  "question": "நான் முழுகாம இருக்கேன். மாத்ரு வந்தனா பணம் வருமா?",
+  "facts": {
+   "age": 26.0,
+   "birth_order": 1.0,
+   "community": "sc",
+   "below_poverty_line": false,
+   "disadvantaged_card": false,
+   "pregnant_or_new_mother": true,
+   "annual_family_income": 100000.0
+  },
+  "answers": {
+   "age": "26 வயசு",
+   "birth_order": "இது தான் மொத குழந்தை",
+   "community": "எஸ்சி",
+   "below_poverty_line": "இல்ல",
+   "disadvantaged_card": "இல்ல",
+   "pregnant_or_new_mother": "ஆமா",
+   "annual_family_income": "ஒரு லட்சம்"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T010",
+  "language": "English",
+  "scheme_numbers": "8",
+  "question": "can my mother get the free gas connection?",
+  "facts": {
+   "age": 52.0,
+   "gender": "female",
+   "household_has_lpg": false,
+   "poor_household": true
+  },
+  "answers": {
+   "age": "she's 52",
+   "gender": "female",
+   "household_has_lpg": "no we use firewood",
+   "poor_household": "yes we're poor"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T011",
+  "language": "Tamil",
+  "scheme_numbers": "9",
+  "question": "பாப்பாவுக்கு செல்வமகள் கணக்கு ஆரம்பிக்கலாமா?",
+  "facts": {
+   "youngest_daughter_age": 12.0,
+   "sukanya_accounts_in_family": 0.0
+  },
+  "answers": {
+   "youngest_daughter_age": "12 வயசு ஆச்சு",
+   "sukanya_accounts_in_family": "இல்ல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T012",
+  "language": "English",
+  "scheme_numbers": "10",
+  "question": "My son is in 8th. Can he write the NMMS exam?",
+  "facts": {
+   "institution": "government",
+   "annual_family_income": 120000.0,
+   "class_7_marks": 71.0,
+   "course": "class_8"
+  },
+  "answers": {
+   "institution": "govt school in our village",
+   "annual_family_income": "around 10000 a month",
+   "class_7_marks": "71%",
+   "course": "8th"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T013",
+  "language": "Tamil",
+  "scheme_numbers": "11",
+  "question": "பையனுக்கு எஸ்சி ஸ்காலர்ஷிப் கிடைக்குமா?",
+  "facts": {
+   "community": "sc",
+   "course": "diploma",
+   "annual_family_income": 140000.0
+  },
+  "answers": {
+   "community": "ஆமா எஸ்சி",
+   "course": "டிப்ளமா படிக்கிறான்",
+   "annual_family_income": "ஒரு லட்சத்து நாப்பதாயிரம்"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T014",
+  "language": "English",
+  "scheme_numbers": "12",
+  "question": "is there free treatment card for my dad? the vay vandana one",
+  "facts": {
+   "age": 66.0
+  },
+  "answers": {
+   "age": "he's 66"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T015",
+  "language": "English",
+  "scheme_numbers": "13",
+  "question": "I want to join Atal pension. Can I?",
+  "facts": {
+   "age": 27.0,
+   "has_bank_account": true,
+   "pays_tax_self": false
+  },
+  "answers": {
+   "age": "27",
+   "has_bank_account": "yes in canara bank",
+   "pays_tax_self": "no, my salary is too low"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T016",
+  "language": "Tamil",
+  "scheme_numbers": "13",
+  "question": "அடல் பென்ஷன்ல நான் சேரலாமா?",
+  "facts": {
+   "age": 33.0,
+   "has_bank_account": true,
+   "pays_tax_self": true
+  },
+  "answers": {
+   "age": "முப்பத்தி மூணு",
+   "has_bank_account": "இருக்குங்க",
+   "pays_tax_self": "ஆமா கட்டறேன்"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T017",
+  "language": "English",
+  "scheme_numbers": "14",
+  "question": "Can my wife take the 436 insurance?",
+  "facts": {
+   "age": 38.0,
+   "has_bank_account": true
+  },
+  "answers": {
+   "age": "38",
+   "has_bank_account": "yes she has one in the post office"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T018",
+  "language": "Tamil",
+  "scheme_numbers": "15",
+  "question": "தாத்தாவுக்கு விபத்து காப்பீடு 20 ரூபாய் போடலாமா?",
+  "facts": {
+   "age": 75.0,
+   "has_bank_account": true
+  },
+  "answers": {
+   "age": "75 ஆகுது",
+   "has_bank_account": "இருக்கு"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T019",
+  "language": "Tamil",
+  "scheme_numbers": "16",
+  "question": "பாட்டிக்கு முதியோர் பென்ஷன் வாங்க முடியுமா?",
+  "facts": {
+   "age": 69.0,
+   "destitute": true,
+   "fixed_assets": 0.0,
+   "below_poverty_line": true
+  },
+  "answers": {
+   "age": "69 வயசு",
+   "destitute": "யாரும் பாத்துக்கறதில்ல",
+   "fixed_assets": "எதுவும் இல்ல",
+   "below_poverty_line": "ஆமா கார்டு இருக்கு"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T020",
+  "language": "English",
+  "scheme_numbers": "17",
+  "question": "My husband passed away last year. Any chance of the widow pension?",
+  "facts": {
+   "age": 41.0,
+   "destitute": true,
+   "fixed_assets": 30000.0,
+   "below_poverty_line": true
+  },
+  "answers": {
+   "age": "41",
+   "destitute": "yes, nobody supports me",
+   "fixed_assets": "maybe 30 thousand",
+   "below_poverty_line": "yes"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T021",
+  "language": "Tamil",
+  "scheme_numbers": "18",
+  "question": "புருஷன் விட்டுட்டுப் போயிட்டார். பென்ஷன் கிடைக்குமா?",
+  "facts": {
+   "age": 36.0,
+   "years_deserted": 2.0,
+   "legal_separation": false,
+   "destitute": true,
+   "fixed_assets": 0.0
+  },
+  "answers": {
+   "age": "36",
+   "years_deserted": "ரெண்டு வருஷம் ஆச்சு",
+   "legal_separation": "கோர்ட்டுக்கு போகல",
+   "destitute": "ஆமா",
+   "fixed_assets": "எதுவும் இல்ல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T022",
+  "language": "English",
+  "scheme_numbers": "19",
+  "question": "never married, 57. can i get the pension for unmarried women",
+  "facts": {
+   "gender": "female",
+   "destitute": true,
+   "fixed_assets": 20000.0,
+   "below_poverty_line": true
+  },
+  "answers": {
+   "gender": "woman",
+   "destitute": "no income and no one to help",
+   "fixed_assets": "20k",
+   "below_poverty_line": "yes"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T023",
+  "language": "Tamil",
+  "scheme_numbers": "20",
+  "question": "எனக்கு ஊனமுற்றோர் பென்ஷன் கிடைக்குமா?",
+  "facts": {
+   "age": 29.0,
+   "disability_percent": 70.0,
+   "unemployed": true,
+   "own_annual_income": 0.0
+  },
+  "answers": {
+   "age": "29",
+   "disability_percent": "70 சதவீதம்",
+   "unemployed": "வேலைக்கு போகல",
+   "own_annual_income": "வருமானம் இல்ல"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T024",
+  "language": "English",
+  "scheme_numbers": "21",
+  "question": "My brother does coolie work in fields. Can he get the Uzhavar card?",
+  "facts": {
+   "age": 35.0,
+   "farm_worker_type": "agricultural_labourer",
+   "land_acres": 0.0
+  },
+  "answers": {
+   "age": "35 years",
+   "farm_worker_type": "farm labourer",
+   "land_acres": "no land"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T025",
+  "language": "English",
+  "scheme_numbers": "22",
+  "question": "I just joined college. Will Pudhumai Penn money come for me?",
+  "facts": {
+   "gender": "female",
+   "course": "degree_3_year",
+   "school_6_to_12": "government",
+   "first_higher_course": true
+  },
+  "answers": {
+   "gender": "girl",
+   "course": "BA English",
+   "school_6_to_12": "govt girls school",
+   "first_higher_course": "yes first",
+   "recognised_tn_college": "I don't know"
+  },
+  "expected_final": "needs more info"
+ },
+ {
+  "id": "T026",
+  "language": "Tamil",
+  "scheme_numbers": "23",
+  "question": "தம்பிக்கு தமிழ்ப் புதல்வன் பணம் வருமா?",
+  "facts": {
+   "gender": "male",
+   "course": "iti",
+   "school_6_to_12": "government",
+   "first_higher_course": true,
+   "recognised_tn_college": true
+  },
+  "answers": {
+   "gender": "ஆம்பளை",
+   "course": "ஐடிஐ",
+   "school_6_to_12": "பத்தாவது வரைக்கும் அரசுப் பள்ளி",
+   "first_higher_course": "ஆமா மொத",
+   "recognised_tn_college": "ஆமா சேலத்துல"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T027",
+  "language": "English",
+  "scheme_numbers": "24",
+  "question": "am i eligible for the bc scholarship for college students",
+  "facts": {
+   "community": "bc",
+   "course": "professional_degree",
+   "annual_family_income": 400000.0,
+   "institution": "private",
+   "government_quota_seat": true,
+   "first_higher_course": true
+  },
+  "answers": {
+   "community": "BC",
+   "course": "BE mechanical",
+   "annual_family_income": "4 lakhs",
+   "institution": "private college",
+   "government_quota_seat": "yes counselling",
+   "first_higher_course": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T028",
+  "language": "Tamil",
+  "scheme_numbers": "25",
+  "question": "எங்க பாப்பாவுக்கு பெண் குழந்தை பாதுகாப்பு திட்டத்துல டெபாசிட் கிடைக்குமா?",
+  "facts": {
+   "daughters": 1.0,
+   "sons": 0.0,
+   "youngest_daughter_age": 1.0,
+   "annual_family_income": 96000.0,
+   "parent_sterilised_before_49": true,
+   "tn_domicile_10_years": true
+  },
+  "answers": {
+   "daughters": "ஒண்ணு தான்",
+   "sons": "பையன் இல்ல",
+   "youngest_daughter_age": "ஒரு வயசு",
+   "annual_family_income": "மாசம் 8000",
+   "parent_sterilised_before_49": "ஆமா பண்ணிட்டேன்",
+   "tn_domicile_10_years": "பொறந்ததுல இருந்து இங்க தான்"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T029",
+  "language": "English",
+  "scheme_numbers": "26",
+  "question": "im pregnant, can i get muthulakshmi reddy scheme",
+  "facts": {
+   "age": 22.0,
+   "below_poverty_line": true,
+   "birth_order": 1.0,
+   "pregnant_or_new_mother": true,
+   "disadvantaged_card": true
+  },
+  "answers": {
+   "age": "22",
+   "below_poverty_line": "yes",
+   "birth_order": "first",
+   "pregnant_or_new_mother": "yes",
+   "disadvantaged_card": "yes ration card"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T030",
+  "language": "Tamil",
+  "scheme_numbers": "27",
+  "question": "என் தங்கச்சிக்கு கல்யாணம். அண்ணன் சீர் கிடைக்குமா?",
+  "facts": {
+   "getting_married": true,
+   "days_to_marriage": 30.0,
+   "couple_of_legal_age": true,
+   "bride_in_ration_card": true,
+   "annual_family_income": 180000.0,
+   "family_owns_car": true,
+   "land_acres": 0.0,
+   "electricity_over_3600_units": false,
+   "family_government_or_elected": false,
+   "gst_business_over_50_lakh": false,
+   "other_marriage_assistance": false
+  },
+  "answers": {
+   "getting_married": "ஆமா",
+   "days_to_marriage": "அடுத்த மாசம்",
+   "couple_of_legal_age": "ஆமா 21, 25",
+   "bride_in_ration_card": "இருக்கு",
+   "annual_family_income": "ஒரு லட்சத்து எம்பதாயிரம்",
+   "family_owns_car": "ஆமா மாருதி கார் ஒண்ணு இருக்கு",
+   "land_acres": "நிலம் இல்ல",
+   "electricity_over_3600_units": "இல்ல",
+   "family_government_or_elected": "யாரும் இல்ல",
+   "gst_business_over_50_lakh": "இல்ல",
+   "other_marriage_assistance": "வாங்கல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T031",
+  "language": "English",
+  "scheme_numbers": "27",
+  "question": "Wedding is on for my daughter. Will we get the Annan Seer gold?",
+  "facts": {
+   "getting_married": true,
+   "days_to_marriage": 21.0,
+   "couple_of_legal_age": true,
+   "bride_in_ration_card": true,
+   "annual_family_income": 150000.0,
+   "family_owns_car": false,
+   "land_acres": 1.0,
+   "land_type": "dry",
+   "electricity_over_3600_units": false,
+   "family_government_or_elected": false,
+   "gst_business_over_50_lakh": false,
+   "other_marriage_assistance": false
+  },
+  "answers": {
+   "getting_married": "yes",
+   "days_to_marriage": "in 3 weeks",
+   "couple_of_legal_age": "both above 21",
+   "bride_in_ration_card": "yes it is",
+   "annual_family_income": "1.5 lakhs",
+   "family_owns_car": "no only a scooter",
+   "land_acres": "1 acre",
+   "land_type": "dry",
+   "electricity_over_3600_units": "no",
+   "family_government_or_elected": "nobody",
+   "gst_business_over_50_lakh": "no",
+   "other_marriage_assistance": "not yet"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T032",
+  "language": "Tamil",
+  "scheme_numbers": "1",
+  "question": "நான் ஒரு விவசாயி. வருஷத்துக்கு ஆறாயிரம் தர்ற பிஎம் கிசான் எனக்கு வருமா?",
+  "facts": {
+   "owns_farmland": true,
+   "land_acquired": "before_feb_2019",
+   "pays_income_tax": false,
+   "family_government_job": false,
+   "family_monthly_pension": 0.0,
+   "family_public_office": false,
+   "family_registered_professional": false
+  },
+  "answers": {
+   "owns_farmland": "ஆமா சொந்த நிலம்",
+   "land_acquired": "அப்பா கிட்ட இருந்து 2014ல வந்துச்சு",
+   "pays_income_tax": "கட்டறதில்ல",
+   "family_government_job": "யாரும் கவர்மெண்ட் வேலைல இல்ல",
+   "family_monthly_pension": "இல்ல",
+   "family_public_office": "இல்ல",
+   "family_registered_professional": "இல்ல"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T033",
+  "language": "English",
+  "scheme_numbers": "1",
+  "question": "dad has 3 acres. pm kisan for him?",
+  "facts": {
+   "owns_farmland": true,
+   "land_acquired": "before_feb_2019",
+   "family_government_job": true,
+   "pays_income_tax": false,
+   "family_monthly_pension": 14000.0,
+   "family_public_office": false,
+   "family_registered_professional": false
+  },
+  "answers": {
+   "owns_farmland": "yes",
+   "land_acquired": "from my grandfather long ago",
+   "family_government_job": "he was a govt bus conductor, retired",
+   "pays_income_tax": "no",
+   "family_monthly_pension": "he gets 14000 pension",
+   "family_public_office": "no",
+   "family_registered_professional": "no"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T034",
+  "language": "English",
+  "scheme_numbers": "2",
+  "question": "Can I get into Kisan Maandhan? I have a small field.",
+  "facts": {
+   "age": 30.0,
+   "owns_farmland": true,
+   "land_acres": 1.5,
+   "in_land_records_aug_2019": true,
+   "in_other_pension_scheme": false,
+   "pays_income_tax": false,
+   "pays_tax_self": false,
+   "family_government_job": false,
+   "family_monthly_pension": 0.0,
+   "family_public_office": false,
+   "family_registered_professional": false,
+   "farms_land": true
+  },
+  "answers": {
+   "age": "thirty",
+   "owns_farmland": "yeah",
+   "land_acres": "one and a half acres",
+   "in_land_records_aug_2019": "yes i think so",
+   "in_other_pension_scheme": "none",
+   "pays_income_tax": "nobody pays tax",
+   "pays_tax_self": "no",
+   "family_government_job": "no one",
+   "family_monthly_pension": "no",
+   "family_public_office": "no",
+   "family_registered_professional": "nope",
+   "farms_land": "yes"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T035",
+  "language": "English",
+  "scheme_numbers": "3",
+  "question": "my groundnut field, can it be insured under fasal bima?",
+  "facts": {
+   "farms_land": true,
+   "crop_and_area_notified": false
+  },
+  "answers": {
+   "farms_land": "yes",
+   "crop_and_area_notified": "the officer said our village is not on the list"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T036",
+  "language": "Tamil",
+  "scheme_numbers": "4",
+  "question": "சொட்டுநீர் போட எனக்கு மானியம் கிடைக்குமா?",
+  "facts": {
+   "farms_land": true,
+   "has_water_source_with_pump": true,
+   "land_acres": 2.0,
+   "owns_farmland": true
+  },
+  "answers": {
+   "farms_land": "வாழை போட்டிருக்கேன்",
+   "has_water_source_with_pump": "போர் மோட்டார் இருக்கு",
+   "land_acres": "ரெண்டு ஏக்கர்",
+   "owns_farmland": "ஆமா"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T037",
+  "language": "English",
+  "scheme_numbers": "5",
+  "question": "Can my family get the 125 days job?",
+  "facts": {
+   "area": "urban",
+   "age": 35.0,
+   "will_do_manual_work": true
+  },
+  "answers": {
+   "area": "we live in Trichy city",
+   "age": "35",
+   "will_do_manual_work": "yes any work"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T038",
+  "language": "Tamil",
+  "scheme_numbers": "5",
+  "question": "Enga amma ku 100 naal velai kidaikuma?",
+  "facts": {
+   "area": "rural",
+   "age": 50.0,
+   "will_do_manual_work": true
+  },
+  "answers": {
+   "area": "gramam dhan",
+   "age": "50 vayasu",
+   "will_do_manual_work": "ama seivanga"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T039",
+  "language": "English",
+  "scheme_numbers": "6",
+  "question": "Will the Vishwakarma scheme take me?",
+  "facts": {
+   "age": 29.0,
+   "traditional_trade": false,
+   "self_employed": true,
+   "similar_loan_last_5_years": false,
+   "family_government_job": false,
+   "family_member_in_vishwakarma": false
+  },
+  "answers": {
+   "age": "29",
+   "traditional_trade": "I drive a taxi",
+   "self_employed": "own taxi",
+   "similar_loan_last_5_years": "no",
+   "family_government_job": "no",
+   "family_member_in_vishwakarma": "no"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T040",
+  "language": "Tamil",
+  "scheme_numbers": "6",
+  "question": "என் வீட்டுக்காரர் கொத்தனார். விஸ்வகர்மா அவருக்குக் கிடைக்குமா?",
+  "facts": {
+   "age": 47.0,
+   "traditional_trade": true,
+   "self_employed": true,
+   "similar_loan_last_5_years": false,
+   "family_government_job": false,
+   "family_member_in_vishwakarma": false
+  },
+  "answers": {
+   "age": "நாப்பத்தேழு",
+   "traditional_trade": "ஆமா கொத்தனார்",
+   "self_employed": "சொந்தமா தான் பண்றார்",
+   "similar_loan_last_5_years": "எந்த கடனும் வாங்கல",
+   "family_government_job": "இல்ல",
+   "family_member_in_vishwakarma": "யாரும் இல்ல"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T041",
+  "language": "English",
+  "scheme_numbers": "7",
+  "question": "I had a baby boy. Can I get matru vandana?",
+  "facts": {
+   "age": 28.0,
+   "birth_order": 2.0,
+   "new_child_is_girl": false,
+   "pregnant_or_new_mother": true,
+   "below_poverty_line": true,
+   "community": "bc"
+  },
+  "answers": {
+   "age": "28",
+   "birth_order": "second",
+   "new_child_is_girl": "boy",
+   "pregnant_or_new_mother": "he is 2 months old",
+   "below_poverty_line": "yes",
+   "community": "bc"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T042",
+  "language": "Tamil",
+  "scheme_numbers": "8",
+  "question": "எனக்கு உஜ்வலா கேஸ் கிடைக்குமா?",
+  "facts": {
+   "age": 34.0,
+   "gender": "female",
+   "household_has_lpg": true,
+   "poor_household": true
+  },
+  "answers": {
+   "age": "34",
+   "gender": "பொம்பள",
+   "household_has_lpg": "ஏற்கனவே ஒரு சிலிண்டர் இருக்கு",
+   "poor_household": "ஆமா"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T043",
+  "language": "English",
+  "scheme_numbers": "9",
+  "question": "Can I open Selvamagal for my baby?",
+  "facts": {
+   "youngest_daughter_age": 0.0,
+   "sukanya_accounts_in_family": 1.0,
+   "daughters": 2.0
+  },
+  "answers": {
+   "youngest_daughter_age": "she is 5 months old",
+   "sukanya_accounts_in_family": "one for my elder daughter",
+   "daughters": "2"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T044",
+  "language": "Tamil",
+  "scheme_numbers": "10",
+  "question": "பொண்ணு NMMS எழுதலாமா?",
+  "facts": {
+   "course": "class_8",
+   "institution": "private",
+   "annual_family_income": 100000.0,
+   "class_7_marks": 80.0,
+   "community": "mbc"
+  },
+  "answers": {
+   "course": "எட்டாவது",
+   "institution": "பிரைவேட் ஸ்கூல்",
+   "annual_family_income": "ஒரு லட்சம்",
+   "class_7_marks": "80",
+   "community": "எம்பிசி"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T045",
+  "language": "English",
+  "scheme_numbers": "11",
+  "question": "My daughter wants the SC scholarship for her nursing course. Will she get it?",
+  "facts": {
+   "community": "sc",
+   "course": "professional_degree",
+   "annual_family_income": 180000.0
+  },
+  "answers": {
+   "community": "yes SC",
+   "course": "BSc nursing",
+   "annual_family_income": "15000 a month"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T046",
+  "language": "Tamil",
+  "scheme_numbers": "12",
+  "question": "மாமியாருக்கு வய வந்தனா கார்டு கிடைக்குமா?",
+  "facts": {
+   "age": 74.0
+  },
+  "answers": {
+   "age": "74 வயசு ஆகுது"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T047",
+  "language": "English",
+  "scheme_numbers": "13",
+  "question": "atal pension for my brother, possible?",
+  "facts": {
+   "age": 22.0,
+   "has_bank_account": false,
+   "pays_tax_self": false
+  },
+  "answers": {
+   "age": "22",
+   "has_bank_account": "he doesn't have an account",
+   "pays_tax_self": "no"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T048",
+  "language": "Tamil",
+  "scheme_numbers": "14",
+  "question": "ஜீவன் ஜோதி எனக்கு போடலாமா?",
+  "facts": {
+   "age": 53.0,
+   "has_bank_account": true
+  },
+  "answers": {
+   "age": "ஐம்பத்தி மூணு",
+   "has_bank_account": "ஆமா இருக்கு"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T049",
+  "language": "English",
+  "scheme_numbers": "15",
+  "question": "suraksha bima for me, ok?",
+  "facts": {
+   "age": 64.0,
+   "has_bank_account": true
+  },
+  "answers": {
+   "age": "I'm 64 now",
+   "has_bank_account": "yes i have one with indian bank"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T050",
+  "language": "English",
+  "scheme_numbers": "16",
+  "question": "Would my grandfather get the old age pension?",
+  "facts": {
+   "age": 70.0,
+   "destitute": false,
+   "fixed_assets": 800000.0,
+   "below_poverty_line": false
+  },
+  "answers": {
+   "age": "about 70",
+   "destitute": "no, my uncle looks after him",
+   "fixed_assets": "the house is worth 8 lakhs",
+   "below_poverty_line": "no"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T051",
+  "language": "Tamil",
+  "scheme_numbers": "17",
+  "question": "அக்காவுக்கு விதவை பென்ஷன் கிடைக்குமா?",
+  "facts": {
+   "age": 40.0,
+   "marital_status": "widowed",
+   "destitute": true,
+   "fixed_assets": 400000.0,
+   "below_poverty_line": false
+  },
+  "answers": {
+   "age": "40",
+   "marital_status": "மாமா இறந்துட்டார்",
+   "destitute": "ஆமா",
+   "fixed_assets": "நாலு லட்சம் வீடு இருக்கு",
+   "below_poverty_line": "இல்ல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T052",
+  "language": "English",
+  "scheme_numbers": "18",
+  "question": "My husband walked out on us. Is there a pension I can get?",
+  "facts": {
+   "age": 37.0,
+   "years_deserted": 6.0,
+   "destitute": true,
+   "fixed_assets": 0.0,
+   "below_poverty_line": true,
+   "legal_separation": false
+  },
+  "answers": {
+   "age": "37",
+   "years_deserted": "about six years ago",
+   "destitute": "yes i have nothing",
+   "fixed_assets": "nothing",
+   "below_poverty_line": "yes",
+   "legal_separation": "no"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T053",
+  "language": "Tamil",
+  "scheme_numbers": "19",
+  "question": "கல்யாணம் ஆகாத பெண்களுக்கான பென்ஷன் எனக்கு வருமா?",
+  "facts": {
+   "age": 43.0,
+   "gender": "female",
+   "destitute": true,
+   "marital_status": "unmarried",
+   "fixed_assets": 0.0
+  },
+  "answers": {
+   "age": "43",
+   "gender": "பெண்",
+   "destitute": "ஆமா",
+   "marital_status": "ஆமா கல்யாணம் ஆகல",
+   "fixed_assets": "எதுவும் இல்ல"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T054",
+  "language": "English",
+  "scheme_numbers": "20",
+  "question": "disability pension for my son, will we get it?",
+  "facts": {
+   "age": 24.0,
+   "disability_percent": 35.0,
+   "unemployed": true
+  },
+  "answers": {
+   "age": "he is 24",
+   "disability_percent": "the certificate says 35 percent",
+   "unemployed": "no job"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T055",
+  "language": "Tamil",
+  "scheme_numbers": "21",
+  "question": "எனக்கு உழவர் பாதுகாப்பு கார்டு கிடைக்குமா?",
+  "facts": {
+   "age": 48.0,
+   "farm_worker_type": "small_farmer",
+   "land_acres": 1.0,
+   "land_type": "wet",
+   "cultivates_directly": true,
+   "owns_farmland": true
+  },
+  "answers": {
+   "age": "48",
+   "farm_worker_type": "சின்ன விவசாயி",
+   "land_acres": "ஒரு ஏக்கர்",
+   "land_type": "நஞ்சை",
+   "cultivates_directly": "நானே தான் பண்றேன்",
+   "owns_farmland": "ஆமா"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T056",
+  "language": "English",
+  "scheme_numbers": "21",
+  "question": "Can I join Uzhavar Pathukappu?",
+  "facts": {
+   "age": 50.0,
+   "farm_worker_type": "small_farmer",
+   "land_acres": 7.0,
+   "land_type": "dry",
+   "cultivates_directly": true,
+   "owns_farmland": true
+  },
+  "answers": {
+   "age": "50",
+   "farm_worker_type": "farmer",
+   "land_acres": "7 acres",
+   "land_type": "dry land",
+   "cultivates_directly": "myself",
+   "owns_farmland": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T057",
+  "language": "Tamil",
+  "scheme_numbers": "22",
+  "question": "Pudhumai Penn enaku kidaikuma?",
+  "facts": {
+   "gender": "female",
+   "course": "degree_3_year",
+   "school_6_to_12": "government",
+   "first_higher_course": true,
+   "recognised_tn_college": true
+  },
+  "answers": {
+   "gender": "ponnu",
+   "course": "B.Sc",
+   "school_6_to_12": "arasu palli dhan",
+   "first_higher_course": "ama",
+   "recognised_tn_college": "ama madurai la"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T058",
+  "language": "English",
+  "scheme_numbers": "23",
+  "question": "will tamil pudhalvan money come to me",
+  "facts": {
+   "gender": "male",
+   "course": "degree_3_year",
+   "school_6_to_12": "private",
+   "first_higher_course": true,
+   "recognised_tn_college": true
+  },
+  "answers": {
+   "gender": "male",
+   "course": "bcom",
+   "school_6_to_12": "matric school",
+   "first_higher_course": "yes",
+   "recognised_tn_college": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T059",
+  "language": "Tamil",
+  "scheme_numbers": "24",
+  "question": "எங்களுக்கு எம்பிசி ஸ்காலர்ஷிப் கிடைக்குமா?",
+  "facts": {
+   "community": "mbc",
+   "course": "degree_3_year",
+   "annual_family_income": 150000.0,
+   "institution": "government",
+   "first_higher_course": true,
+   "recognised_tn_college": true
+  },
+  "answers": {
+   "community": "ஆமா எம்பிசி",
+   "course": "பி.காம்.",
+   "annual_family_income": "ஒன்றரை லட்சம்",
+   "institution": "கவர்மெண்ட் காலேஜ்",
+   "first_higher_course": "ஆமா",
+   "recognised_tn_college": "ஆமா"
+  },
+  "expected_final": "eligible"
+ },
+ {
+  "id": "T060",
+  "language": "English",
+  "scheme_numbers": "25",
+  "question": "Girl child deposit scheme for our two daughters, can we?",
+  "facts": {
+   "daughters": 2.0,
+   "sons": 0.0,
+   "youngest_daughter_age": 4.0,
+   "annual_family_income": 90000.0,
+   "parent_sterilised_before_49": true,
+   "tn_domicile_10_years": true
+  },
+  "answers": {
+   "daughters": "two",
+   "sons": "none",
+   "youngest_daughter_age": "she just turned 4",
+   "annual_family_income": "90k",
+   "parent_sterilised_before_49": "yes",
+   "tn_domicile_10_years": "yes"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T061",
+  "language": "Tamil",
+  "scheme_numbers": "26",
+  "question": "முத்துலட்சுமி உதவி எனக்கு கிடைக்குமா?",
+  "facts": {
+   "age": 18.0,
+   "pregnant_or_new_mother": true,
+   "below_poverty_line": true,
+   "birth_order": 1.0
+  },
+  "answers": {
+   "age": "18 தான்",
+   "pregnant_or_new_mother": "ஆமா நாலு மாசம்",
+   "below_poverty_line": "ஆமா",
+   "birth_order": "மொத தடவை"
+  },
+  "expected_final": "not eligible"
+ },
+ {
+  "id": "T062",
+  "language": "Tamil",
+  "scheme_numbers": "27",
+  "question": "அண்ணன் சீர் எங்களுக்கு கிடைக்குமா? பொண்ணுக்கு கல்யாணம் வச்சிருக்கோம்.",
+  "facts": {
+   "getting_married": true,
+   "days_to_marriage": 40.0,
+   "couple_of_legal_age": true,
+   "bride_in_ration_card": true,
+   "annual_family_income": 110000.0,
+   "family_owns_car": false,
+   "land_acres": 0.5,
+   "land_type": "dry",
+   "electricity_over_3600_units": false,
+   "family_government_or_elected": false,
+   "gst_business_over_50_lakh": false,
+   "other_marriage_assistance": false
+  },
+  "answers": {
+   "getting_married": "ஆமா",
+   "days_to_marriage": "40 நாள் இருக்கு",
+   "couple_of_legal_age": "ரெண்டு பேருக்கும் 21 தாண்டிடுச்சு",
+   "bride_in_ration_card": "பேர் இருக்கு",
+   "annual_family_income": "ஒரு லட்சத்து பத்தாயிரம்",
+   "family_owns_car": "கார் கிடையாது",
+   "land_acres": "அரை ஏக்கர்",
+   "land_type": "புஞ்சை",
+   "electricity_over_3600_units": "ரொம்ப கம்மி",
+   "family_government_or_elected": "யாரும் இல்ல",
+   "gst_business_over_50_lakh": "கிடையாது",
+   "other_marriage_assistance": "இன்னும் வாங்கல"
+  },
+  "expected_final": "eligible"
+ }
+]
