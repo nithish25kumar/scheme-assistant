@@ -1,0 +1,206 @@
+{
+ "checked": "2026-12-23",
+ "documents": [
+  {
+   "scheme_number": 3,
+   "status": "found",
+   "documents_needed": [
+    "Application form",
+    "Chitta and adangal (original)",
+    "Bank passbook first page copy",
+    "Ration card copy",
+    "Aadhaar card copy"
+   ],
+   "source_file": "03-krishnagiri-crop-insurance.txt",
+   "source_url": "https://krishnagiri.nic.in/scheme/revamped-pradhan-mantri-fasal-bhima-yojana/",
+   "source_updated": "2020-09-28",
+   "note": "One district's horticulture page, 2020. Say 'one district asks for' and tell the user to check with the local agriculture office."
+  },
+  {
+   "scheme_number": 4,
+   "status": "found",
+   "documents_needed": [
+    "Chitta and adangal",
+    "FMB sketch",
+    "Aadhaar card",
+    "Soil and water test reports",
+    "Small or marginal farmer certificate (for the 100% subsidy)",
+    "Registered 7-year lease document, if on leased land",
+    "3 passport size photos"
+   ],
+   "source_file": "04-krishnagiri-drip-irrigation.txt",
+   "source_url": "https://krishnagiri.nic.in/scheme/pradhan-mantri-krishi-sinchayee-yojana/",
+   "source_updated": "2020-09-28",
+   "note": "One district's page, 2020. Same wording as for scheme 3."
+  },
+  {
+   "scheme_number": 12,
+   "status": "found",
+   "documents_needed": [
+    "Aadhaar"
+   ],
+   "source_file": "12-health-for-all-pib-2025.pdf",
+   "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jun/doc2025617571401.pdf",
+   "source_updated": "2025-06-17",
+   "note": "The release says 'Requiring only Aadhaar for registration'. It does not say where to register; how_to_apply stays not stated."
+  },
+  {
+   "scheme_number": 13,
+   "status": "found",
+   "documents_needed": [
+    "Savings account at a bank or post office",
+    "Aadhaar",
+    "Nominee details"
+   ],
+   "source_file": "13-apy-dfs-faq.txt",
+   "source_url": "https://financialservices.gov.in/atal-pension-yojana",
+   "source_updated": "undated",
+   "note": "How to apply: go to the bank branch or post office where the savings account is held."
+  },
+  {
+   "scheme_number": 16,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023. Chennai's page (2021) also lists the BPL number."
+  },
+  {
+   "scheme_number": 17,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook",
+    "Husband's death certificate",
+    "Widow certificate"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023."
+  },
+  {
+   "scheme_number": 18,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook",
+    "Court order copy, or deserted women certificate or divorce certificate"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023. It names only the court order copy. The other two come from Chennai's page (16-21-chennai-pension-documents.txt, 2021)."
+  },
+  {
+   "scheme_number": 19,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook",
+    "Unmarried women certificate"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023. It does not list the unmarried certificate. That comes from Chennai's page (16-21-chennai-pension-documents.txt, 2021)."
+  },
+  {
+   "scheme_number": 20,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook",
+    "National disability ID card (Chennai's page says UDID card and disability passbook)"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023. The list marks the separate identity proof as optional for this pension."
+  },
+  {
+   "scheme_number": 21,
+   "status": "found",
+   "documents_needed": [
+    "Applicant photo",
+    "Aadhaar card",
+    "Aadhaar consent form",
+    "Ration card or any address proof",
+    "Self-declaration",
+    "Identity proof (voter ID, passport, PAN card or driving licence)",
+    "Bank passbook",
+    "Uzhavar Pathukappu (CMUPT) membership card"
+   ],
+   "source_file": "16-21-tn-esevai-document-list.txt",
+   "source_url": "https://www.tnesevai.tn.gov.in/citizen/Pages/ServiceList.aspx",
+   "source_updated": "2023-04-10",
+   "note": "State e-Sevai list, last updated April 2023. This is for the old age pension under the scheme. Claims for marriage, education, death and so on have their own lists in 21-tiruvarur-cmupt-documents.txt (one district, 2018). Documents for enrolling as a new member: no official source found, keep as not stated."
+  },
+  {
+   "scheme_number": 22,
+   "status": "found",
+   "documents_needed": [
+    "Aadhaar card",
+    "School transfer certificate (for the EMIS number)",
+    "Savings account linked to Aadhaar and mobile number"
+   ],
+   "source_file": "22-mayiladuthurai-pudhumai-penn-2022.txt",
+   "source_url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2022/11/2022110299.pdf",
+   "source_updated": "2022-11-02",
+   "note": "One district's press release, 2022. Its website address is out of date; keep UMIS through the college."
+  },
+  {
+   "scheme_number": 23,
+   "status": "partial",
+   "documents_needed": [
+    "Aadhaar-linked bank account"
+   ],
+   "source_file": "23-tamil-pudhalvan.html",
+   "source_url": "https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan",
+   "source_updated": "undated",
+   "note": "Partial: the department page mentions only the account. No official full list found."
+  },
+  {
+   "scheme_number": 27,
+   "status": "found",
+   "documents_needed": [
+    "Aadhaar number",
+    "Family ration card number",
+    "Marriage invitation card"
+   ],
+   "source_file": "27-annan-seer-chengalpattu-2026.txt",
+   "source_url": "https://chengalpattu.nic.in/departments/social-welfare/",
+   "source_updated": "2026-11-25",
+   "note": "Rules and documents come from a district page. Apply at an e-Sevai centre or tnesevai.tn.gov.in, from 60 days before the marriage up to the marriage date. Register the marriage in Tamil Nadu within 15 days."
+  }
+ ]
+}
