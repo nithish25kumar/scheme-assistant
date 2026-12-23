@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import wording as w
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
+from .sorting import by_facts, personal_yes_no
 
 Call = Callable[[str, dict], Awaitable[dict]]
 Lang = Literal["en", "ta"]
@@ -246,11 +247,24 @@ class Conversation:
                 return await self.go_on()
         ids = [s["id"] for s in found["schemes"]]
         kind = aspect(text)
-        if _CAN_I.search(text) and not (_HOW.search(text) and kind != "who") and kind != "documents":
-            await self.check_one(ids[0] if found["named"] else await self.most_likely(ids))
+        short, sure = [self.short(a) for a in found["answers"]], any(a["sure"] for a in found["answers"])
+        if personal_yes_no(text, facts) or (_CAN_I.search(text) and not (_HOW.search(text) and kind != "who") and kind != "documents"):
+            scheme = ids[0] if found["named"] else by_facts(text, self.known()) or await self.most_likely(ids)
+            self.blocks += short if scheme == ids[0] and sure else []
+            await self.check_one(scheme)
+            if self.blocks[-1]["type"] == "results":  # the verdict replaces a general yes or no
+                self.blocks = [b for b in self.blocks if not (b["type"] == "answer" and re.match(r"(?:Yes|No)\b|ஆம்|இல்லை", b["text"]))]
         else:
-            await self.about(ids[0], kind, found["passages"])
+            if short and not sure and kind == "other":
+                self.say("closest", name=self.name(found["schemes"][0]))
+            self.blocks += short
+            await self.about(ids[0], "benefit" if short and kind == "other" else kind, found["passages"])
         self.blocks.append({"type": "also", "schemes": [{"id": s["id"], "name": self.name(s)} for s in found["schemes"][1:3]]})
+
+    def short(self, a: dict) -> dict:
+        """A one or two sentence answer with the words of the document it rests on."""
+        return {"type": "answer", "text": a["text_ta" if self.i else "text_en"],
+                "quote": {"text": a["document_says"], "url": a["source_url"], "page": a["source_page"], "checked": a["date_checked"]}}
 
     # Eligibility
     async def most_likely(self, ids: list[int]) -> int:

@@ -54,7 +54,7 @@ def test_every_rule_and_instruction_has_tamil():
     ("How do I apply for the Ayushman Vay Vandana card?", "I don't know"), ("வய வந்தனா அட்டைக்கு எப்படி விண்ணப்பிப்பது?", "எனக்குத் தெரியாது")])
 def test_says_so_when_the_documents_do_not_have_the_exact_answer(text, dont_know):
     r = talk(say(text))[0]
-    assert r["blocks"][0]["text"].startswith(dont_know)
+    assert any(b["type"] == "text" and b["text"].startswith(dont_know) for b in r["blocks"])
     about = block(r, "about")
     assert about["scheme"]["id"] == 12 and not about["scheme"]["how"] and not about["passages"]
 
