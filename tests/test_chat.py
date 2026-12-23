@@ -92,6 +92,10 @@ def test_one_scheme_to_a_verdict_in_tamil():
     assert all(m["url"].startswith("https://") and m["checked"] and m["quote"] for m in done["eligible"][0]["met"])
 
 
+def test_removing_a_fact_before_choosing_shows_the_choices_again():
+    assert block(talk({"action": "situations"})[0], "situations")
+
+
 def test_which_schemes_interview():
     replies = talk(say("Which schemes can I get? I am a 72 year old man."), {"action": "situations", "choices": ["elder"]},
                    {"action": "answer", "value": "no"}, {"action": "results"})

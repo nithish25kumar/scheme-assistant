@@ -187,7 +187,7 @@ class Conversation:
             await self.go_on()
         elif t.action == "situations":
             self.s.focus = sorted({i for c in t.choices if c in w.SITUATIONS for i in w.SITUATIONS[c]["schemes"]})
-            await (self.go_on() if self.s.focus else self.situations())
+            await self.go_on()  # with nothing chosen, this shows the choices again
         elif t.action == "check" and t.scheme_id:
             await self.check_one(t.scheme_id)
         elif t.action == "about" and t.scheme_id:
