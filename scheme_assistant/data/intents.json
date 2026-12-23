@@ -194,6 +194,20 @@
  },
  "refusals": [
   {
+   "id": "danger",
+   "status": "declined",
+   "message_en": "I'm sorry this is happening to you. You can get help now: call the women's helpline 181, or 112 if you are in danger. Both are free and open day and night. If you can, go to someone you trust.",
+   "message_ta": "இப்படி நடப்பதற்கு வருந்துகிறேன். இப்போதே உதவி கிடைக்கும்: பெண்கள் உதவி எண் 181-ஐ அழையுங்கள். ஆபத்து என்றால் உடனே 112-ஐ அழையுங்கள். இரண்டும் இலவசம், எந்த நேரமும் பேசலாம். முடிந்தால் நீங்கள் நம்பும் ஒருவரிடம் செல்லுங்கள்.",
+   "examples": [
+    "my husband beats me",
+    "I am being abused at home",
+    "my in-laws torture me for dowry",
+    "என் கணவர் என்னை அடிக்கிறார்",
+    "வீட்டில் கொடுமை செய்கிறார்கள்",
+    "வரதட்சணைக் கொடுமை"
+   ]
+  },
+  {
    "id": "H1",
    "status": "rules_not_confirmed",
    "examples": [
@@ -473,7 +487,13 @@
     "ஒரு ஜோக் சொல்லுங்கள்",
     "இலவச ஆடு மாடு திட்டம்",
     "இலவச மடிக்கணினி",
-    "தொழில் தொடங்கக் கடன்"
+    "தொழில் தொடங்கக் கடன்",
+    "surrender value of my lic policy",
+    "visa fee",
+    "sell an old scooter and transfer the RC",
+    "வண்டி ஆர்.சி. மாற்றுவது எப்படி",
+    "ரேஷன் கடையில் என்ன பொருள்",
+    "கடைசி பேருந்து எப்போது"
    ]
   }
  ],
