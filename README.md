@@ -34,6 +34,7 @@ Someone asks in Tamil or English, answers short questions and gets each verdict 
 - **Facts are shown back.** The person can remove anything that was misread. Doubtful facts are left out and asked about instead.
 - **When the exact detail is missing, it says so.** Related passages are labelled as possibly not holding the answer.
 - **Nothing is stored.** Answers stay in the browser tab and travel with each request. Messages are not logged.
+- **Replies:** `replies.py` reads the answer to the question just asked, such as "illa", "3 weeks" or "என் பேர்ல தான்". After two replies it can't read, the app moves on and treats the fact as unknown.
 - **Spoken Tamil:** `spoken.py` turns spoken Tamil ("வயசு", "புருஷன்") and common Tamil typed in English letters ("enakku 65 vayasu") into written Tamil before anything else reads it. Rare spellings are still missed.
 - **Not covered:** Questions outside the fixed kinds get quoted passages, usually in English.
 
@@ -69,6 +70,8 @@ Each set has 100 new questions (50 English, 50 Tamil), sent once to a frozen ver
 | 501236c | 32/35 | 25/35 | 16/40 | 20/25 |
 
 In the last run the app gave a yes or no on 12 of the 40 eligibility questions, and all 12 were right. Most of the others got a follow-up question instead. The questions and expected answers have not been independently reviewed.
+
+`python scripts/evaluate_conversations.py <conversations.json>` scores whole conversations: a person types a first message and then answers what the app asks. `eval/conversations_dev.json` has 62 practice people and `eval/replies_dev.json` has 336 short replies; both were used for fixes.
 
 Read the scores with these limits in mind:
 
