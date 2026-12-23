@@ -12,6 +12,7 @@ import unicodedata
 from .details import Clause, add_details
 from .numbers import digits
 from .profile import Profile
+from .spoken import written
 
 T = "\u0b80-\u0bff"  # Tamil letters and signs
 _NUM = r"(\d+(?:\.\d+)?)"
@@ -27,8 +28,8 @@ _RELATIVES = {
     "son": r"\bsons?\b|மகன்|மகனு|பையன்",
     "wife": r"\bwife\b|மனைவி",
     "husband": r"\bhusband\b|கணவர|கணவன|புருஷ|வீட்டுக்காரர்",
-    "father": r"\b(?:father|dad|grandfather)\b|அப்பா|தந்தை|தாத்தா",
-    "mother": r"\b(?:mother|mom|mum|grandmother)\b(?!-in-law)|அம்மா|பாட்டி",
+    "father": r"\b(?:father|dad|daddy|grandfather|grandpa|granddad)\b|அப்பா|தந்தை|தாத்தா",
+    "mother": r"\b(?:mother|mom|mum|mummy|grandmother|grandma|granny)\b(?!-in-law)|அம்மா|பாட்டி",
     "brother": r"\bbrother\b|அண்ணன்|தம்பி|சகோதரன்",
     "sister": r"\bsister\b|அக்கா|தங்கை|சகோதரி",
 }
@@ -60,7 +61,7 @@ _SHORT_FORMS = (
 
 
 def _normal(text: str) -> str:
-    t = unicodedata.normalize("NFC", text).replace("\u2019", "'").replace("\u200c", "").replace("\u200d", "")
+    t = written(text).replace("\u2019", "'")
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
     t = re.sub(r"\b(rs|dr|st|std|no)\.\s*", r"\1 ", t, flags=re.I)
     for p, plain in _SHORT_FORMS:
@@ -139,7 +140,7 @@ def _clauses(text: str) -> list[tuple[str, bool]]:
             continue
         if re.search(rf"[{T}]", s):
             # A Tamil sentence can run on without commas, so also break after a finite verb.
-            s = re.sub(rf"(உள்ளது|உள்ளன|உள்ளேன்|இருக்கிறது|இருக்கு|இருக்கிறேன்|உண்டு|இல்லை|வில்லை|கிறேன்|கிறோம்|கிறார்|கிறாள்|கிறான்)(?![{T}])\s*", r"\1, ", s)
+            s = re.sub(rf"(உள்ளது|உள்ளன|உள்ளேன்|இருக்கிறது|இருக்கு|இருக்கிறேன்|உண்டு|இல்லை|வில்லை|கிறேன்|கிறோம்|கிறார்|கிறாள்|கிறான்|முடித்துவிட்டு|ஆகிவிட்டது)(?![{T}])\s*", r"\1, ", s)
             for c in re.split(r",|\sமற்றும்\s|\sஆனால்\s|\band\b|\bbut\b", s):
                 c = c.strip()
                 if c and re.search(_TA_QUESTION, c) and not re.search(rf"(?:எனக்கு|நான்)\s.*{_NUM}\s*வய[தச]", c):
@@ -203,7 +204,7 @@ _SCHOOL = (
     ("aided", r"\b(?:government|govt)?[- ]?aided\b|உதவி ?பெறும்"),
     ("private", r"\b(?:private|self[- ]financ\w+) (?:\w+ )?(?:school|college|university)|தனியார்"),
     ("local_body", r"\b(?:panchayat|corporation|municipal) school|மாநகராட்சிப் ?பள்ளி|ஊராட்சி\S* பள்ளி"),
-    ("government", r"\b(?:government|govt) (?:\w+ ){0,2}(?:school|college|iti|polytechnic)|அரசு(?:ப்|க்)? ?(?:பள்ளி|கல்லூரி|மேல்நிலை|உயர்நிலை|கலை)"),
+    ("government", r"\b(?:government|govt) (?:\w+ ){0,2}(?:school|college|iti|polytechnic)|அரசு(?:ப்|க்)? ?(?:பள்ளி|கல்லூரி|மேல்நிலை|உயர்நிலை|கலை|ஐடிஐ|ITI|பாலிடெக்னிக்)"),
 )
 _SCHOOL_SPAN = r"\b6(?:th)?\s*(?:to|-|–)\s*12|6\s*(?:-ஆம்|-ம்|ஆம்|ம்)?\s*(?:வகுப்பு)?\s*(?:முதல்|-|–)\s*12"
 _GOV_JOB = r"\b(?:government|govt) (?:\w+ )?(?:job|service|employee|servant|staff|teacher|clerk|officer|driver)\b|" \
@@ -291,7 +292,7 @@ def read_facts(text: str) -> dict:
         # Money
         if has(r"\bbpl\b|\bbelow (?:the )?poverty|வறுமைக் ?கோட்டு|பி\.?பி\.?எல்"):
             put("below_poverty_line", not neg)
-        if has(r"\b(?:bank|savings|post office) (?:savings )?account\b|வங்கி(?:யில்)?(?:க்)? ?(?:சேமிப்பு(?:க்)? ?)?கணக்கு|சேமிப்புக் ?கணக்கு") and mine \
+        if has(r"\b(?:bank|savings|post office) (?:savings )?account\b|வங்கி(?:யில்)?(?:க்)? ?(?:சேமிப்பு(?:க்)? ?)?கணக்கு|சேமிப்பு(?:க்)? ?கணக்கு|\b(?:sbi|canara|indian bank|iob|post office|jan dhan) (?:savings )?(?:account|a/c)\b") and mine \
                 and not has(r"\b(?:want|open|need|sukanya)\b|தொடங்க|திறக்க|செல்வமகள்"):
             put("has_bank_account", not neg)
         # "I don't pay tax" says nothing about the rest of the family, and the rules ask about the family.
@@ -313,7 +314,7 @@ def read_facts(text: str) -> dict:
                 put("family_public_office", True)
         if neg and family and has(r"\bpractis\w* (?:a|any)? ?profession|\bprofessional\b|\bdoctor\b|\blawyer\b|மருத்துவர்|வழக்கறிஞர்"):
             put("family_registered_professional", False)
-        if m := has(r"\b(?:income|earns?|salary|wages?)\b(.*)|வருமானம்(.*)|சம்பள(.*)|சம்பாதி"):
+        if m := has(r"\b(?:income|earns?|salary|wages?|makes(?= (?:about |around |only |rs |₹)*\d))\b(.*)|வருமானம்(.*)|சம்பள(.*)|சம்பாதி"):
             v = None if neg else _amount(next((g for g in m.groups() if g), "") or c, c, "year")
             if v is None and not neg:
                 v = _amount(c, c, "year") if not age else None

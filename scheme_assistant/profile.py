@@ -46,6 +46,7 @@ class Profile(BaseModel):
     family_monthly_pension: int | None = _f("Largest retirement pension in the family, rupees a month; 0 if none", "குடும்பத்தில் யாருக்காவது மாத ஓய்வூதியம் எவ்வளவு? இல்லை என்றால் 0", ge=0)
     family_public_office: bool | None = _f("A family member holds or held a constitutional post, or was a minister, MP, MLA, mayor or district panchayat chair", "குடும்பத்தில் யாராவது அமைச்சர், எம்.பி., எம்.எல்.ஏ., மேயர் போன்ற பதவியில் இருந்தார்களா?")
     family_registered_professional: bool | None = _f("A family member practises as a registered doctor, engineer, lawyer, chartered accountant or architect", "குடும்பத்தில் யாராவது பதிவு பெற்ற மருத்துவர், பொறியாளர், வழக்கறிஞர், கணக்காயர், கட்டடக் கலைஞராகத் தொழில் செய்கிறார்களா?")
+    non_resident_indian: bool | None = _f("Is a Non Resident Indian (NRI)", "வெளிநாடு வாழ் இந்தியரா (NRI)?")
     in_other_pension_scheme: bool | None = _f("Already in NPS, ESIC, EPFO, PM-SYM or PM-LVM", "NPS, ESIC, EPFO, PM-SYM போன்ற வேறு ஓய்வூதியத் திட்டத்தில் உள்ளீர்களா?")
 
     # Work
@@ -60,6 +61,8 @@ class Profile(BaseModel):
     # Household
     poor_household: bool | None = _f("Poor household, ready to sign the deprivation declaration", "ஏழைக் குடும்பம் என்ற உறுதிமொழிப் படிவம் தர முடியுமா?")
     household_has_lpg: bool | None = _f("Someone in the household already has an LPG connection", "வீட்டில் யாருக்காவது ஏற்கெனவே கேஸ் இணைப்பு உள்ளதா?")
+
+    household_has_piped_gas: bool | None = _f("The household has a piped gas (PNG) connection", "வீட்டில் குழாய் எரிவாயு (PNG) இணைப்பு உள்ளதா?")
 
     # Pregnancy and children
     pregnant_or_new_mother: bool | None = _f("Pregnant, or gave birth within the last 270 days", "கர்ப்பமாக உள்ளீர்களா, அல்லது கடந்த 270 நாட்களில் குழந்தை பிறந்ததா?")
@@ -83,6 +86,8 @@ class Profile(BaseModel):
     school_medium: Literal["tamil", "english"] | None = _f("Medium of study at school", "பள்ளியில் தமிழ் வழியா, ஆங்கில வழியா?")
     recognised_tn_college: bool | None = _f("College or institute is recognised and in Tamil Nadu", "தமிழ்நாட்டில் உள்ள அங்கீகரிக்கப்பட்ட கல்லூரியா?")
     first_higher_course: bool | None = _f("This is the first course after school", "பள்ளிக்குப் பிறகு இது முதல் படிப்பா?")
+    management_quota_seat: bool | None = _f("The seat came through management quota, NRI quota or spot admission", "நிர்வாக ஒதுக்கீட்டில் (management quota) இடம் கிடைத்ததா?")
+    keeps_other_scholarship: bool | None = _f("Holds another scholarship and wants to keep it too", "வேறு கல்வி உதவித்தொகையும் பெறுகிறீர்களா?")
     distance_course: bool | None = _f("Distance or correspondence course", "தொலைதூரக் கல்வியா?")
 
     # Social security pensions
@@ -125,13 +130,15 @@ def with_implied(p: Profile) -> Profile:
         more["in_land_records_aug_2019"] = True
     elif known.get("land_acquired") in ("bought_later", "inherited_later"):
         more["in_land_records_aug_2019"] = False
+    if known.get("landless") and not known.get("farms_land"):
+        more["land_acres"] = 0
     if known.get("own_annual_income"):
         more["unemployed"] = False
-    if known.get("farms_land") and known.get("owns_farmland") and known.get("land_acres"):
+    if known.get("farms_land") and known.get("land_acres"):
         more["farm_worker_type"] = "small_farmer"  # the land limit is then checked by its own rule
     if known.get("course") in ("postgraduate", "phd"):
         more["first_higher_course"] = False
-    if known.get("course") in _AFTER_SCHOOL and known.get("institution") == "government":
+    if (known.get("course") in _AFTER_SCHOOL or known.get("first_higher_course")) and known.get("institution") == "government":
         more["recognised_tn_college"] = True
     if known.get("family_government_job"):
         more["family_government_or_elected"] = True

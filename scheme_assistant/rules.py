@@ -109,6 +109,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
         *_FARM_EXCLUSIONS,
         C("No retirement pension of Rs 10,000 a month or more in the family (Class IV / Group D staff are exempt)",
           ("family_monthly_pension",), lambda v: v < 10_000, S(KISAN, "pension of Rs.10,000/- or more")),
+        no("non_resident_indian", "Not a Non Resident Indian (NRI)", S(AGRI, "Non Resident Indians"), confirm_only=True),
     ),
     2: (
         between("age", 18, 40, "Age 18 to 40 when joining", S(KMY24, "between 18 and 40 years")),
@@ -164,6 +165,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
         at_least("age", 18, "Age 18 or above", S(UJJ, "attained 18 years of age")),
         no("household_has_lpg", "No LPG connection in the household", S(UJJ, "no other LPG connection")),
         yes("poor_household", "Poor household, by deprivation declaration", S(UJJ, "poor household based on submission of a deprivation declaration")),
+        no("household_has_piped_gas", "No piped gas (PNG) connection in the household", S(UJJFAQ, "PNG connection holders are only allowed"), confirm_only=True),
     ),
     9: (
         C("The girl is under 10 when the account is opened", ("youngest_daughter_age",), lambda v: v < 10,
@@ -185,6 +187,8 @@ RULES: dict[int, tuple[Rule, ...]] = {
         one_of("course", {"class_11_12", "iti", "diploma", "degree_3_year", "professional_degree", "postgraduate", "phd"},
                "In a recognised course after Class 10", S(SC, "recognized post-matriculation or post")),
         at_most("annual_family_income", 250_000, "Parents' income of Rs 2.5 lakh a year or less", S(SC, "does not exceed Rs. 2,50,000")),
+        no("management_quota_seat", "Seat not from management quota, NRI quota or spot admission", S(SC, "management quota"), confirm_only=True),
+        no("keeps_other_scholarship", "Not keeping another scholarship along with this one", S(SC, "will not hold any other scholarship"), confirm_only=True),
     ),
     12: (at_least("age", 70, "Age 70 or above, whatever the income", S(VAY, "aged 70 years and above")),),
     13: (
