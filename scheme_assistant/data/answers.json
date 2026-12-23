@@ -1,0 +1,4354 @@
+[
+ {
+  "id": "1.1",
+  "schemes": [
+   1
+  ],
+  "en": "Rs 6,000 a year for each farmer family, paid as Rs 2,000 every four months.",
+  "ta": "ஒரு விவசாயக் குடும்பத்துக்கு ஆண்டுக்கு ரூ.6,000. நான்கு மாதத்துக்கு ஒருமுறை ரூ.2,000 வீதம் மூன்று தவணைகளில் வரும்.",
+  "quote": "Rs.6000/- per annum per family payable in three equal instalments of Rs.2000/- each every four months",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "how much money a year",
+   "how much is each instalment",
+   "how many instalments in a year",
+   "how often is the money paid",
+   "வருடத்துக்கு எவ்வளவு பணம்",
+   "ஒரு தவணைக்கு எவ்வளவு",
+   "ஆண்டுக்கு எத்தனை தவணை",
+   "எத்தனை மாதத்துக்கு ஒருமுறை வரும்"
+  ]
+ },
+ {
+  "id": "1.2",
+  "schemes": [
+   1
+  ],
+  "en": "No. The land must be in the farmer's own name. Tenant farmers, and people farming land in a parent's name, don't get it.",
+  "ta": "இல்லை. நிலம் விவசாயியின் பெயரிலேயே இருக்க வேண்டும். குத்தகை விவசாயிகளுக்கும், பெற்றோர் பெயரில் உள்ள நிலத்தில் பயிர் செய்பவர்களுக்கும் கிடைக்காது.",
+  "quote": "The land must be in his/her own name",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "does a tenant farmer on leased land get it",
+   "land is in my father's name",
+   "I cultivate land that is not in my name",
+   "must land be in own name",
+   "குத்தகை விவசாயிக்குக் கிடைக்குமா",
+   "நிலம் அப்பா பெயரில் உள்ளது",
+   "என் பெயரில் நிலம் இருக்க வேண்டுமா"
+  ]
+ },
+ {
+  "id": "1.3",
+  "schemes": [
+   1
+  ],
+  "en": "The beneficiary list is displayed at the Panchayat. You can also check your status in the Farmers' Corner at pmkisan.gov.in.",
+  "ta": "பயனாளிகள் பட்டியல் ஊராட்சி அலுவலகத்தில் ஒட்டப்படும். pmkisan.gov.in தளத்தில் உள்ள Farmers' Corner பகுதியிலும் உங்கள் நிலையைப் பார்க்கலாம்.",
+  "quote": "The beneficiary lists would be displayed at Panchayats",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "where can I see the beneficiary list",
+   "how to know if my name is included",
+   "where to check payment status",
+   "பயனாளிகள் பட்டியலை எங்கே பார்க்கலாம்",
+   "பட்டியலில் பெயர் உள்ளதா என்று எப்படி அறிவது",
+   "பணம் வந்ததா என்று எங்கே பார்ப்பது"
+  ]
+ },
+ {
+  "id": "1.4",
+  "schemes": [
+   1
+  ],
+  "en": "Go to the District Level Grievance Redressal Monitoring Committee. New farmers can also register themselves in the Farmers' Corner at pmkisan.gov.in.",
+  "ta": "மாவட்ட அளவிலான குறைதீர்ப்புக் குழுவை அணுகுங்கள். புதிய விவசாயிகள் pmkisan.gov.in தளத்தின் Farmers' Corner பகுதியில் தாங்களே பதிவு செய்யலாம்.",
+  "quote": "can approach the District Level Grievance Redressal Monitoring Committee in their Districts",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "my name is missing from the list, whom to approach",
+   "where to complain",
+   "name left out of beneficiary list",
+   "பட்டியலில் என் பெயர் இல்லை யாரை அணுகுவது",
+   "எங்கே புகார் செய்வது"
+  ]
+ },
+ {
+  "id": "1.5",
+  "schemes": [
+   1
+  ],
+  "en": "1 February 2019. Land that came into your name after that counts only if you inherited it when the owner died.",
+  "ta": "1 பிப்ரவரி 2019. அதன் பிறகு உங்கள் பெயருக்கு வந்த நிலம், உரிமையாளர் இறந்து வாரிசாக வந்திருந்தால் மட்டுமே ஏற்கப்படும்.",
+  "quote": "The cut-off date for determination of eligibility of beneficiaries under the scheme is February 01, 2019",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "what is the cut-off date for land ownership",
+   "I bought land after 2019",
+   "land inherited after father's death",
+   "by which date must the land be in my name",
+   "நிலம் எந்தத் தேதிக்கு முன் பெயரில் இருக்க வேண்டும்",
+   "2019-க்குப் பிறகு நிலம் வாங்கினேன்",
+   "அப்பா இறந்த பிறகு வந்த நிலம்"
+  ]
+ },
+ {
+  "id": "1.6",
+  "schemes": [
+   1
+  ],
+  "en": "Yes. The missed instalments are paid once the cause of the delay is sorted out, unless you were rejected under the exclusion rules.",
+  "ta": "ஆம். தாமதத்துக்கான காரணம் சரியானதும் விடுபட்ட தவணைகள் எல்லாம் கிடைக்கும். விலக்கு விதிகளால் நிராகரிக்கப்பட்டிருந்தால் கிடைக்காது.",
+  "quote": "they are entitled to receive the benefits of all the due installments as and when the cause of delay is removed/resolved",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "I missed an instalment, will I get it later",
+   "will old pending instalments be paid",
+   "arrears of missed payments",
+   "விடுபட்ட தவணை பிறகு கிடைக்குமா",
+   "வராத பழைய தவணைப் பணம் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "1.7",
+  "schemes": [
+   1
+  ],
+  "en": "Name, age, gender and category (SC/ST), Aadhaar number, and bank account number with IFSC code. A mobile number is advised but not compulsory.",
+  "ta": "பெயர், வயது, பாலினம், பிரிவு (SC/ST), ஆதார் எண், வங்கிக் கணக்கு எண் மற்றும் IFSC குறியீடு. கைப்பேசி எண் தந்தால் நல்லது; கட்டாயம் இல்லை.",
+  "quote": "Aadhaar Number Bank Account Number and IFSC Code. Mobile number - though it is not mandatory",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "what details are needed to register",
+   "is mobile number compulsory",
+   "are bank details compulsory",
+   "which documents for enrolment",
+   "பதிவு செய்ய என்ன விவரங்கள் வேண்டும்",
+   "கைப்பேசி எண் கட்டாயமா",
+   "வங்கிக் கணக்கு கட்டாயமா"
+  ]
+ },
+ {
+  "id": "1.8",
+  "schemes": [
+   1
+  ],
+  "en": "Yes, if the land in the urban area is actually being cultivated. The scheme makes no difference between rural and urban farm land.",
+  "ta": "ஆம், நகர்ப்புறத்தில் உள்ள நிலத்தில் உண்மையில் பயிர் செய்தால் கிடைக்கும். கிராம நிலம், நகர நிலம் என்ற வேறுபாடு இல்லை.",
+  "quote": "There is no distinction between urban and rural cultivable land under the scheme",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "farm land inside town or municipality limits",
+   "are urban farmers covered",
+   "நகர எல்லைக்குள் உள்ள விவசாய நிலம்",
+   "நகராட்சிப் பகுதி விவசாயிக்குக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "1.9",
+  "schemes": [
+   1
+  ],
+  "en": "The money already paid is recovered, and there can be legal penalties.",
+  "ta": "ஏற்கெனவே தந்த பணம் திரும்பப் பெறப்படும். சட்டப்படி தண்டனையும் இருக்கலாம்.",
+  "quote": "the beneficiary shall be liable for recovery of transferred financial benefit and other penal actions as per law",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "what happens if I give a wrong declaration",
+   "punishment for false information",
+   "will money be taken back if I was not eligible",
+   "தவறான தகவல் கொடுத்தால் என்ன ஆகும்",
+   "தகுதி இல்லாமல் வாங்கிய பணத்தைத் திருப்பிக் கேட்பார்களா"
+  ]
+ },
+ {
+  "id": "1.10",
+  "schemes": [
+   1
+  ],
+  "en": "One family means husband, wife and minor children. The family gets the benefit in one place only, even if its land is in several villages.",
+  "ta": "கணவர், மனைவி, 18 வயதுக்குட்பட்ட பிள்ளைகள் சேர்ந்தது ஒரு குடும்பம். பல ஊர்களில் நிலம் இருந்தாலும் ஒரே இடத்தில்தான் பணம் கிடைக்கும்.",
+  "quote": "the farmer's family will be entitled to get the benefit at one place only",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "who counts as family",
+   "can both husband and wife get it",
+   "land in two villages or states",
+   "குடும்பம் என்றால் யார்",
+   "கணவன் மனைவி இருவருக்கும் கிடைக்குமா",
+   "இரண்டு ஊரில் நிலம் உள்ளது"
+  ]
+ },
+ {
+  "id": "1.11",
+  "schemes": [
+   1
+  ],
+  "en": "No limit. Since 1 June 2019 it covers all farmer families whatever the size of their land. Land that can't be cultivated doesn't count.",
+  "ta": "வரம்பு இல்லை. 1 ஜூன் 2019 முதல் நில அளவு எவ்வளவு இருந்தாலும் கிடைக்கும். பயிர் செய்ய முடியாத நிலம் கணக்கில் வராது.",
+  "quote": "extended to all farmer families irrespective of the size of their landholdings",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "is there a land size limit",
+   "I own more than 5 acres",
+   "maximum land allowed",
+   "small piece of land",
+   "எத்தனை ஏக்கர் வரை கிடைக்கும்",
+   "நில அளவு வரம்பு உண்டா",
+   "அதிக நிலம் இருந்தால் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "1.12",
+  "schemes": [
+   1
+  ],
+  "en": "Each family is counted separately. If several farmer families share one land record, each can get up to Rs 6,000 if it qualifies.",
+  "ta": "ஒவ்வொரு குடும்பமும் தனியாகக் கணக்கிடப்படும். ஒரே நிலப் பதிவில் பல குடும்பங்கள் இருந்தால், தகுதியுள்ள ஒவ்வொரு குடும்பத்துக்கும் ரூ.6,000 வரை கிடைக்கும்.",
+  "quote": "Each of such farmer family would be separately eligible for the benefit",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "joint patta with my brothers, do we each get it",
+   "several families on one land record",
+   "கூட்டுப் பட்டாவில் அண்ணன் தம்பி ஒவ்வொருவருக்கும் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "1.13",
+  "schemes": [
+   1
+  ],
+  "en": "Government employees and pensioners of Rs 10,000 a month or more (Class IV and Group D staff are exempt), income tax payers, holders of high public office, and practising doctors, engineers, lawyers, chartered accountants and architects. One such member rules out the whole family.",
+  "ta": "அரசு ஊழியர்கள், மாதம் ரூ.10,000 அல்லது அதற்கு மேல் ஓய்வூதியம் பெறுவோர் (நான்காம் நிலை ஊழியர்களுக்கு விலக்கு), வருமான வரி கட்டுவோர், உயர் அரசுப் பதவி வகித்தோர், தொழில் செய்யும் மருத்துவர், பொறியாளர், வழக்கறிஞர், கணக்காயர், கட்டடக் கலைஞர். இவர்களில் ஒருவர் இருந்தாலும் அந்தக் குடும்பத்துக்குக் கிடைக்காது.",
+  "quote": "Farmer families in which one or more of its members belong to following categories",
+  "file": "01-pm-kisan-pib-faq.pdf",
+  "page": null,
+  "asks": [
+   "who is excluded",
+   "which farmers do not get it",
+   "exclusion list",
+   "யாருக்குக் கிடைக்காது",
+   "எந்த விவசாயிகள் தகுதி இல்லாதவர்கள்",
+   "can a government employee get it",
+   "who cannot get it",
+   "do pensioners get it",
+   "அரசு ஊழியருக்குக் கிடைக்குமா",
+   "வருமான வரி கட்டுபவருக்குக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "1.14",
+  "schemes": [
+   1
+  ],
+  "en": "In April, every year.",
+  "ta": "ஒவ்வொரு ஆண்டும் ஏப்ரல் மாதத்தில்.",
+  "quote": "Annual e-KYC during April month is mandatory",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 53,
+  "asks": [
+   "when to do e-KYC",
+   "which month is KYC done",
+   "is e-KYC needed every year",
+   "இ-கேஒய்சி எப்போது செய்ய வேண்டும்",
+   "எந்த மாதத்தில் இ-கேஒய்சி",
+   "கேஒய்சி ஒவ்வொரு வருடமும் செய்ய வேண்டுமா"
+  ]
+ },
+ {
+  "id": "1.15",
+  "schemes": [
+   1
+  ],
+  "en": "Link your land records, do e-KYC every April, link your bank account with Aadhaar, and complete Farmer Registration.",
+  "ta": "நில ஆவணங்களை இணைக்க வேண்டும், ஒவ்வொரு ஏப்ரலிலும் இ-கேஒய்சி செய்ய வேண்டும், வங்கிக் கணக்கை ஆதாருடன் இணைக்க வேண்டும், விவசாயி பதிவும் செய்ய வேண்டும்.",
+  "quote": "1. Linking of land records 2. Annual e-KYC during April month is mandatory. 3. Linking of Bank account with AADHAAR number",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 53,
+  "asks": [
+   "what must I update in the portal",
+   "is Aadhaar linking with the bank needed",
+   "is farmer registration compulsory",
+   "ஆதார் இணைப்பு அவசியமா",
+   "தளத்தில் எந்த விவரங்களைப் புதுப்பிக்க வேண்டும்",
+   "விவசாயி பதிவு கட்டாயமா"
+  ]
+ },
+ {
+  "id": "2.1",
+  "schemes": [
+   2
+  ],
+  "en": "Rs 3,000 a month from age 60.",
+  "ta": "60 வயது முதல் மாதம் ரூ.3,000.",
+  "quote": "enrolled farmers receive a monthly pension of Rs. 3,000",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "how much pension after 60",
+   "monthly pension amount",
+   "from what age is pension paid",
+   "60 வயதுக்குப் பிறகு எவ்வளவு கிடைக்கும்",
+   "எந்த வயதில் ஓய்வூதியம் தொடங்கும்",
+   "what pension will I get after turning 60",
+   "monthly amount in old age",
+   "60 வயதுக்குப் பிறகு மாதம் எவ்வளவு",
+   "ஓய்வூதியத் தொகை எவ்வளவு"
+  ]
+ },
+ {
+  "id": "2.2",
+  "schemes": [
+   2
+  ],
+  "en": "Rs 55 to Rs 200 a month until age 60, depending on your age when you join. For example Rs 55 at 18, Rs 100 at 29 and Rs 200 at 40.",
+  "ta": "60 வயது வரை மாதம் ரூ.55 முதல் ரூ.200 வரை. சேரும் வயதைப் பொறுத்தது. உதாரணமாக 18 வயதில் ரூ.55, 29 வயதில் ரூ.100, 40 வயதில் ரூ.200.",
+  "quote": "Farmers aged between 18 and 40 years need to contribute between Rs. 55 to Rs. 200 per month until they turn 60",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "how much must I pay every month",
+   "contribution amount at my age",
+   "premium for joining at 30",
+   "மாதம் எவ்வளவு கட்ட வேண்டும்",
+   "30 வயதில் சேர்ந்தால் எவ்வளவு கட்டணம்"
+  ]
+ },
+ {
+  "id": "2.3",
+  "schemes": [
+   2
+  ],
+  "en": "The central government pays the same amount as you into the pension fund.",
+  "ta": "நீங்கள் கட்டும் அதே தொகையை மத்திய அரசும் உங்கள் ஓய்வூதிய நிதியில் செலுத்தும்.",
+  "quote": "also contributes an equal amount as contributed by the eligible subscriber, to the pension Fund",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "how much does the government add",
+   "does the government also contribute",
+   "government share",
+   "அரசு எவ்வளவு பங்கு செலுத்தும்",
+   "அரசும் பணம் போடுமா"
+  ]
+ },
+ {
+  "id": "2.4",
+  "schemes": [
+   2
+  ],
+  "en": "The wife or husband gets a family pension of 50%, which is Rs 1,500 a month, if not already in this scheme themselves.",
+  "ta": "கணவர் அல்லது மனைவிக்கு 50% குடும்ப ஓய்வூதியமாக மாதம் ரூ.1,500 கிடைக்கும். அவர் ஏற்கெனவே இந்தத் திட்டத்தில் பயன் பெறுபவராக இருக்கக் கூடாது.",
+  "quote": "50% of the amount the subscriber was receiving i.e. Rs.1500 per month as Family Pension",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "the pensioner died, what does the wife get",
+   "family pension for spouse after death",
+   "husband was receiving the pension and died",
+   "ஓய்வூதியம் வாங்கியவர் இறந்தால் மனைவிக்கு எவ்வளவு",
+   "குடும்ப ஓய்வூதியம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "2.5",
+  "schemes": [
+   2
+  ],
+  "en": "The wife or husband can carry on the scheme by paying the regular contributions, or leave and take back the contributions with interest.",
+  "ta": "கணவர் அல்லது மனைவி தொடர்ந்து பணம் கட்டித் திட்டத்தைத் தொடரலாம். அல்லது கட்டிய பணத்தை வட்டியுடன் பெற்று விலகலாம்.",
+  "quote": "their spouse can either continue the Scheme with regular contributions or exit by receiving the subscriber's contributions plus accumulated interest",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "member dies before 60 while still paying",
+   "farmer died before reaching 60, what happens to the contributions",
+   "60 வயதுக்கு முன் உறுப்பினர் இறந்தால் என்ன ஆகும்",
+   "கட்டிக்கொண்டிருக்கும்போது இறந்தால்"
+  ]
+ },
+ {
+  "id": "2.6",
+  "schemes": [
+   2
+  ],
+  "en": "Yes. If you leave within 10 years you get back your own contributions with savings bank interest.",
+  "ta": "ஆம். 10 ஆண்டுகளுக்குள் விலகினால் நீங்கள் கட்டிய பணம் சேமிப்புக் கணக்கு வட்டியுடன் திரும்பக் கிடைக்கும்.",
+  "quote": "exits the Scheme within less than ten years of joining, then the share of contribution will be returned along with the savings bank rate of interest",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "I want to leave after a few years, do I get my money back",
+   "exit before 10 years",
+   "can I stop midway",
+   "சில வருடத்தில் விலகினால் பணம் திரும்பக் கிடைக்குமா",
+   "பாதியில் நிறுத்தலாமா",
+   "quit after 3 years",
+   "leaving before 10 years"
+  ]
+ },
+ {
+  "id": "2.7",
+  "schemes": [
+   2
+  ],
+  "en": "If you leave after 10 years but before 60, you get your contributions with the interest the pension fund earned or savings bank interest, whichever is higher.",
+  "ta": "10 ஆண்டுகளுக்குப் பிறகு, 60 வயதுக்கு முன் விலகினால், கட்டிய பணத்துடன் ஓய்வூதிய நிதி ஈட்டிய வட்டி அல்லது சேமிப்புக் கணக்கு வட்டி, எது அதிகமோ அது கிடைக்கும்.",
+  "quote": "exits after ten years but before reaching age sixty, they will receive their contributions plus accumulated interest",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "leaving after more than ten years",
+   "exit after 12 years",
+   "withdraw after 15 years",
+   "10 வருடத்துக்குப் பிறகு விலகினால்",
+   "12 வருடம் கட்டிவிட்டு விலகினால் என்ன கிடைக்கும்",
+   "quit after 12 years",
+   "leaving after more than 10 years"
+  ]
+ },
+ {
+  "id": "2.8",
+  "schemes": [
+   2
+  ],
+  "en": "Yes. Sign an enrolment and auto-debit form, and the contributions are taken from the account that receives your PM-KISAN money.",
+  "ta": "ஆம். பதிவு மற்றும் தானியங்கிக் கழிவுப் படிவத்தில் கையெழுத்திட்டால், பிஎம் கிசான் பணம் வரும் கணக்கிலிருந்தே கட்டணம் எடுக்கப்படும்.",
+  "quote": "SMFs can choose to use their PM-KISAN benefits to make voluntary contributions to the scheme",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "can I pay using my PM-KISAN money",
+   "deduct contribution from kisan instalment",
+   "கிசான் பணத்திலிருந்தே கட்டலாமா"
+  ]
+ },
+ {
+  "id": "2.9",
+  "schemes": [
+   2
+  ],
+  "en": "Age 18 to 40, with up to 2 hectares of cultivable land and your name in the land records on 1 August 2019.",
+  "ta": "வயது 18 முதல் 40 வரை. 2 ஹெக்டேர் வரை விவசாய நிலம் இருக்க வேண்டும். 1 ஆகஸ்ட் 2019 அன்று நில ஆவணத்தில் பெயர் இருக்க வேண்டும்.",
+  "quote": "All farmers with cultivable land holdings of up to 2 hectares and listed in state/UT land records as of 1st August 2019 are eligible",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "what age can join",
+   "land limit to join",
+   "who can join the farmer pension",
+   "எந்த வயதில் சேரலாம்",
+   "எவ்வளவு நிலம் வரை சேரலாம்",
+   "யார் சேரலாம்"
+  ]
+ },
+ {
+  "id": "2.10",
+  "schemes": [
+   2
+  ],
+  "en": "At the nearest Common Service Centre, through the state's PM-KISAN nodal officer, or at pmkmy.gov.in.",
+  "ta": "அருகிலுள்ள பொதுச் சேவை மையத்தில் (CSC), பிஎம் கிசான் பொறுப்பு அலுவலரிடம், அல்லது pmkmy.gov.in தளத்தில்.",
+  "quote": "eligible farmers need to visit the nearest Common Service Center (CSC)",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "where do I register",
+   "how to enrol",
+   "which website",
+   "எங்கே பதிவு செய்வது",
+   "எந்த இணையதளம்",
+   "எப்படிச் சேர்வது"
+  ]
+ },
+ {
+  "id": "2.11",
+  "schemes": [
+   2
+  ],
+  "en": "Monthly, quarterly, four-monthly or half-yearly, by auto-debit from your bank account.",
+  "ta": "மாதந்தோறும், மூன்று மாதம், நான்கு மாதம் அல்லது ஆறு மாதத்துக்கு ஒருமுறை கட்டலாம். வங்கிக் கணக்கிலிருந்து தானாகவே எடுக்கப்படும்.",
+  "quote": "Farmers can choose monthly, quarterly, four-monthly or half-yearly contribution options",
+  "file": "02-pm-kmy-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "can I pay once in six months instead of monthly",
+   "how often do I pay",
+   "is payment automatic",
+   "மாதந்தோறும் கட்ட வேண்டுமா",
+   "ஆறு மாதத்துக்கு ஒருமுறை கட்டலாமா"
+  ]
+ },
+ {
+  "id": "2.12",
+  "schemes": [
+   2
+  ],
+  "en": "LIC (Life Insurance Corporation of India) manages the pension fund and pays the pension.",
+  "ta": "எல்ஐசி நிறுவனம் ஓய்வூதிய நிதியை நிர்வகித்து ஓய்வூதியம் வழங்குகிறது.",
+  "quote": "The Life Insurance Corporation (LIC) manages the pension fund",
+  "file": "02-pm-kmy-pib-2024.pdf",
+  "page": null,
+  "asks": [
+   "who manages the fund",
+   "which company pays the pension",
+   "ஓய்வூதிய நிதியை யார் நிர்வகிக்கிறார்கள்"
+  ]
+ },
+ {
+  "id": "2.13",
+  "schemes": [
+   2
+  ],
+  "en": "No. Members of NPS, ESIC, EPF, PM-SYM or PM-LVM can't join, and nor can income tax payers or government employees (Class IV, Group D and multi-tasking staff can).",
+  "ta": "இல்லை. NPS, ESIC, EPF, PM-SYM, PM-LVM உறுப்பினர்கள் சேர முடியாது. வருமான வரி கட்டுவோரும் அரசு ஊழியர்களும் சேர முடியாது (நான்காம் நிலை ஊழியர்கள் சேரலாம்).",
+  "quote": "Farmers who are already enrolled in other statutory or central social security programs are not eligible to join PM-KMY",
+  "file": "02-pm-kmy-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "I already have EPF or ESI, can I join",
+   "who cannot join",
+   "already in another pension scheme",
+   "ஏற்கெனவே பிஎஃப் உள்ளது சேரலாமா",
+   "யார் சேர முடியாது"
+  ]
+ },
+ {
+  "id": "3.1",
+  "schemes": [
+   3
+  ],
+  "en": "2% of the sum insured for kharif crops and 1.5% for rabi crops.",
+  "ta": "காரிஃப் பயிருக்குக் காப்பீட்டுத் தொகையில் 2%, ராபி பயிருக்கு 1.5%.",
+  "quote": "Kharif crops – 2% of sum insured. - Rabi crops – 1.5% of sum insured.",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "what percentage premium for paddy",
+   "farmer's share for a kharif crop",
+   "premium for rabi season crop",
+   "நெல்லுக்கு எவ்வளவு பிரீமியம்",
+   "காரிஃப் பயிருக்கு எத்தனை சதவீதம்",
+   "ராபி பருவப் பயிருக்குக் கட்டணம்"
+  ]
+ },
+ {
+  "id": "3.2",
+  "schemes": [
+   3
+  ],
+  "en": "5% of the sum insured for cotton, sugarcane and yearly or perennial horticulture crops, in both kharif and rabi.",
+  "ta": "பருத்தி, கரும்பு, தோட்டக்கலைப் பயிர்களுக்குக் காப்பீட்டுத் தொகையில் 5%. இரண்டு பருவத்துக்கும் இதே அளவு.",
+  "quote": "Cotton, Sugarcane & Annual / Perennial Horticulture Crops – 5% of sum insured",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "premium for sugarcane",
+   "premium for cotton",
+   "banana or horticulture crop insurance percentage",
+   "கரும்புக்கு எவ்வளவு பிரீமியம்",
+   "பருத்திக்குக் கட்டணம்",
+   "வாழை தோட்டக்கலைப் பயிருக்கு"
+  ]
+ },
+ {
+  "id": "3.3",
+  "schemes": [
+   3
+  ],
+  "en": "Yes. Sharecroppers and tenant farmers are also eligible.",
+  "ta": "ஆம். பங்குச் சாகுபடியாளர்களும் குத்தகை விவசாயிகளும் சேரலாம்.",
+  "quote": "Share croppers and tenant farmers are",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "I farm leased land",
+   "can a tenant farmer insure",
+   "sharecropper crop insurance",
+   "குத்தகை நிலத்தில் பயிர் செய்பவர் காப்பீடு செய்யலாமா",
+   "பங்குச் சாகுபடி"
+  ]
+ },
+ {
+  "id": "3.4",
+  "schemes": [
+   3
+  ],
+  "en": "No, it is voluntary, for farmers with a crop loan and for those without one.",
+  "ta": "இல்லை. பயிர்க் கடன் வாங்கியவர்களுக்கும் வாங்காதவர்களுக்கும் இது விருப்பத்தின் பேரில்தான்.",
+  "quote": "Loanee and NonLoanee farmers are of premium subsidy at 25% enrolled voluntary",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "is it compulsory if I took a crop loan",
+   "do I need a loan to insure",
+   "farmer without bank loan",
+   "பயிர்க் கடன் வாங்கினால் கட்டாயமா",
+   "கடன் இல்லாமல் காப்பீடு செய்யலாமா"
+  ]
+ },
+ {
+  "id": "3.5",
+  "schemes": [
+   3
+  ],
+  "en": "Loss of yield from sowing to harvest. There is extra cover for failed or prevented sowing, mid-season trouble, losses after harvest and local calamities.",
+  "ta": "விதைப்பு முதல் அறுவடை வரை ஏற்படும் மகசூல் இழப்பு. விதைக்க முடியாமை, பருவத்தின் நடுவில் பாதிப்பு, அறுவடைக்குப் பிந்தைய இழப்பு, உள்ளூர் பேரிடர் ஆகியவற்றுக்குக் கூடுதல் பாதுகாப்பு உண்டு.",
+  "quote": "Basic Cover for the risk of yield loss in standing crops(sowing to Harvest) on area approach",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "what losses are covered",
+   "does it cover flood or hail after harvest",
+   "seeds did not germinate",
+   "எந்த இழப்புகளுக்குக் காப்பீடு",
+   "அறுவடைக்குப் பின் மழையால் சேதம்",
+   "விதை முளைக்கவில்லை"
+  ]
+ },
+ {
+  "id": "3.6",
+  "schemes": [
+   3
+  ],
+  "en": "Paddy, millets, pulses, oilseeds, sugarcane, cotton and horticulture crops, in the areas notified for each crop.",
+  "ta": "நெல், சிறுதானியம், பயறு வகை, எண்ணெய் வித்து, கரும்பு, பருத்தி, தோட்டக்கலைப் பயிர்கள். அந்தப் பயிருக்கு அறிவிக்கப்பட்ட பகுதியாக இருக்க வேண்டும்.",
+  "quote": "Paddy, Millets, Pulses, Oilseeds,",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "which crops can be insured",
+   "is groundnut or millet covered",
+   "எந்தப் பயிர்களுக்குக் காப்பீடு உண்டு",
+   "நிலக்கடலை, சிறுதானியத்துக்கு உண்டா"
+  ]
+ },
+ {
+  "id": "3.7",
+  "schemes": [
+   3
+  ],
+  "en": "Application form, original chitta and adangal, bank passbook first page copy, ration card copy and Aadhaar copy. Register through a Common Service Centre or co-operative society.",
+  "ta": "விண்ணப்பப் படிவம், சிட்டா அடங்கல் (அசல்), வங்கிப் புத்தக முதல் பக்க நகல், ரேஷன் அட்டை நகல், ஆதார் நகல். பொதுச் சேவை மையம் அல்லது கூட்டுறவுச் சங்கம் மூலம் பதிவு செய்யுங்கள்.",
+  "quote": "Farmers should be registered through CSC and Co-operative society",
+  "file": "03-krishnagiri-crop-insurance.txt",
+  "page": null,
+  "asks": [
+   "where to register for crop insurance",
+   "documents for crop insurance",
+   "whom to contact",
+   "பயிர் காப்பீடு எங்கே செய்வது",
+   "என்ன ஆவணங்கள்",
+   "யாரிடம் கேட்பது"
+  ]
+ },
+ {
+  "id": "3.8",
+  "schemes": [
+   3
+  ],
+  "en": "The central and state governments share the rest of the premium.",
+  "ta": "மீதி பிரீமியத்தை மத்திய அரசும் மாநில அரசும் பகிர்ந்து செலுத்துகின்றன.",
+  "quote": "excluding and Annual / Farmer’s share is equally Perennial shared between",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 50,
+  "asks": [
+   "who pays the remaining premium",
+   "government share of premium",
+   "மீதி பிரீமியத்தை யார் கட்டுவார்கள்",
+   "அரசு எவ்வளவு கட்டும்"
+  ]
+ },
+ {
+  "id": "4.1",
+  "schemes": [
+   4
+  ],
+  "en": "100% subsidy for small and marginal farmers, for up to 2 hectares each.",
+  "ta": "சிறு, குறு விவசாயிகளுக்கு 100% மானியம். ஒருவருக்கு 2 ஹெக்டேர் வரை.",
+  "quote": "at 100% subsidy to small and Marginal farmers (subject to a ceiling of 2 Ha/beneficiary)",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 58,
+  "asks": [
+   "subsidy for a small farmer",
+   "how much area is covered for small farmers",
+   "is drip free for small and marginal farmers",
+   "சிறு விவசாயிக்கு எவ்வளவு மானியம்",
+   "எத்தனை ஹெக்டேர் வரை",
+   "முழு மானியம் யாருக்கு"
+  ]
+ },
+ {
+  "id": "4.2",
+  "schemes": [
+   4
+  ],
+  "en": "75% subsidy for other farmers, for up to 5 hectares each.",
+  "ta": "மற்ற விவசாயிகளுக்கு 75% மானியம். ஒருவருக்கு 5 ஹெக்டேர் வரை.",
+  "quote": "75% subsidy to farmers (subject to a ceiling of 5 Ha / beneficiary)",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 58,
+  "asks": [
+   "subsidy for big farmers who are not small or marginal",
+   "I have 10 acres, what subsidy",
+   "maximum hectares for other farmers",
+   "பெரிய விவசாயிக்கு எவ்வளவு மானியம்",
+   "மற்ற விவசாயிகளுக்கு எத்தனை சதவீதம்",
+   "subsidy percentage for other farmers",
+   "not a small farmer how much help",
+   "சிறு விவசாயி அல்லாதவருக்கு எவ்வளவு மானியம்"
+  ]
+ },
+ {
+  "id": "4.3",
+  "schemes": [
+   4
+  ],
+  "en": "The Government of Tamil Nadu pays the GST on the micro irrigation parts.",
+  "ta": "நுண்ணீர்ப் பாசனக் கருவிகளுக்கான ஜிஎஸ்டி வரியைத் தமிழ்நாடு அரசே செலுத்துகிறது.",
+  "quote": "GST applicable on the Micro Irrigation components is being borne by the Government of Tamil Nadu",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 58,
+  "asks": [
+   "who pays the GST",
+   "do I pay tax on the pipes",
+   "ஜிஎஸ்டி யார் கட்டுவது",
+   "வரி நான் கட்ட வேண்டுமா"
+  ]
+ },
+ {
+  "id": "4.4",
+  "schemes": [
+   4
+  ],
+  "en": "Yes. You need a lease document registered for 7 years, and a water source with a pump that you own or share.",
+  "ta": "ஆம். 7 ஆண்டுகளுக்குப் பதிவு செய்த குத்தகை ஆவணம் வேண்டும். பம்பு உள்ள நீர் ஆதாரம் சொந்தமாகவோ பங்காகவோ இருக்க வேண்டும்.",
+  "quote": "Farmer those who have lease land should provide water and land lease document (7 years registered lease)",
+  "file": "04-krishnagiri-drip-irrigation.txt",
+  "page": null,
+  "asks": [
+   "can I get it on leased land",
+   "how many years should the lease be",
+   "tenant farmer drip irrigation",
+   "குத்தகை நிலத்துக்குக் கிடைக்குமா",
+   "குத்தகை எத்தனை வருடம் இருக்க வேண்டும்"
+  ]
+ },
+ {
+  "id": "4.5",
+  "schemes": [
+   4
+  ],
+  "en": "Yes, sharing a water source with a pump is enough.",
+  "ta": "ஆம், பம்பு உள்ள நீர் ஆதாரத்தைப் பகிர்ந்து பயன்படுத்தினாலே போதும்.",
+  "quote": "All farmers owning/ sharing water source with pumping facilities in their own lands/ lease lands",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 58,
+  "asks": [
+   "I share a well with my neighbour",
+   "do I need my own borewell",
+   "water source condition",
+   "பக்கத்து நிலத்துக்காரருடன் கிணறு பங்கு",
+   "சொந்தக் கிணறு வேண்டுமா"
+  ]
+ },
+ {
+  "id": "4.6",
+  "schemes": [
+   4
+  ],
+  "en": "Forest Rights Act patta holders get 100% if they are small or marginal farmers, and 90% otherwise.",
+  "ta": "வன உரிமைப் பட்டா வைத்திருப்பவர்களில் சிறு, குறு விவசாயிகளுக்கு 100%, மற்றவர்களுக்கு 90% மானியம்.",
+  "quote": "90% subsidy to other farmers",
+  "file": "03-04-tn-agriculture-charter-2026-27.pdf",
+  "page": 58,
+  "asks": [
+   "forest rights patta tribal farmers subsidy",
+   "FRA patta holder",
+   "வன உரிமைப் பட்டா விவசாயிக்கு எவ்வளவு மானியம்",
+   "பழங்குடி விவசாயி சொட்டுநீர்"
+  ]
+ },
+ {
+  "id": "4.7",
+  "schemes": [
+   4
+  ],
+  "en": "Chitta and adangal, FMB sketch, Aadhaar, soil and water test reports, 3 photos, and a small or marginal farmer certificate for the 100% subsidy.",
+  "ta": "சிட்டா அடங்கல், FMB வரைபடம், ஆதார், மண் மற்றும் நீர் பரிசோதனை அறிக்கை, 3 புகைப்படம். 100% மானியத்துக்குச் சிறு/குறு விவசாயி சான்றிதழ் வேண்டும்.",
+  "quote": "Chitta and adangal, FMB sketch, Aadhaar Card, Soil and water test reports",
+  "file": "04-krishnagiri-drip-irrigation.txt",
+  "page": null,
+  "asks": [
+   "documents for drip irrigation",
+   "is a soil test needed",
+   "do I need a small farmer certificate",
+   "சொட்டுநீருக்கு என்ன ஆவணங்கள்",
+   "மண் பரிசோதனை வேண்டுமா",
+   "சிறு விவசாயி சான்றிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "4.8",
+  "schemes": [
+   4
+  ],
+  "en": "Small or marginal farmer certificate: service charge Rs 60 at e-Sevai. It needs a photo, chitta, adangal, encumbrance certificate, address proof, sale deeds and a self-declaration.",
+  "ta": "சிறு/குறு விவசாயி சான்றிதழுக்கு இ-சேவை கட்டணம் ரூ.60. புகைப்படம், சிட்டா, அடங்கல், வில்லங்கச் சான்று, முகவரிச் சான்று, கிரயப் பத்திரம், சுய உறுதிமொழி வேண்டும்.",
+  "quote": "Small / Marginal Farmer Certificate (service charge Rs 60)",
+  "file": "16-21-tn-esevai-document-list.txt",
+  "page": null,
+  "asks": [
+   "how to get a small farmer certificate",
+   "fee for marginal farmer certificate",
+   "சிறு விவசாயி சான்றிதழ் பெறுவது எப்படி",
+   "குறு விவசாயி சான்றிதழ் கட்டணம்"
+  ]
+ },
+ {
+  "id": "4.9",
+  "schemes": [
+   4
+  ],
+  "en": "Contact the Assistant Director of Horticulture or the Assistant Horticulture Officer in your area.",
+  "ta": "உங்கள் பகுதி தோட்டக்கலை உதவி இயக்குநரை அல்லது உதவித் தோட்டக்கலை அலுவலரை அணுகுங்கள்.",
+  "quote": "Contact Assistant Director of Horticulture in your area",
+  "file": "04-krishnagiri-drip-irrigation.txt",
+  "page": null,
+  "asks": [
+   "where to apply for drip irrigation",
+   "which officer to contact",
+   "சொட்டுநீருக்கு யாரை அணுகுவது",
+   "எங்கே விண்ணப்பிப்பது"
+  ]
+ },
+ {
+  "id": "5.1",
+  "schemes": [
+   5
+  ],
+  "en": "125 days in every financial year for each rural household.",
+  "ta": "ஒவ்வொரு கிராமப்புறக் குடும்பத்துக்கும் ஒரு நிதியாண்டில் 125 நாட்கள்.",
+  "quote": "statutory guarantee of 125 days of wage employment in every financial year to every rural household",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "how many days of work",
+   "days of employment per household",
+   "எத்தனை நாள் வேலை",
+   "ஒரு குடும்பத்துக்கு எத்தனை நாட்கள்"
+  ]
+ },
+ {
+  "id": "5.2",
+  "schemes": [
+   5
+  ],
+  "en": "You get an unemployment allowance: at least one-fourth of the wage rate for the first 30 days, and at least half after that.",
+  "ta": "வேலையில்லா உதவித்தொகை கிடைக்கும். முதல் 30 நாட்களுக்குக் கூலியில் குறைந்தது நான்கில் ஒரு பங்கு, அதன் பிறகு குறைந்தது பாதி.",
+  "quote": "not less than one -fourth of the notified wage rate for the first thirty days",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "I asked for work but none was given",
+   "unemployment allowance amount",
+   "what if work is not provided in time",
+   "வேலை கேட்டும் தரவில்லை என்றால்",
+   "வேலை தராவிட்டால் எவ்வளவு உதவித்தொகை",
+   "வேலையில்லாக் கால உதவி"
+  ]
+ },
+ {
+  "id": "5.3",
+  "schemes": [
+   5
+  ],
+  "en": "Every week, or at the latest within 15 days of the muster roll closing. The money goes to your bank or post office account.",
+  "ta": "வாரந்தோறும், அல்லது வருகைப் பதிவேடு முடிந்து 15 நாட்களுக்குள். பணம் வங்கி அல்லது அஞ்சலகக் கணக்குக்கு வரும்.",
+  "quote": "wages are to be paid weekly or, in any case, within fifteen days from the closure of the muster roll",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "when are wages paid",
+   "how soon do I get my wages",
+   "are wages paid in cash or to the bank",
+   "கூலி எப்போது கிடைக்கும்",
+   "எத்தனை நாளில் சம்பளம் வரும்",
+   "கூலி வங்கிக்கு வருமா"
+  ]
+ },
+ {
+  "id": "5.4",
+  "schemes": [
+   5
+  ],
+  "en": "You get compensation of 0.05% of the unpaid wages for each day of delay, after the sixteenth day.",
+  "ta": "16-வது நாளுக்குப் பிறகு, தாமதமாகும் ஒவ்வொரு நாளுக்கும் நிலுவைக் கூலியில் 0.05% இழப்பீடு கிடைக்கும்.",
+  "quote": "at the rate of 0.05 percent of th e unpaid wages for every day of delay",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "compensation when wages are late",
+   "my wages are delayed",
+   "கூலி தாமதமானால் இழப்பீடு எவ்வளவு",
+   "சம்பளம் வர லேட் ஆனால்",
+   "extra money when wages are late",
+   "கூலி தாமதமானால் இழப்பீடு உண்டா"
+  ]
+ },
+ {
+  "id": "5.5",
+  "schemes": [
+   5
+  ],
+  "en": "Up to 60 days in total in a financial year, which the state announces in advance for the peak sowing and harvest seasons. You still get the full 125 days in the rest of the year.",
+  "ta": "ஒரு நிதியாண்டில் மொத்தம் 60 நாட்கள் வரை. விதைப்பு, அறுவடைக் காலத்துக்கு மாநில அரசு முன்கூட்டியே அறிவிக்கும். மீதிக் காலத்தில் 125 நாள் வேலை முழுமையாகக் கிடைக்கும்.",
+  "quote": "a period aggregating to 60 days in a financial year covering peak sowing and harvesting",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "how long can work be stopped in sowing and harvest season",
+   "is there no work in farming season",
+   "pause period",
+   "விதைப்பு அறுவடைக் காலத்தில் வேலை நிறுத்தம் எத்தனை நாள்",
+   "விவசாயக் காலத்தில் வேலை இருக்காதா"
+  ]
+ },
+ {
+  "id": "5.6",
+  "schemes": [
+   5
+  ],
+  "en": "Yes. Existing job cards with e-KYC done stay valid until the new Gramin Rozgar Guarantee Cards are issued.",
+  "ta": "ஆம். e-KYC முடிந்த பழைய வேலை அட்டைகள், புதிய அட்டைகள் தரப்படும் வரை செல்லும்.",
+  "quote": "Existing e -KYC -verified Job Cards shall continue to remain valid until Gramin Rozgar Guarantee Cards are issued",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "is my old MGNREGA job card still valid",
+   "do I need a new card",
+   "பழைய வேலை அட்டை செல்லுமா",
+   "புதிய அட்டை வாங்க வேண்டுமா"
+  ]
+ },
+ {
+  "id": "5.7",
+  "schemes": [
+   5
+  ],
+  "en": "Apply at the Gram Panchayat for registration and a new card.",
+  "ta": "ஊராட்சி அலுவலகத்தில் பதிவு செய்து புதிய அட்டைக்கு விண்ணப்பியுங்கள்.",
+  "quote": "may apply at the Gram Panchayat level for registration and issuance of new cards",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "I have no job card, how do I get one",
+   "where to apply for a job card",
+   "வேலை அட்டை இல்லை எப்படி வாங்குவது",
+   "வேலை அட்டைக்கு எங்கே விண்ணப்பிப்பது"
+  ]
+ },
+ {
+  "id": "5.8",
+  "schemes": [
+   5
+  ],
+  "en": "Ask for work by word of mouth, in writing with Form 6, or online.",
+  "ta": "வாய்மொழியாக, படிவம் 6 மூலம் எழுத்தில், அல்லது இணையம் வழியாக வேலை கேட்கலாம்.",
+  "quote": "Workers may continue to demand employment orally, in writing through the existing Form 6 framework, or through digital platforms",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "how do I ask for work",
+   "which form to demand work",
+   "வேலை கேட்பது எப்படி",
+   "எந்தப் படிவத்தில் வேலை கேட்பது"
+  ]
+ },
+ {
+  "id": "5.9",
+  "schemes": [
+   5
+  ],
+  "en": "Clean drinking water, shade, a rest area and a first-aid kit at every worksite. If five or more children under five are there, one woman worker is paid to look after them.",
+  "ta": "ஒவ்வொரு பணியிடத்திலும் குடிநீர், நிழல், ஓய்விடம், முதலுதவிப் பெட்டி இருக்க வேண்டும். ஐந்து வயதுக்குட்பட்ட ஐந்து அல்லது அதற்கு மேற்பட்ட குழந்தைகள் இருந்தால், அவர்களைக் கவனிக்க ஒரு பெண் பணியாளர் நியமிக்கப்படுவார்.",
+  "quote": "At worksites where five or more children below the age of five are present, a woman worker will be appointed",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "facilities at the worksite",
+   "who looks after small children at work",
+   "drinking water and shade",
+   "பணியிடத்தில் என்ன வசதிகள்",
+   "குழந்தைகளை யார் பார்த்துக்கொள்வார்கள்",
+   "குடிநீர் நிழல் வசதி"
+  ]
+ },
+ {
+  "id": "5.10",
+  "schemes": [
+   5
+  ],
+  "en": "Free medical treatment. If you are admitted to hospital, you also get stay, medicines and a daily allowance of half the wage.",
+  "ta": "இலவச மருத்துவச் சிகிச்சை. மருத்துவமனையில் சேர்த்தால் தங்குமிடம், மருந்து, தினமும் பாதிக் கூலி கிடைக்கும்.",
+  "quote": "a daily allowance equal to half th e wage rate",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "I was injured at the worksite",
+   "accident while working treatment",
+   "hospital allowance for workers",
+   "வேலையின்போது அடிபட்டால்",
+   "பணியிட விபத்துக்குச் சிகிச்சை",
+   "who pays the hospital bill if I am hurt at work",
+   "வேலை செய்யும்போது காயம் ஏற்பட்டால்"
+  ]
+ },
+ {
+  "id": "5.11",
+  "schemes": [
+   5
+  ],
+  "en": "It started on 1 July 2026 in all rural areas. The old MGNREGA law ended the same day.",
+  "ta": "1 ஜூலை 2026 முதல் எல்லாக் கிராமப்புறங்களிலும் தொடங்கியது. பழைய 100 நாள் வேலைச் சட்டம் அன்றே முடிந்தது.",
+  "quote": "across all rural areas of the country with effect from 01/07/2026",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "when did the new law start",
+   "what happened to MGNREGA",
+   "is the 100 day scheme stopped",
+   "புதிய சட்டம் எப்போது தொடங்கியது",
+   "100 நாள் வேலைத் திட்டம் என்ன ஆனது"
+  ]
+ },
+ {
+  "id": "5.12",
+  "schemes": [
+   5
+  ],
+  "en": "The central government notifies the wage rate for unskilled work. The amount itself is not in my documents.",
+  "ta": "உடலுழைப்பு வேலைக்கான கூலியை மத்திய அரசு அறிவிக்கும். எவ்வளவு என்பது என்னிடம் உள்ள ஆவணங்களில் இல்லை.",
+  "quote": "Wage rates for unskilled manual work will be notified by the Central Government",
+  "file": "05-vb-g-ram-g-pib-doc.pdf",
+  "page": null,
+  "asks": [
+   "how much is the daily wage",
+   "wage rate per day",
+   "ஒரு நாள் கூலி எவ்வளவு",
+   "தினக்கூலி எவ்வளவு",
+   "daily wage amount"
+  ]
+ },
+ {
+  "id": "6.1",
+  "schemes": [
+   6
+  ],
+  "en": "First loan Rs 1 lakh, repaid over 18 months. Second loan Rs 2 lakh, repaid over 30 months. No collateral is needed.",
+  "ta": "முதல் கடன் ரூ.1 லட்சம், 18 மாதங்களில் திருப்பிச் செலுத்த வேண்டும். இரண்டாவது கடன் ரூ.2 லட்சம், 30 மாதங்களில். பிணை தேவையில்லை.",
+  "quote": "₹1 Lakhs 18 months",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "how big is the first loan",
+   "how long to repay the loan",
+   "how much loan can I get",
+   "is security or collateral needed",
+   "முதல் கடன் எவ்வளவு",
+   "எத்தனை மாதத்தில் கடனைத் திருப்பிக் கட்ட வேண்டும்",
+   "எவ்வளவு கடன் கிடைக்கும்",
+   "பிணை வேண்டுமா"
+  ]
+ },
+ {
+  "id": "6.2",
+  "schemes": [
+   6
+  ],
+  "en": "Rs 2 lakh for 30 months. You must have taken the first loan and kept that account in order, and either use digital payments in your business or have done the advanced training.",
+  "ta": "ரூ.2 லட்சம், 30 மாதங்கள். முதல் கடனைப் பெற்றுச் சரியாகக் கட்டியிருக்க வேண்டும். மேலும் தொழிலில் டிஜிட்டல் பரிவர்த்தனை செய்திருக்க வேண்டும், அல்லது மேம்பட்ட பயிற்சி முடித்திருக்க வேண்டும்.",
+  "quote": "Adopted digital transactions in business, or undergone advanced training",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "when can I get the second loan",
+   "conditions for the 2 lakh loan",
+   "இரண்டாவது கடன் எப்போது கிடைக்கும்",
+   "2 லட்சம் கடனுக்கு நிபந்தனை"
+  ]
+ },
+ {
+  "id": "6.3",
+  "schemes": [
+   6
+  ],
+  "en": "5% interest. The government pays up to 8% on top of that.",
+  "ta": "5% வட்டி. அதற்கு மேல் 8% வரை அரசு ஏற்கிறது.",
+  "quote": "Concessional rate of interest fixed at 5%",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "interest rate on the loan",
+   "கடனுக்கு வட்டி எவ்வளவு",
+   "வட்டி விகிதம்"
+  ]
+ },
+ {
+  "id": "6.4",
+  "schemes": [
+   6
+  ],
+  "en": "Rs 15,000, as an e-voucher to buy tools.",
+  "ta": "கருவிகள் வாங்க ரூ.15,000 மின்-ரசீதாக (e-voucher) கிடைக்கும்.",
+  "quote": "financial incentive of ₹15,000 in the form of an evoucher",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "money for buying tools",
+   "toolkit amount",
+   "is the tool money given as cash",
+   "கருவி வாங்க எவ்வளவு",
+   "கருவிப் பணம் ரொக்கமாகத் தருவார்களா"
+  ]
+ },
+ {
+  "id": "6.5",
+  "schemes": [
+   6
+  ],
+  "en": "Rs 500 a day during the training.",
+  "ta": "பயிற்சி நாட்களில் ஒரு நாளுக்கு ரூ.500.",
+  "quote": "receives a stipend of ₹500 per day",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "stipend during training",
+   "daily allowance for training",
+   "பயிற்சியின்போது எவ்வளவு பணம்",
+   "பயிற்சி உதவித்தொகை"
+  ]
+ },
+ {
+  "id": "6.6",
+  "schemes": [
+   6
+  ],
+  "en": "Rs 1 for each digital transaction, for up to 100 transactions a month.",
+  "ta": "ஒவ்வொரு டிஜிட்டல் பரிவர்த்தனைக்கும் ரூ.1. மாதம் 100 பரிவர்த்தனை வரை.",
+  "quote": "Re.1 per digital transaction is given to them",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "incentive for digital payments",
+   "reward for UPI transactions",
+   "டிஜிட்டல் பரிவர்த்தனைக்கு எவ்வளவு ஊக்கத்தொகை",
+   "யுபிஐ பயன்படுத்தினால்"
+  ]
+ },
+ {
+  "id": "6.7",
+  "schemes": [
+   6
+  ],
+  "en": "No. Only one member of a family can get it. Family means husband, wife and unmarried children.",
+  "ta": "இல்லை. ஒரு குடும்பத்தில் ஒருவருக்கு மட்டுமே. கணவர், மனைவி, திருமணமாகாத பிள்ளைகள் சேர்ந்தது குடும்பம்.",
+  "quote": "restricted to one member of the family only",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "can two people in one family get it",
+   "can my wife and I both join",
+   "ஒரு வீட்டில் இரண்டு பேர் சேரலாமா",
+   "கணவன் மனைவி இருவரும் பெறலாமா"
+  ]
+ },
+ {
+  "id": "6.8",
+  "schemes": [
+   6
+  ],
+  "en": "At a Common Service Centre, with Aadhaar and a fingerprint or other biometric check.",
+  "ta": "பொதுச் சேவை மையத்தில் (CSC) ஆதார் மற்றும் கைரேகைச் சரிபார்ப்புடன் பதிவு செய்யலாம்.",
+  "quote": "Common Service Centre (CSC) agents register artisans and craftspersons on the portal",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "where to register",
+   "how to apply",
+   "எங்கே பதிவு செய்வது",
+   "எப்படி விண்ணப்பிப்பது"
+  ]
+ },
+ {
+  "id": "6.9",
+  "schemes": [
+   6
+  ],
+  "en": "People who work with their hands and tools in one of 18 family-based traditional trades, such as mason, tailor, garland maker, carpenter, cobbler, blacksmith, potter, washerman and barber. The minimum age is 18.",
+  "ta": "கையாலும் கருவிகளாலும் 18 பாரம்பரியத் தொழில்களில் ஒன்றைச் செய்பவர்கள்: கொத்தனார், தையல்காரர், பூ கட்டுபவர், தச்சர், செருப்புத் தைப்பவர், கொல்லர், குயவர், சலவைத் தொழிலாளி, முடி திருத்துபவர் போன்றோர். வயது 18 ஆகியிருக்க வேண்டும்.",
+  "quote": "Engaged in one of the mentioned 18 family-based traditional trades",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "which trades are covered",
+   "how many trades",
+   "minimum age",
+   "எந்தெந்தத் தொழில்கள்",
+   "எத்தனை தொழில்கள்",
+   "குறைந்தபட்ச வயது"
+  ]
+ },
+ {
+  "id": "6.10",
+  "schemes": [
+   6
+  ],
+  "en": "A certificate and ID card, plus help with quality certification, trade fairs, advertising and selling online.",
+  "ta": "சான்றிதழும் அடையாள அட்டையும் கிடைக்கும். தரச் சான்று, கண்காட்சி, விளம்பரம், இணைய விற்பனை ஆகியவற்றுக்கும் உதவி உண்டு.",
+  "quote": "provided with the PM Vishwakarma certificate and ID Cards",
+  "file": "06-pm-vishwakarma-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "do I get a certificate or ID card",
+   "help to sell my products",
+   "marketing support",
+   "சான்றிதழ் அடையாள அட்டை கிடைக்குமா",
+   "பொருட்களை விற்க உதவி உண்டா"
+  ]
+ },
+ {
+  "id": "7.1",
+  "schemes": [
+   7
+  ],
+  "en": "Rs 5,000 for the first child.",
+  "ta": "முதல் குழந்தைக்கு ரூ.5,000.",
+  "quote": "₹5,000 for first child",
+  "file": "07-pmmvy-pib.pdf",
+  "page": null,
+  "asks": [
+   "amount for the first baby",
+   "முதல் குழந்தைக்கு எவ்வளவு",
+   "முதல் பிரசவத்துக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "7.2",
+  "schemes": [
+   7
+  ],
+  "en": "Rs 6,000 for a second child, only if the child is a girl.",
+  "ta": "இரண்டாவது குழந்தை பெண்ணாக இருந்தால் மட்டும் ரூ.6,000.",
+  "quote": "₹6,000 for second girl child",
+  "file": "07-pmmvy-pib.pdf",
+  "page": null,
+  "asks": [
+   "amount for the second baby",
+   "second child is a girl",
+   "is money given for a second baby boy",
+   "இரண்டாவது பெண் குழந்தைக்கு எவ்வளவு",
+   "இரண்டாவது ஆண் குழந்தைக்குக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "7.3",
+  "schemes": [
+   7
+  ],
+  "en": "Any time up to 270 days after the birth.",
+  "ta": "குழந்தை பிறந்து 270 நாட்களுக்குள் எப்போது வேண்டுமானாலும் விண்ணப்பிக்கலாம்.",
+  "quote": "not later than 270 days of childbirth",
+  "file": "07-pmmvy-eligibility-faq.txt",
+  "page": null,
+  "asks": [
+   "last date to apply after birth",
+   "how many days after delivery can I apply",
+   "time limit",
+   "குழந்தை பிறந்து எத்தனை நாளுக்குள் விண்ணப்பிக்க வேண்டும்",
+   "கடைசி தேதி",
+   "கால வரம்பு"
+  ]
+ },
+ {
+  "id": "7.4",
+  "schemes": [
+   7
+  ],
+  "en": "The nearest Anganwadi worker or ASHA worker can fill the form online for you. You can also apply at pmmvy.wcd.gov.in or through UMANG.",
+  "ta": "அருகிலுள்ள அங்கன்வாடிப் பணியாளர் அல்லது ஆஷா பணியாளர் ஆன்லைனில் நிரப்பித் தருவார். pmmvy.wcd.gov.in தளத்திலோ UMANG செயலியிலோ நீங்களும் விண்ணப்பிக்கலாம்.",
+  "quote": "The nearest Anganwadi worker/ASHA worker can fill the form online",
+  "file": "07-pmmvy-eligibility-faq.txt",
+  "page": null,
+  "asks": [
+   "who will help me fill the form",
+   "I do not know how to apply online",
+   "where to apply",
+   "website",
+   "ஆன்லைனில் விண்ணப்பிக்கத் தெரியாது யார் உதவுவார்கள்",
+   "எங்கே விண்ணப்பிப்பது",
+   "எந்த இணையதளம்"
+  ]
+ },
+ {
+  "id": "7.5",
+  "schemes": [
+   7
+  ],
+  "en": "Aadhaar number, Mother and Child Protection (MCP) or RCHI card, and one document proving you are in an eligible group, such as a BPL card.",
+  "ta": "ஆதார் எண், தாய் சேய் பாதுகாப்பு அட்டை (MCP) அல்லது RCHI அட்டை, தகுதியைக் காட்டும் ஒரு ஆவணம் (உதாரணம் BPL அட்டை).",
+  "quote": "Aadhaar number, MCP/RCHI card, and any one document proving eligibility",
+  "file": "07-pmmvy-eligibility-faq.txt",
+  "page": null,
+  "asks": [
+   "documents needed",
+   "which card to show",
+   "is Aadhaar needed",
+   "என்ன ஆவணங்கள் வேண்டும்",
+   "எந்த அட்டை காட்ட வேண்டும்"
+  ]
+ },
+ {
+  "id": "7.6",
+  "schemes": [
+   7
+  ],
+  "en": "The toll-free helpline is 14408.",
+  "ta": "கட்டணமில்லா உதவி எண் 14408.",
+  "quote": "toll-free, multilingual helpline (14408)",
+  "file": "07-pmmvy-pib.pdf",
+  "page": null,
+  "asks": [
+   "helpline number",
+   "phone number for complaints",
+   "உதவி எண் என்ன",
+   "புகார் செய்யத் தொலைபேசி எண்",
+   "phone number for help"
+  ]
+ },
+ {
+  "id": "7.7",
+  "schemes": [
+   7
+  ],
+  "en": "18 years 7 months to 55 years at the time of childbirth.",
+  "ta": "குழந்தை பிறக்கும்போது வயது 18 ஆண்டு 7 மாதம் முதல் 55 வரை இருக்க வேண்டும்.",
+  "quote": "between 18 years 7 months to 55 years at the time of childbirth",
+  "file": "07-pmmvy-eligibility-faq.txt",
+  "page": null,
+  "asks": [
+   "minimum age of the mother",
+   "age limit",
+   "தாயின் வயது எவ்வளவு இருக்க வேண்டும்",
+   "வயது வரம்பு"
+  ]
+ },
+ {
+  "id": "7.8",
+  "schemes": [
+   7
+  ],
+  "en": "Below Rs 8 lakh a year, if you qualify by income. Women in other listed groups (SC, ST, BPL, e-Shram, job card, NFSA ration card and others) can qualify without that test.",
+  "ta": "வருமானத்தின் அடிப்படையில் என்றால் ஆண்டுக்கு ரூ.8 லட்சத்துக்குக் கீழ். SC, ST, BPL, இ-ஷ்ரம், வேலை அட்டை, NFSA ரேஷன் அட்டை போன்ற பிரிவினருக்கு வருமானம் பார்க்காமலும் தகுதி உண்டு.",
+  "quote": "Women whose net family income is less than Rs. 8 Lakh per annum",
+  "file": "07-pmmvy-eligibility-faq.txt",
+  "page": null,
+  "asks": [
+   "family income limit",
+   "which women are eligible",
+   "which groups are covered",
+   "வருமான வரம்பு எவ்வளவு",
+   "எந்தப் பெண்களுக்குக் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "7.9",
+  "schemes": [
+   7
+  ],
+  "en": "By direct transfer to a bank or post office account that is linked to Aadhaar.",
+  "ta": "ஆதாருடன் இணைந்த வங்கி அல்லது அஞ்சலகக் கணக்குக்கு நேரடியாக வரும்.",
+  "quote": "into Aadhaar-seeded bank or post office accounts",
+  "file": "07-pmmvy-pib.pdf",
+  "page": null,
+  "asks": [
+   "how is the money paid",
+   "which account does the money come to",
+   "பணம் எப்படி வரும்",
+   "எந்தக் கணக்குக்கு வரும்"
+  ]
+ },
+ {
+  "id": "8.1",
+  "schemes": [
+   8
+  ],
+  "en": "A connection with no deposit or installation charge, a regulator, a safety hose, the first refill and a two burner stove. You pay the distributor nothing.",
+  "ta": "வைப்புத்தொகையும் பொருத்தும் கட்டணமும் இல்லாத இணைப்பு, ரெகுலேட்டர், குழாய், முதல் சிலிண்டர் நிரப்புதல், இரண்டு பர்னர் அடுப்பு. விநியோகஸ்தருக்கு எதுவும் கட்ட வேண்டாம்.",
+  "quote": "Free first refill(s) Free two burner stove A PMUY beneficiary does not need to pay any amount to the distributor",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "what is free with the connection",
+   "is the stove free",
+   "is the first cylinder free",
+   "do I pay a deposit",
+   "என்னென்ன இலவசம்",
+   "அடுப்பு இலவசமா",
+   "முதல் சிலிண்டர் இலவசமா",
+   "வைப்புத்தொகை கட்ட வேண்டுமா"
+  ]
+ },
+ {
+  "id": "8.2",
+  "schemes": [
+   8
+  ],
+  "en": "Rs 20 if you apply through a Common Service Centre. Applying by yourself has no fee.",
+  "ta": "பொதுச் சேவை மையம் (CSC) மூலம் விண்ணப்பித்தால் ரூ.20. நீங்களே விண்ணப்பித்தால் கட்டணம் இல்லை.",
+  "quote": "a charge of ₹20 will be applicable if the application is submitted through CSC Centres",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "fee for applying at the service centre",
+   "application fee",
+   "cost of applying",
+   "விண்ணப்பக் கட்டணம் எவ்வளவு",
+   "சேவை மையத்தில் எவ்வளவு கேட்பார்கள்"
+  ]
+ },
+ {
+  "id": "8.3",
+  "schemes": [
+   8
+  ],
+  "en": "Yes. You can choose one 14.2 kg cylinder, one 5 kg cylinder or two 5 kg cylinders.",
+  "ta": "ஆம். ஒரு 14.2 கிலோ சிலிண்டர், ஒரு 5 கிலோ சிலிண்டர், அல்லது இரண்டு 5 கிலோ சிலிண்டர்களில் ஒன்றைத் தேர்ந்தெடுக்கலாம்.",
+  "quote": "Applicant can choose between 14.2 kg single bottle cylinder, 5 kg Single bottle Cylinder or 5 Kg Double bottle cylinder connection",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "can I take a small 5 kg cylinder",
+   "cylinder sizes",
+   "சிறிய 5 கிலோ சிலிண்டர் கிடைக்குமா",
+   "எத்தனை கிலோ சிலிண்டர்"
+  ]
+ },
+ {
+  "id": "8.4",
+  "schemes": [
+   8
+  ],
+  "en": "No. The connection is given only in the name of an adult woman of the household.",
+  "ta": "இல்லை. வீட்டில் உள்ள 18 வயது நிறைந்த பெண்ணின் பெயரில் மட்டுமே இணைப்பு தரப்படும்.",
+  "quote": "PMUY connections can only be released in the name of adult female members of the Poor household",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "can a man apply",
+   "no woman in the house",
+   "can a girl under 18 apply",
+   "ஆண் விண்ணப்பிக்கலாமா",
+   "வீட்டில் பெண் இல்லை",
+   "18 வயதுக்குட்பட்ட பெண் விண்ணப்பிக்கலாமா",
+   "can a man get a connection",
+   "can it be in my husband's name",
+   "ஆண் பெயரில் இணைப்பு கிடைக்குமா",
+   "கணவர் பெயரில் வாங்கலாமா"
+  ]
+ },
+ {
+  "id": "8.5",
+  "schemes": [
+   8
+  ],
+  "en": "KYC form with photo, Aadhaar of the applicant and all adult family members, ration card, bank details and a signed deprivation declaration.",
+  "ta": "புகைப்படத்துடன் KYC படிவம், விண்ணப்பதாரர் மற்றும் வீட்டில் உள்ள பெரியவர்கள் அனைவரின் ஆதார், ரேஷன் அட்டை, வங்கி விவரம், கையெழுத்திட்ட ஏழ்மை உறுதிமொழி.",
+  "quote": "Deprivation declaration in support of Poor household duly signed by applicant as per standard format",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "documents needed",
+   "do all family members need Aadhaar",
+   "என்னென்ன ஆவணங்கள் வேண்டும்",
+   "குடும்பத்தில் எல்லோருடைய ஆதாரும் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "8.6",
+  "schemes": [
+   8
+  ],
+  "en": "Any state or central government document that shows your family members, with the Aadhaar of every adult. Migrants can give a self-declaration.",
+  "ta": "குடும்ப உறுப்பினர்களைக் காட்டும் வேறு அரசு ஆவணமும், பெரியவர்கள் அனைவரின் ஆதாரும் தரலாம். இடம்பெயர்ந்தவர்கள் சுய உறுதிமொழி தரலாம்.",
+  "quote": "You may submit a valid state/central government-issued family composition document showing names and ages of all family members",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "I have no ration card",
+   "what instead of ration card",
+   "migrant worker without local address",
+   "ரேஷன் அட்டை இல்லை என்ன செய்வது",
+   "ரேஷன் அட்டைக்குப் பதிலாக",
+   "இடம்பெயர்ந்த தொழிலாளி"
+  ]
+ },
+ {
+  "id": "8.7",
+  "schemes": [
+   8
+  ],
+  "en": "Yes. Give your distributor a transfer request letter and proof of identity.",
+  "ta": "ஆம். உங்கள் விநியோகஸ்தரிடம் மாற்றக் கோரிக்கைக் கடிதமும் அடையாளச் சான்றும் கொடுங்கள்.",
+  "quote": "need to submit the request letter along with proof of identity to the attached distributor",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "transfer the connection to another city",
+   "I am moving house or state",
+   "இணைப்பை வேறு ஊருக்கு மாற்றலாமா",
+   "வீடு மாறினால் கேஸ் இணைப்பு"
+  ]
+ },
+ {
+  "id": "8.8",
+  "schemes": [
+   8
+  ],
+  "en": "No. The cylinder and stove can't be sold or given away. Return them to the oil company through your distributor.",
+  "ta": "முடியாது. சிலிண்டரையும் அடுப்பையும் விற்கவோ கொடுக்கவோ கூடாது. விநியோகஸ்தர் மூலம் எண்ணெய் நிறுவனத்திடம் திருப்பிக் கொடுக்க வேண்டும்.",
+  "quote": "The PMUY cylinder and stove are subsidized assets and cannot be sold or transferred to anyone else",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "can I sell or give my cylinder to a neighbour",
+   "surrender the connection",
+   "சிலிண்டரை விற்கலாமா",
+   "அடுப்பை வேறு யாருக்காவது கொடுக்கலாமா"
+  ]
+ },
+ {
+  "id": "8.9",
+  "schemes": [
+   8
+  ],
+  "en": "Ask your bank whether your Aadhaar is linked to the account and mapped at NPCI. You can also ask your distributor or call 1800 2333 555 or 1800 266 6696.",
+  "ta": "உங்கள் ஆதார் வங்கிக் கணக்குடனும் NPCI-யிலும் இணைக்கப்பட்டுள்ளதா என்று வங்கியில் கேளுங்கள். விநியோகஸ்தரிடமும் கேட்கலாம்; 1800 2333 555 அல்லது 1800 266 6696 எண்ணிலும் அழைக்கலாம்.",
+  "quote": "Beneficiaries are requested to visit their bank to verify the following",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "subsidy is not coming for refills",
+   "gas subsidy stopped",
+   "கேஸ் மானியம் வரவில்லை",
+   "மானியம் நின்றுவிட்டது"
+  ]
+ },
+ {
+  "id": "8.10",
+  "schemes": [
+   8
+  ],
+  "en": "Ask the distributor, or call the toll-free number 1800 266 6696.",
+  "ta": "விநியோகஸ்தரிடம் கேளுங்கள், அல்லது 1800 266 6696 என்ற கட்டணமில்லா எண்ணை அழையுங்கள்.",
+  "quote": "The status of connection can be obtained from the distributor or by contacting toll free number – 1800 266 6696",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "helpline number",
+   "no update after applying, whom to ask",
+   "உதவி எண்",
+   "விண்ணப்பித்து எந்தத் தகவலும் இல்லை யாரிடம் கேட்பது",
+   "complaint phone number",
+   "புகார் எண்"
+  ]
+ },
+ {
+  "id": "8.11",
+  "schemes": [
+   8
+  ],
+  "en": "No. The caste certificate is not needed. You can still be given a connection if you meet the other rules.",
+  "ta": "தேவையில்லை. சாதிச் சான்றிதழ் இல்லாவிட்டாலும் மற்ற விதிகள் பொருந்தினால் இணைப்பு கிடைக்கும்.",
+  "quote": "without any requirement of caste certificate",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "is a caste certificate needed",
+   "SC applicant without community certificate",
+   "சாதிச் சான்றிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "8.12",
+  "schemes": [
+   8
+  ],
+  "en": "No. Homes with a piped gas (PNG) connection can take only an LPG connection without subsidy.",
+  "ta": "கிடைக்காது. குழாய் எரிவாயு (PNG) உள்ள வீட்டுக்கு மானியம் இல்லாத இணைப்பு மட்டுமே கிடைக்கும்.",
+  "quote": "PNG connection holders are only allowed to take Non subsidized LPG connection",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "I have a piped gas connection",
+   "குழாய் எரிவாயு இணைப்பு உள்ளது"
+  ]
+ },
+ {
+  "id": "8.13",
+  "schemes": [
+   8
+  ],
+  "en": "First take the members who moved out off the old connection, by giving the distributor the new ration card. Then the new household can apply with all its documents.",
+  "ta": "முதலில் புதிய ரேஷன் அட்டையை விநியோகஸ்தரிடம் கொடுத்து, பிரிந்து சென்றவர்களின் பெயரைப் பழைய இணைப்பிலிருந்து நீக்க வேண்டும். பிறகு புதிய குடும்பம் எல்லா ஆவணங்களுடன் விண்ணப்பிக்கலாம்.",
+  "quote": "to delete/inactivate the family members moved out of the household having LPG connection by submitting a new ration card",
+  "file": "08-pmuy-faq.html",
+  "page": null,
+  "asks": [
+   "family split into two, can the new family apply",
+   "separated from joint family with new ration card",
+   "கூட்டுக் குடும்பத்திலிருந்து பிரிந்துவிட்டோம்",
+   "தனி ரேஷன் அட்டை வாங்கிவிட்டோம்"
+  ]
+ },
+ {
+  "id": "9.1",
+  "schemes": [
+   9
+  ],
+  "en": "Rs 250 to open the account, and at least Rs 250 in every financial year. Deposits are in multiples of Rs 50.",
+  "ta": "கணக்குத் தொடங்க ரூ.250. பிறகு ஒவ்வொரு நிதியாண்டிலும் குறைந்தது ரூ.250 போட வேண்டும். ரூ.50-ன் மடங்குகளில் செலுத்தலாம்.",
+  "quote": "minimum initial deposit of two hundred and fifty rupees and in multiples of fifty rupees",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "minimum deposit",
+   "smallest amount to open the account",
+   "least I must pay each year",
+   "குறைந்தபட்சம் எவ்வளவு கட்ட வேண்டும்",
+   "எவ்வளவு பணத்தில் கணக்குத் தொடங்கலாம்",
+   "the least I can deposit in a year",
+   "lowest yearly deposit",
+   "ஒரு வருடத்தில் குறைந்தபட்சம் எவ்வளவு கட்ட வேண்டும்"
+  ]
+ },
+ {
+  "id": "9.2",
+  "schemes": [
+   9
+  ],
+  "en": "Rs 1.5 lakh in a financial year.",
+  "ta": "ஒரு நிதியாண்டில் ரூ.1.5 லட்சம்.",
+  "quote": "shall not exceed one lakh fifty thousand rupees in a financial year",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "maximum deposit in a year",
+   "most I can put in",
+   "yearly limit",
+   "வருடத்துக்கு அதிகபட்சம் எவ்வளவு போடலாம்",
+   "உச்ச வரம்பு",
+   "the most I can put into my daughter's account in one year",
+   "highest amount to save every year",
+   "ஒரு வருடத்தில் அதிகபட்சமாக எவ்வளவு கட்டலாம்"
+  ]
+ },
+ {
+  "id": "9.3",
+  "schemes": [
+   9
+  ],
+  "en": "For 15 years from the date of opening.",
+  "ta": "கணக்குத் தொடங்கிய நாளிலிருந்து 15 ஆண்டுகள் வரை.",
+  "quote": "Deposits may be made in the account till the completion of a period of fifteen years",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "for how many years do I have to pay",
+   "how long can I deposit",
+   "எத்தனை வருடம் பணம் கட்ட வேண்டும்"
+  ]
+ },
+ {
+  "id": "9.4",
+  "schemes": [
+   9
+  ],
+  "en": "21 years after the account is opened.",
+  "ta": "கணக்குத் தொடங்கி 21 ஆண்டுகளில் முதிர்ச்சி அடையும்.",
+  "quote": "shall mature on completion of a period of twenty-one years from the date of its opening",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "when does the account mature",
+   "after how many years do we get the full money",
+   "எத்தனை வருடத்தில் முதிர்ச்சி அடையும்",
+   "முழுப் பணம் எப்போது கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "9.5",
+  "schemes": [
+   9
+  ],
+  "en": "Up to 50% of the balance at the end of the previous financial year, for her education, once she is 18 or has passed Class 10. An admission offer or fee slip is needed.",
+  "ta": "அவரது கல்விக்காக, முந்தைய நிதியாண்டின் இறுதி இருப்பில் 50% வரை. 18 வயது ஆனதும் அல்லது பத்தாம் வகுப்பு தேர்ச்சி பெற்றதும் எடுக்கலாம். சேர்க்கைக் கடிதம் அல்லது கட்டண ரசீது வேண்டும்.",
+  "quote": "withdrawal of upto a maximum of fifty per cent. of the amount in the account",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "how much can I withdraw for her college studies",
+   "take money for education",
+   "can money be taken out before maturity",
+   "படிப்புக்கு எவ்வளவு பணம் எடுக்கலாம்",
+   "கல்லூரிச் செலவுக்குப் பணம் எடுக்கலாமா"
+  ]
+ },
+ {
+  "id": "9.6",
+  "schemes": [
+   9
+  ],
+  "en": "Yes, if she will be at least 18 on the wedding day. Ask from one month before the wedding to three months after it.",
+  "ta": "ஆம், திருமண நாளில் அவருக்கு 18 வயது நிறைந்திருக்க வேண்டும். திருமணத்துக்கு ஒரு மாதம் முன்பிலிருந்து மூன்று மாதம் பின்பு வரை கேட்கலாம்.",
+  "quote": "for the reason of intended marriage of the account holder",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "can the account be closed for her marriage",
+   "withdraw for wedding",
+   "close early for marriage",
+   "திருமணத்துக்காகக் கணக்கை மூடலாமா",
+   "கல்யாணத்துக்குப் பணம் எடுக்கலாமா"
+  ]
+ },
+ {
+  "id": "9.7",
+  "schemes": [
+   9
+  ],
+  "en": "Two girls in one family. More accounts are allowed only when twins or triplets come in the first two births.",
+  "ta": "ஒரு குடும்பத்தில் இரண்டு பெண் குழந்தைகளுக்கு. முதல் இரண்டு பிரசவங்களில் இரட்டையர் அல்லது மூவர் பிறந்தால் மட்டும் கூடுதல் கணக்கு அனுமதி.",
+  "quote": "may be opened for a maximum of two girl children in one family",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "how many daughters can have an account",
+   "can I open for a third daughter",
+   "twins",
+   "எத்தனை பெண் குழந்தைகளுக்குத் தொடங்கலாம்",
+   "மூன்றாவது மகளுக்குத் தொடங்கலாமா",
+   "இரட்டைக் குழந்தைகள்"
+  ]
+ },
+ {
+  "id": "9.8",
+  "schemes": [
+   9
+  ],
+  "en": "The girl must be under 10 on the day the account is opened. A guardian opens it in her name.",
+  "ta": "கணக்குத் தொடங்கும் நாளில் பெண் குழந்தைக்கு 10 வயது ஆகியிருக்கக் கூடாது. பாதுகாவலர் அவர் பெயரில் தொடங்கலாம்.",
+  "quote": "who has not attained the age of ten years as on the date of opening of the account",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "up to what age can the account be opened",
+   "who can open the account",
+   "எந்த வயது வரை கணக்குத் தொடங்கலாம்",
+   "யார் தொடங்கலாம்"
+  ]
+ },
+ {
+  "id": "9.9",
+  "schemes": [
+   9
+  ],
+  "en": "The account goes into default. You can set it right within 15 years of opening by paying Rs 50 for each missed year, plus the Rs 250 minimum for those years.",
+  "ta": "கணக்கு தவணை தவறியதாகக் கருதப்படும். தொடங்கி 15 ஆண்டுகளுக்குள், தவறிய ஒவ்வொரு ஆண்டுக்கும் ரூ.50 அபராதமும் அந்த ஆண்டுகளின் குறைந்தபட்சத் தொகை ரூ.250-ம் கட்டிச் சரிசெய்யலாம்.",
+  "quote": "payment of a penalty of fifty rupees for each year of default",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "I forgot to deposit this year",
+   "penalty for missed deposit",
+   "what if I cannot pay one year",
+   "ஒரு வருடம் பணம் கட்டவில்லை என்றால்",
+   "அபராதம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "9.10",
+  "schemes": [
+   9
+  ],
+  "en": "My saved rules give 7.6% a year from April 2020. The rate may have changed since, so ask the post office or bank for today's rate.",
+  "ta": "என்னிடம் உள்ள விதிகளில் ஏப்ரல் 2020 முதல் ஆண்டுக்கு 7.6% என்று உள்ளது. அதன் பிறகு மாறியிருக்கலாம். இப்போதைய வட்டியை அஞ்சலகத்திலோ வங்கியிலோ கேளுங்கள்.",
+  "quote": "shall earn interest at the rate of 7.6 per cent. per annum",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "interest rate now",
+   "how much interest does it give",
+   "வட்டி எவ்வளவு",
+   "இப்போதைய வட்டி விகிதம்"
+  ]
+ },
+ {
+  "id": "9.11",
+  "schemes": [
+   9
+  ],
+  "en": "The girl herself, once she is 18. Until then the guardian runs it.",
+  "ta": "18 வயது ஆனதும் அந்தப் பெண்ணே இயக்கலாம். அதுவரை பாதுகாவலர் இயக்குவார்.",
+  "quote": "The account shall be operated by the account holder herself after attaining age of eighteen years",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "when can my daughter handle the account herself",
+   "who operates the account",
+   "மகள் எப்போது கணக்கைத் தானே இயக்கலாம்",
+   "கணக்கை யார் இயக்குவது"
+  ]
+ },
+ {
+  "id": "9.12",
+  "schemes": [
+   9
+  ],
+  "en": "The account is closed and the balance with interest is paid to the guardian. A death certificate is needed.",
+  "ta": "கணக்கு மூடப்பட்டு, இருப்பும் வட்டியும் பாதுகாவலருக்குத் தரப்படும். இறப்புச் சான்றிதழ் வேண்டும்.",
+  "quote": "In the event of death of the account holder, the account shall be closed immediately",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "what if the girl dies",
+   "death of account holder",
+   "குழந்தை இறந்துவிட்டால் கணக்கு என்ன ஆகும்"
+  ]
+ },
+ {
+  "id": "9.13",
+  "schemes": [
+   9
+  ],
+  "en": "Form 1, the girl's birth certificate and the guardian's documents.",
+  "ta": "படிவம் 1, பெண் குழந்தையின் பிறப்புச் சான்றிதழ், பாதுகாவலரின் ஆவணங்கள்.",
+  "quote": "The application in Form-1 for opening an account shall be accompanied by birth certificate",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "documents to open the account",
+   "is birth certificate needed",
+   "which form",
+   "கணக்குத் தொடங்க என்ன ஆவணங்கள்",
+   "பிறப்புச் சான்றிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "9.14",
+  "schemes": [
+   9
+  ],
+  "en": "Only after 5 years, and only for reasons such as a life-threatening illness of the girl or the death of the guardian.",
+  "ta": "5 ஆண்டுகளுக்குப் பிறகு, குழந்தைக்கு உயிருக்கு ஆபத்தான நோய் அல்லது பாதுகாவலர் மரணம் போன்ற காரணங்களுக்கு மட்டுமே.",
+  "quote": "such as medical support in life-threatening diseases of the account holder or death of the guardian",
+  "file": "09-sukanya-rules.pdf",
+  "page": null,
+  "asks": [
+   "close the account early because of illness",
+   "guardian died",
+   "premature closure",
+   "நோய் காரணமாக முன்கூட்டியே மூடலாமா",
+   "பாதுகாவலர் இறந்துவிட்டால்"
+  ]
+ },
+ {
+  "id": "10.1",
+  "schemes": [
+   10
+  ],
+  "en": "Rs 12,000 a year (Rs 1,000 a month), for up to four years, from Class 9 to Class 12.",
+  "ta": "ஆண்டுக்கு ரூ.12,000 (மாதம் ரூ.1,000). 9 முதல் 12-ம் வகுப்பு வரை அதிகபட்சம் நான்கு ஆண்டுகள்.",
+  "quote": "Thus the scholarship will be for a maximum period of four years",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "scholarship amount",
+   "how much per month",
+   "for how many years",
+   "up to which class",
+   "உதவித்தொகை எவ்வளவு",
+   "மாதம் எவ்வளவு",
+   "எத்தனை வருடம் கிடைக்கும்",
+   "எந்த வகுப்பு வரை",
+   "until which class is it paid",
+   "எந்த வகுப்பு வரை கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "10.2",
+  "schemes": [
+   10
+  ],
+  "en": "At least 60% in Class 10 (55% for SC and ST students).",
+  "ta": "பத்தாம் வகுப்பில் குறைந்தது 60% (SC, ST மாணவர்களுக்கு 55%).",
+  "quote": "The awardees should get minimum of 60% marks in class X for continuation of scholarship",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "marks needed in class 10 to continue",
+   "how to keep the scholarship going in class 11",
+   "தொடர்ந்து பெற 10-ம் வகுப்பில் எத்தனை மதிப்பெண்",
+   "11-ம் வகுப்பில் தொடர என்ன வேண்டும்"
+  ]
+ },
+ {
+  "id": "10.3",
+  "schemes": [
+   10
+  ],
+  "en": "At least 55% in Class 7 to sit the test (50% for SC and ST students).",
+  "ta": "தேர்வு எழுத 7-ம் வகுப்பில் குறைந்தது 55% (SC, ST மாணவர்களுக்கு 50%).",
+  "quote": "The students must have scored minimum of 55 % marks or equivalent grade in Class VII examination",
+  "file": "10-nmmss-faq.pdf",
+  "page": null,
+  "asks": [
+   "marks needed in class 7",
+   "minimum marks to sit the test",
+   "7-ம் வகுப்பில் எத்தனை சதவீதம் வேண்டும்",
+   "தேர்வு எழுதக் குறைந்தபட்ச மதிப்பெண்",
+   "what marks in class 7 are needed to write the exam",
+   "7-ம் வகுப்பில் எத்தனை மதிப்பெண் வேண்டும்"
+  ]
+ },
+ {
+  "id": "10.4",
+  "schemes": [
+   10
+  ],
+  "en": "Two tests: the Mental Ability Test (MAT) and the Scholastic Aptitude Test (SAT). Each has 90 multiple-choice questions and lasts 90 minutes.",
+  "ta": "இரண்டு தேர்வுகள்: மனத்திறன் தேர்வு (MAT), படிப்புத் திறன் தேர்வு (SAT). ஒவ்வொன்றிலும் 90 கேள்விகள், 90 நிமிடங்கள்.",
+  "quote": "Mental Ability Test (MAT) ii. Scholastic Aptitude Test (SAT)",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "which exams are written",
+   "how many questions in the test",
+   "how long is the exam",
+   "subjects in the test",
+   "என்னென்ன தேர்வுகள்",
+   "எத்தனை கேள்விகள்",
+   "தேர்வு எவ்வளவு நேரம்",
+   "what subjects or papers are in the test",
+   "தேர்வு எப்படி இருக்கும்"
+  ]
+ },
+ {
+  "id": "10.5",
+  "schemes": [
+   10
+  ],
+  "en": "At least 40% in the two tests together (32% for SC and ST students).",
+  "ta": "இரண்டு தேர்வுகளிலும் சேர்த்துக் குறைந்தது 40% (SC, ST மாணவர்களுக்கு 32%).",
+  "quote": "with at least 40 % marks in aqgregate taken together for these two tests",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "pass mark in the scholarship test",
+   "cut-off marks",
+   "தேர்வில் தேர்ச்சி பெற எத்தனை மதிப்பெண்",
+   "தேர்ச்சி மதிப்பெண்"
+  ]
+ },
+ {
+  "id": "10.6",
+  "schemes": [
+   10
+  ],
+  "en": "Parents' income from all sources must be Rs 3.5 lakh a year or less.",
+  "ta": "பெற்றோரின் மொத்த வருமானம் ஆண்டுக்கு ரூ.3.5 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "Students whose parental income from all sources is not more than Rs. 3,50,000/- per annum",
+  "file": "10-nmmss-faq.pdf",
+  "page": null,
+  "asks": [
+   "parents income limit",
+   "பெற்றோர் வருமான வரம்பு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "10.7",
+  "schemes": [
+   10
+  ],
+  "en": "Students in private schools, Kendriya Vidyalayas, Navodaya Vidyalayas and government residential schools are not eligible.",
+  "ta": "தனியார் பள்ளி, கேந்திரிய வித்யாலயா, நவோதயா, அரசு உறைவிடப் பள்ளி மாணவர்களுக்குக் கிடைக்காது.",
+  "quote": "students studying in private schools are also not eligible for the scholarship",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "which schools are not allowed",
+   "private school student",
+   "navodaya or kendriya vidyalaya student",
+   "hostel school",
+   "எந்தப் பள்ளி மாணவர்களுக்குக் கிடைக்காது",
+   "தனியார் பள்ளி மாணவர்",
+   "உறைவிடப் பள்ளி"
+  ]
+ },
+ {
+  "id": "10.8",
+  "schemes": [
+   10
+  ],
+  "en": "On the National Scholarship Portal, scholarships.gov.in, after passing the selection test. No documents have to be uploaded.",
+  "ta": "தேர்வில் தேர்ச்சி பெற்ற பிறகு scholarships.gov.in தளத்தில் (தேசிய உதவித்தொகைத் தளம்) விண்ணப்பிக்க வேண்டும். ஆவணங்களைப் பதிவேற்ற வேண்டியதில்லை.",
+  "quote": "on the National Scholarship Portal (NSP) at www.scholarships.gov.in",
+  "file": "10-nmmss-faq.pdf",
+  "page": null,
+  "asks": [
+   "which website to apply on",
+   "do I need to upload documents",
+   "how to apply online",
+   "எந்த இணையதளத்தில் விண்ணப்பிப்பது",
+   "ஆவணங்களைப் பதிவேற்ற வேண்டுமா"
+  ]
+ },
+ {
+  "id": "10.9",
+  "schemes": [
+   10
+  ],
+  "en": "In November every year, for Class 8 students. Each state runs its own test.",
+  "ta": "ஒவ்வோர் ஆண்டும் நவம்பர் மாதம், 8-ம் வகுப்பு மாணவர்களுக்கு. மாநில அரசு தேர்வை நடத்தும்.",
+  "quote": "will be conducted for class vIII students in November every year",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "when is the test held",
+   "which month is the exam",
+   "who conducts it",
+   "தேர்வு எப்போது நடக்கும்",
+   "எந்த மாதம் தேர்வு"
+  ]
+ },
+ {
+  "id": "10.10",
+  "schemes": [
+   10
+  ],
+  "en": "The helpline is 0120-6619540, and the email is helpdesk@nsp.gov.in.",
+  "ta": "உதவி எண் 0120-6619540. மின்னஞ்சல் helpdesk@nsp.gov.in.",
+  "quote": "call on the Helpline number 0120-6619540",
+  "file": "10-nmmss-faq.pdf",
+  "page": null,
+  "asks": [
+   "helpline number",
+   "technical problem on the portal",
+   "where to complain",
+   "உதவி எண்",
+   "இணையதளத்தில் பிரச்சினை யாரிடம் சொல்வது"
+  ]
+ },
+ {
+  "id": "10.11",
+  "schemes": [
+   10
+  ],
+  "en": "A gap of one academic session ends the scholarship, and it can't be started again.",
+  "ta": "ஒரு கல்வியாண்டு இடைவெளி விட்டால் உதவித்தொகை நின்றுவிடும். மீண்டும் தொடங்க முடியாது.",
+  "quote": "Scholarship shall be deemed to be discontinued if any gap of one academic session arises",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "what if my child stops studying for a year",
+   "can a stopped scholarship start again",
+   "failed a class",
+   "ஒரு வருடம் படிப்பை நிறுத்தினால்",
+   "நின்ற உதவித்தொகை மீண்டும் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "10.12",
+  "schemes": [
+   10
+  ],
+  "en": "No. A student can take only one scholarship from the central government schemes.",
+  "ta": "முடியாது. மத்திய அரசின் உதவித்தொகைகளில் ஒன்றை மட்டுமே பெறலாம்.",
+  "quote": "A student can avail only one Scholarship under any Central Scholarship scheme",
+  "file": "10-nmmss-guidelines-2022.pdf",
+  "page": null,
+  "asks": [
+   "can I take another central scholarship along with this",
+   "இதனுடன் வேறு உதவித்தொகையும் பெறலாமா"
+  ]
+ },
+ {
+  "id": "10.13",
+  "schemes": [
+   10
+  ],
+  "en": "Income certificate of the parent or guardian, and caste certificate. Give them to the school for checking.",
+  "ta": "பெற்றோர் அல்லது பாதுகாவலரின் வருமானச் சான்றிதழ், சாதிச் சான்றிதழ். இவற்றைப் பள்ளியில் சரிபார்ப்புக்குக் கொடுக்க வேண்டும்.",
+  "quote": "Income Certificate of Parent/Guardian issued by the Competent Authority",
+  "file": "10-nmmss-faq.pdf",
+  "page": null,
+  "asks": [
+   "certificates to give the school",
+   "documents needed",
+   "பள்ளியில் என்ன சான்றிதழ்கள் தர வேண்டும்"
+  ]
+ },
+ {
+  "id": "11.1",
+  "schemes": [
+   11
+  ],
+  "en": "Yearly allowance for hostel students: Rs 13,500 for degree and postgraduate professional courses (Group 1), Rs 9,500 for other professional courses, Rs 6,000 for courses such as BA, BSc, MA, and Rs 4,000 for Class 11, 12, ITI and diploma.",
+  "ta": "விடுதி மாணவர்களுக்கு ஆண்டுக்கு: பொறியியல், மருத்துவம் போன்ற படிப்புகளுக்கு ரூ.13,500; மற்ற தொழிற்படிப்புகளுக்கு ரூ.9,500; பி.ஏ., பி.எஸ்சி., எம்.ஏ. போன்றவற்றுக்கு ரூ.6,000; 11, 12-ம் வகுப்பு, ஐடிஐ, டிப்ளமோவுக்கு ரூ.4,000.",
+  "quote": "Hostellers Day Scholars level 13500 7000",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "allowance for a hosteller",
+   "hostel student allowance per year",
+   "engineering student in hostel",
+   "விடுதி மாணவருக்கு எவ்வளவு",
+   "விடுதியில் தங்கிப் படித்தால் ஆண்டுக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "11.2",
+  "schemes": [
+   11
+  ],
+  "en": "Yearly allowance for day scholars: Rs 7,000 for degree and postgraduate professional courses (Group 1), Rs 6,500 for other professional courses, Rs 3,000 for courses such as BA, BSc, MA, and Rs 2,500 for Class 11, 12, ITI and diploma.",
+  "ta": "வீட்டிலிருந்து செல்லும் மாணவர்களுக்கு ஆண்டுக்கு: பொறியியல், மருத்துவம் போன்ற படிப்புகளுக்கு ரூ.7,000; மற்ற தொழிற்படிப்புகளுக்கு ரூ.6,500; பி.ஏ., பி.எஸ்சி., எம்.ஏ. போன்றவற்றுக்கு ரூ.3,000; 11, 12-ம் வகுப்பு, ஐடிஐ, டிப்ளமோவுக்கு ரூ.2,500.",
+  "quote": "9500 6500 6000 3000 4000 2500",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "allowance for a day scholar",
+   "student living at home allowance",
+   "BA student day scholar amount",
+   "class 11 student amount",
+   "வீட்டிலிருந்து கல்லூரி செல்லும் மாணவருக்கு எவ்வளவு",
+   "விடுதியில் தங்காத மாணவர்"
+  ]
+ },
+ {
+  "id": "11.3",
+  "schemes": [
+   11
+  ],
+  "en": "Yes, 10% extra allowance for students with a disability.",
+  "ta": "ஆம், மாற்றுத்திறனாளி மாணவர்களுக்கு 10% கூடுதல் உதவித்தொகை.",
+  "quote": "Ten percent extra allowances shall be provided for Divyang students",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "extra for a disabled student",
+   "மாற்றுத்திறனாளி மாணவருக்குக் கூடுதலாகக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "11.4",
+  "schemes": [
+   11
+  ],
+  "en": "Parents' or guardians' income from all sources must be Rs 2.5 lakh a year or less.",
+  "ta": "பெற்றோர் அல்லது பாதுகாவலரின் மொத்த வருமானம் ஆண்டுக்கு ரூ.2.5 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "income from all sources does not exceed Rs. 2,50,000/-",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "income limit of parents",
+   "வருமான வரம்பு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "11.5",
+  "schemes": [
+   11
+  ],
+  "en": "A card that lets an eligible student join a college without paying tuition and hostel fees first. Register for it on the scholarship portal before admission. You pay the college within 7 working days of getting the scholarship.",
+  "ta": "தகுதியுள்ள மாணவர் கல்வி, விடுதிக் கட்டணத்தை முன்கூட்டியே கட்டாமல் கல்லூரியில் சேர உதவும் அட்டை. சேர்க்கைக்கு முன் உதவித்தொகைத் தளத்தில் பதிவு செய்ய வேண்டும். உதவித்தொகை வந்த 7 வேலை நாட்களுக்குள் கல்லூரிக்குக் கட்ட வேண்டும்.",
+  "quote": "A card issued by the State Govt./UT Administration that entitles a student eligible for scholarship under this Scheme, to take admission in an institution, without pre-payment",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "what is a freeship card",
+   "join college without paying fees first",
+   "I cannot pay the fee at admission",
+   "ஃப்ரீஷிப் அட்டை என்றால் என்ன",
+   "கட்டணம் கட்டாமல் கல்லூரியில் சேர முடியுமா"
+  ]
+ },
+ {
+  "id": "11.6",
+  "schemes": [
+   11
+  ],
+  "en": "Yes, for courses of Central or State universities. The non-refundable fees are paid, but not the academic allowance.",
+  "ta": "ஆம், மத்திய அல்லது மாநிலப் பல்கலைக்கழகப் படிப்புகளுக்கு. திரும்பப் பெற முடியாத கட்டணங்கள் கிடைக்கும்; கல்வி உதவித்தொகை கிடைக்காது.",
+  "quote": "Students, who pursue their studies through correspondence/online courses, are also eligible",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "distance education student",
+   "correspondence or online course",
+   "தொலைதூரக் கல்வி மாணவருக்குக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "11.7",
+  "schemes": [
+   11
+  ],
+  "en": "Yes. All the children of a parent can get it.",
+  "ta": "ஆம். ஒரு பெற்றோரின் எல்லாப் பிள்ளைகளுக்கும் கிடைக்கும்.",
+  "quote": "All the children of any parent/guardian will be entitled to receive benefits of the scheme",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "how many children in a family can get it",
+   "two brothers studying",
+   "ஒரு குடும்பத்தில் எத்தனை பேருக்குக் கிடைக்கும்",
+   "can two brothers both get it",
+   "both my children",
+   "இரண்டு பிள்ளைகளும் பெறலாமா"
+  ]
+ },
+ {
+  "id": "11.8",
+  "schemes": [
+   11
+  ],
+  "en": "No. You must choose one, whichever is better for you, and tell the awarding authority through your college.",
+  "ta": "முடியாது. உங்களுக்குப் பயனுள்ள ஒன்றைத் தேர்ந்தெடுத்துக் கல்லூரி மூலம் தெரிவிக்க வேண்டும்.",
+  "quote": "A scholarship holder under this scheme will not hold any other scholarship/stipend",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "can I hold another scholarship too",
+   "two scholarships together",
+   "வேறு உதவித்தொகையும் சேர்த்துப் பெறலாமா"
+  ]
+ },
+ {
+  "id": "11.9",
+  "schemes": [
+   11
+  ],
+  "en": "No. Management quota, NRI quota and spot admission seats are not covered.",
+  "ta": "இல்லை. நிர்வாக ஒதுக்கீடு, NRI ஒதுக்கீடு, நேரடிச் சேர்க்கை இடங்களுக்குக் கிடைக்காது.",
+  "quote": "including management quota, NRI quota, spot admissions etc.",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "management quota seat",
+   "spot admission student",
+   "நிர்வாக ஒதுக்கீட்டில் சேர்ந்தால் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "11.10",
+  "schemes": [
+   11
+  ],
+  "en": "75% attendance in every academic year, and satisfactory progress.",
+  "ta": "ஒவ்வொரு கல்வியாண்டிலும் 75% வருகையும் திருப்தியான முன்னேற்றமும் வேண்டும்.",
+  "quote": "satisfactory academic performance and attendance of 75% in every academic year",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "how much attendance is needed",
+   "condition to continue every year",
+   "renewal",
+   "எத்தனை சதவீதம் வருகை வேண்டும்",
+   "அடுத்த ஆண்டு தொடர என்ன வேண்டும்",
+   "வருகைப்பதிவு எவ்வளவு வேண்டும்"
+  ]
+ },
+ {
+  "id": "11.11",
+  "schemes": [
+   11
+  ],
+  "en": "You get it for one more year when you study the same class again as a regular student.",
+  "ta": "அதே வகுப்பில் மீண்டும் முறையான மாணவராகச் சேர்ந்தால் கூடுதலாக ஓர் ஆண்டு கிடைக்கும்.",
+  "quote": "he/she will be eligible for scholarship for one additional year or the actual period",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "what if I fail in a year",
+   "repeating a class",
+   "தேர்வில் தோல்வி அடைந்தால் உதவித்தொகை நிற்குமா"
+  ]
+ },
+ {
+  "id": "11.12",
+  "schemes": [
+   11
+  ],
+  "en": "The scholarship is cancelled, the money can be recovered, and the student is barred from all scholarships for good.",
+  "ta": "உதவித்தொகை ரத்தாகும், பணம் திரும்பப் பெறப்படலாம், அந்த மாணவர் எந்த உதவித்தொகையும் பெற முடியாதபடி நிரந்தரமாகத் தடை செய்யப்படுவார்.",
+  "quote": "The student concerned will be blacklisted and debarred for scholarship in any scheme forever",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "what happens if false details are given",
+   "பொய்த் தகவல் கொடுத்தால் என்ன ஆகும்"
+  ]
+ },
+ {
+  "id": "11.13",
+  "schemes": [
+   11
+  ],
+  "en": "Straight to the student's own bank account, preferably one linked to Aadhaar. It includes the fees.",
+  "ta": "மாணவரின் வங்கிக் கணக்குக்கு நேரடியாக வரும்; ஆதாருடன் இணைந்த கணக்கு நல்லது. கட்டணத் தொகையும் அதில் சேரும்.",
+  "quote": "will be paid directly into the account of the students ONLY through DBT",
+  "file": "11-pms-sc-guidelines.pdf",
+  "page": null,
+  "asks": [
+   "does the money come to me or to the college",
+   "how is it paid",
+   "பணம் யாருக்கு வரும் கல்லூரிக்கா மாணவருக்கா"
+  ]
+ },
+ {
+  "id": "12.1",
+  "schemes": [
+   12
+  ],
+  "en": "Free treatment up to Rs 5 lakh a year.",
+  "ta": "ஆண்டுக்கு ரூ.5 லட்சம் வரை இலவசச் சிகிச்சை.",
+  "quote": "free treatment benefits of up to Rs 5 lakh per year",
+  "file": "12-vay-vandana-pib.txt",
+  "page": null,
+  "asks": [
+   "how much treatment is covered",
+   "cover amount per year",
+   "எவ்வளவு ரூபாய் வரை சிகிச்சை",
+   "வருடத்துக்கு எவ்வளவு",
+   "how much treatment is free",
+   "எவ்வளவு ரூபாய் வரை இலவச சிகிச்சை"
+  ]
+ },
+ {
+  "id": "12.2",
+  "schemes": [
+   12
+  ],
+  "en": "Yes. The card works at any empanelled hospital in the country, wherever you live.",
+  "ta": "ஆம். நீங்கள் எங்கு வசித்தாலும், நாட்டில் உள்ள எந்த இணைக்கப்பட்ட மருத்துவமனையிலும் இந்த அட்டை செல்லும்.",
+  "quote": "at any of the 31,466 empanelled hospitals across the country, regardless of their place of residence",
+  "file": "12-vay-vandana-pib.txt",
+  "page": null,
+  "asks": [
+   "can it be used in another state",
+   "which hospitals accept it",
+   "treatment outside my district",
+   "private hospital",
+   "வேறு மாநிலத்தில் பயன்படுத்தலாமா",
+   "எந்த மருத்துவமனைகளில் செல்லும்",
+   "வேறு ஊரில் சிகிச்சை பெறலாமா"
+  ]
+ },
+ {
+  "id": "12.3",
+  "schemes": [
+   12
+  ],
+  "en": "No income limit. Everyone aged 70 or above can get it.",
+  "ta": "வருமான வரம்பு இல்லை. 70 வயது நிறைந்த எல்லோரும் பெறலாம்.",
+  "quote": "regardless of their income or socio-economic status",
+  "file": "12-health-for-all-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "is there an income limit",
+   "can a rich or pensioner family get it",
+   "from what age",
+   "வருமான வரம்பு உண்டா",
+   "வசதியானவர்களுக்கும் கிடைக்குமா",
+   "எத்தனை வயது முதல்",
+   "is there an income limit for old people"
+  ]
+ },
+ {
+  "id": "12.4",
+  "schemes": [
+   12
+  ],
+  "en": "Only Aadhaar is needed to register.",
+  "ta": "பதிவு செய்ய ஆதார் மட்டுமே போதும்.",
+  "quote": "Requiring only Aadhaar for registration",
+  "file": "12-health-for-all-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "documents for the card",
+   "what do I need to register",
+   "அட்டை பெற என்ன ஆவணம்",
+   "என்ன வேண்டும்",
+   "which documents to register",
+   "எந்த ஆவணம் வேண்டும் பதிவு செய்ய"
+  ]
+ },
+ {
+  "id": "13.1",
+  "schemes": [
+   13
+  ],
+  "en": "Rs 1,000, 2,000, 3,000, 4,000 or 5,000 a month after 60, depending on what you contribute.",
+  "ta": "60 வயதுக்குப் பிறகு, நீங்கள் கட்டும் தொகையைப் பொறுத்து மாதம் ரூ.1,000, 2,000, 3,000, 4,000 அல்லது 5,000.",
+  "quote": "guaranteed minimum monthly pension of Rs. 1000 or Rs. 2000 or Rs. 3000 or Rs. 4000 or Rs. 5000",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "how much pension after 60",
+   "pension choices",
+   "maximum pension",
+   "60 வயதுக்குப் பிறகு எவ்வளவு கிடைக்கும்",
+   "அதிகபட்ச ஓய்வூதியம்"
+  ]
+ },
+ {
+  "id": "13.2",
+  "schemes": [
+   13
+  ],
+  "en": "The wife or husband gets the same scheme's pension next. After both have died, the savings built up by age 60 go to the nominee.",
+  "ta": "அடுத்து கணவர் அல்லது மனைவிக்கு ஓய்வூதியம் கிடைக்கும். இருவரும் இறந்த பிறகு, 60 வயது வரை சேர்ந்த மொத்த நிதி நாமினிக்குத் தரப்படும்.",
+  "quote": "would be returned to the nominee of the subscriber",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "what happens after the member dies",
+   "does the spouse get the pension",
+   "what does the nominee get",
+   "both husband and wife died",
+   "உறுப்பினர் இறந்தால் என்ன ஆகும்",
+   "மனைவிக்குக் கிடைக்குமா",
+   "நாமினிக்கு என்ன கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "13.3",
+  "schemes": [
+   13
+  ],
+  "en": "No. A savings account at a bank or post office is compulsory. If you have none, you can open one there first.",
+  "ta": "முடியாது. வங்கி அல்லது அஞ்சலகச் சேமிப்புக் கணக்கு கட்டாயம். இல்லையென்றால் முதலில் ஒன்றைத் தொடங்கலாம்.",
+  "quote": "the savings bank account/ post office savings bank account is mandatory for joining APY",
+  "file": "13-apy-dfs-faq.txt",
+  "page": null,
+  "asks": [
+   "can I join without a bank account",
+   "I have only a post office account",
+   "வங்கிக் கணக்கு இல்லாமல் சேரலாமா",
+   "அஞ்சலகக் கணக்கு போதுமா"
+  ]
+ },
+ {
+  "id": "13.4",
+  "schemes": [
+   13
+  ],
+  "en": "Only one account.",
+  "ta": "ஒரே ஒரு கணக்கு மட்டும்.",
+  "quote": "A subscriber can open only one APY account",
+  "file": "13-apy-dfs-faq.txt",
+  "page": null,
+  "asks": [
+   "how many accounts can I open",
+   "two accounts",
+   "எத்தனை கணக்கு தொடங்கலாம்"
+  ]
+ },
+ {
+  "id": "13.5",
+  "schemes": [
+   13
+  ],
+  "en": "Monthly, quarterly or half-yearly.",
+  "ta": "மாதந்தோறும், மூன்று மாதம் அல்லது ஆறு மாதத்துக்கு ஒருமுறை.",
+  "quote": "make contributions to APY on monthly/ quarterly / half-yearly basis",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "how often do I pay",
+   "can I pay every six months",
+   "எத்தனை மாதத்துக்கு ஒருமுறை கட்டுவது"
+  ]
+ },
+ {
+  "id": "13.6",
+  "schemes": [
+   13
+  ],
+  "en": "Yes, on certain conditions. The government's share and the returns on it are taken back.",
+  "ta": "ஆம், சில நிபந்தனைகளுடன். அரசு செலுத்திய பங்கும் அதன் வருமானமும் கழிக்கப்படும்.",
+  "quote": "Subscribers can voluntarily exit from APY subject to certain conditions",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "can I leave before 60",
+   "withdraw early",
+   "stop the scheme",
+   "60 வயதுக்கு முன் விலகலாமா",
+   "பாதியில் பணம் எடுக்கலாமா"
+  ]
+ },
+ {
+  "id": "13.7",
+  "schemes": [
+   13
+  ],
+  "en": "At the bank branch or post office where you have your savings account.",
+  "ta": "உங்கள் சேமிப்புக் கணக்கு உள்ள வங்கிக் கிளை அல்லது அஞ்சலகத்தில்.",
+  "quote": "Approach the bank branch/ post office where individual's savings bank account is held",
+  "file": "13-apy-dfs-faq.txt",
+  "page": null,
+  "asks": [
+   "where to join",
+   "how to open the account",
+   "எங்கே சேர்வது",
+   "எப்படித் தொடங்குவது"
+  ]
+ },
+ {
+  "id": "13.8",
+  "schemes": [
+   13
+  ],
+  "en": "Yes, you must name a nominee. If you are married, your wife or husband is the nominee by default.",
+  "ta": "ஆம், நாமினி கட்டாயம். திருமணமானவர்களுக்குக் கணவர் அல்லது மனைவியே நாமினி.",
+  "quote": "It is mandatory to provide nominee details in APY account",
+  "file": "13-apy-dfs-faq.txt",
+  "page": null,
+  "asks": [
+   "is a nominee compulsory",
+   "who will be the nominee",
+   "நாமினி கட்டாயமா",
+   "யாரை நாமினியாகப் போடுவது"
+  ]
+ },
+ {
+  "id": "13.9",
+  "schemes": [
+   13
+  ],
+  "en": "Bank account holders aged 18 to 40 who don't pay income tax.",
+  "ta": "18 முதல் 40 வயது வரை உள்ள, வருமான வரி கட்டாத வங்கிக் கணக்குதாரர்கள்.",
+  "quote": "open to all bank account holders in the age group of 18 to 40 years who are not income tax payers",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "who can join",
+   "age limit",
+   "can an income tax payer join",
+   "யார் சேரலாம்",
+   "வயது வரம்பு",
+   "வருமான வரி கட்டுபவர் சேரலாமா"
+  ]
+ },
+ {
+  "id": "13.10",
+  "schemes": [
+   13
+  ],
+  "en": "It depends on the pension you choose. The saved documents don't give the exact amounts, so ask your bank.",
+  "ta": "நீங்கள் தேர்ந்தெடுக்கும் ஓய்வூதியத் தொகையைப் பொறுத்தது. சரியான தொகை என்னிடம் உள்ள ஆவணங்களில் இல்லை; வங்கியில் கேளுங்கள்.",
+  "quote": "the contributions differ, based on pension amount chosen",
+  "file": "13-apy-pib-2026.txt",
+  "page": null,
+  "asks": [
+   "how much do I pay each month",
+   "monthly contribution at my age",
+   "மாதம் எவ்வளவு கட்ட வேண்டும்"
+  ]
+ },
+ {
+  "id": "14.1",
+  "schemes": [
+   14
+  ],
+  "en": "Rs 2 lakh to the family, for death from any cause.",
+  "ta": "எந்தக் காரணத்தால் இறந்தாலும் குடும்பத்துக்கு ரூ.2 லட்சம்.",
+  "quote": "₹2 lakh life insurance in case of the subscriber’s death (from any cause)",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "how much does the family get",
+   "cover amount",
+   "natural death covered",
+   "does it cover illness death",
+   "குடும்பத்துக்கு எவ்வளவு கிடைக்கும்",
+   "இயற்கை மரணத்துக்கு உண்டா",
+   "how much will my family receive if I die",
+   "insurance amount paid on death",
+   "காப்பீட்டில் குடும்பத்துக்கு எவ்வளவு பணம் வரும்",
+   "இறந்தால் எவ்வளவு கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "14.2",
+  "schemes": [
+   14
+  ],
+  "en": "Rs 436 a year, taken from your account automatically. If you join mid-year, you pay only for the remaining months.",
+  "ta": "ஆண்டுக்கு ரூ.436, கணக்கிலிருந்து தானாக எடுக்கப்படும். ஆண்டின் நடுவில் சேர்ந்தால் மீதி மாதங்களுக்கு மட்டும் கட்டினால் போதும்.",
+  "quote": "Just ₹436 per annum, auto-debited",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "yearly premium",
+   "cost per year",
+   "joining in the middle of the year",
+   "வருடத்துக்கு எவ்வளவு கட்டணம்",
+   "பாதி வருடத்தில் சேர்ந்தால்"
+  ]
+ },
+ {
+  "id": "14.3",
+  "schemes": [
+   14
+  ],
+  "en": "You can join from age 18 to 50, and the cover can go on until 55 if you renew it every year.",
+  "ta": "18 முதல் 50 வயது வரை சேரலாம். ஆண்டுதோறும் புதுப்பித்தால் 55 வயது வரை பாதுகாப்பு தொடரும்.",
+  "quote": "coverage continues up to age 55 for those who join before 50",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "until what age does the cover continue",
+   "maximum age",
+   "age limit to join",
+   "எந்த வயது வரை காப்பீடு தொடரும்",
+   "எந்த வயதில் சேரலாம்",
+   "maximum age to join",
+   "எந்த வயது வரை சேரலாம்"
+  ]
+ },
+ {
+  "id": "14.4",
+  "schemes": [
+   14
+  ],
+  "en": "Not for the first 30 days, unless the death was an accident. Accidental death is covered from the first day.",
+  "ta": "முதல் 30 நாட்களுக்குக் கிடைக்காது; விபத்தில் இறந்தால் முதல் நாளிலிருந்தே கிடைக்கும்.",
+  "quote": "during the first 30 days of enrolment is not covered, while accidental death is covered from day one",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "death within a month of joining",
+   "waiting period",
+   "when does the cover start",
+   "சேர்ந்த ஒரு மாதத்துக்குள் இறந்தால்",
+   "எப்போதிலிருந்து பாதுகாப்பு",
+   "does cover start immediately",
+   "சேர்ந்த உடனே இறந்தால் கிடைக்குமா",
+   "died within a month of joining",
+   "death from illness a week after joining",
+   "heart attack soon after joining"
+  ]
+ },
+ {
+  "id": "14.5",
+  "schemes": [
+   14
+  ],
+  "en": "No medical test is needed.",
+  "ta": "மருத்துவப் பரிசோதனை தேவையில்லை.",
+  "quote": "No Medical Examination",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "is a medical check-up needed",
+   "I have diabetes",
+   "மருத்துவப் பரிசோதனை வேண்டுமா"
+  ]
+ },
+ {
+  "id": "14.6",
+  "schemes": [
+   14
+  ],
+  "en": "From 1 June to 31 May. It is renewed every year.",
+  "ta": "ஜூன் 1 முதல் மே 31 வரை. ஆண்டுதோறும் புதுப்பிக்க வேண்டும்.",
+  "quote": "coverage period from June 1 to May 31 each year",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "what is the policy period",
+   "when to renew",
+   "which date does the year start",
+   "எந்தத் தேதி முதல் எந்தத் தேதி வரை",
+   "எப்போது புதுப்பிப்பது",
+   "when must I renew",
+   "எப்போது புதுப்பிக்க வேண்டும்"
+  ]
+ },
+ {
+  "id": "14.7",
+  "schemes": [
+   14
+  ],
+  "en": "At bank branches, post offices or online, with your consent and Aadhaar.",
+  "ta": "வங்கிக் கிளை, அஞ்சலகம் அல்லது ஆன்லைனில், ஒப்புதலும் ஆதாரும் தந்து சேரலாம்.",
+  "quote": "Available at bank branches, post offices, or online",
+  "file": "14-pmjjby-pib-2025.pdf",
+  "page": null,
+  "asks": [
+   "where to join",
+   "how to enrol",
+   "documents",
+   "எங்கே சேர்வது",
+   "எப்படிச் சேர்வது"
+  ]
+ },
+ {
+  "id": "15.1",
+  "schemes": [
+   15
+  ],
+  "en": "Rs 20 a year, taken from your bank account automatically.",
+  "ta": "ஆண்டுக்கு ரூ.20, வங்கிக் கணக்கிலிருந்து தானாக எடுக்கப்படும்.",
+  "quote": "at an annual premium of ₹20, which is auto-debited from the linked bank account",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "yearly cost",
+   "premium amount",
+   "வருடத்துக்கு எவ்வளவு கட்டணம்",
+   "yearly premium",
+   "வருடத்துக்கு எவ்வளவு கட்ட வேண்டும்",
+   "what does the twenty rupee insurance cost"
+  ]
+ },
+ {
+  "id": "15.2",
+  "schemes": [
+   15
+  ],
+  "en": "Rs 2 lakh for accidental death or full disability.",
+  "ta": "விபத்தில் இறந்தால் அல்லது முழு ஊனம் ஏற்பட்டால் ரூ.2 லட்சம்.",
+  "quote": "risk coverage of ₹2 lakh in case of accidental death or full disability",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "amount if a person dies in an accident",
+   "full disability amount",
+   "lost both eyes or both hands",
+   "விபத்தில் இறந்தால் எவ்வளவு",
+   "முழு ஊனத்துக்கு எவ்வளவு",
+   "how much if I die in an accident",
+   "விபத்தில் இறந்தால் எவ்வளவு கிடைக்கும்",
+   "what is covered",
+   "what does it cover",
+   "எதற்கெல்லாம் பணம் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "15.3",
+  "schemes": [
+   15
+  ],
+  "en": "Rs 1 lakh for partial disability from an accident.",
+  "ta": "விபத்தில் பகுதி ஊனம் ஏற்பட்டால் ரூ.1 லட்சம்.",
+  "quote": "₹1 lakh for partial disability",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "amount for partial disability",
+   "lost one leg or one hand or one eye in an accident",
+   "பகுதி ஊனத்துக்கு எவ்வளவு",
+   "விபத்தில் ஒரு கால் ஒரு கை இழந்தால்",
+   "how much for losing one eye",
+   "partial disability after an accident",
+   "விபத்தில் பகுதி ஊனம் ஏற்பட்டால் எவ்வளவு கிடைக்கும்",
+   "ஒரு கண் பார்வை போனால் எவ்வளவு",
+   "one eye or one hand lost"
+  ]
+ },
+ {
+  "id": "15.4",
+  "schemes": [
+   15
+  ],
+  "en": "Savings bank account holders aged 18 to 70.",
+  "ta": "18 முதல் 70 வயது வரை உள்ள வங்கிச் சேமிப்புக் கணக்குதாரர்கள்.",
+  "quote": "available to all savings bank account holders aged 18 to 70 years",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "age limit",
+   "who can join",
+   "up to what age",
+   "வயது வரம்பு",
+   "யார் சேரலாம்",
+   "what age can join",
+   "எந்த வயதினர் சேரலாம்"
+  ]
+ },
+ {
+  "id": "15.5",
+  "schemes": [
+   15
+  ],
+  "en": "No. It covers only accidents. Death from illness or natural causes is covered by PM Jeevan Jyoti Bima.",
+  "ta": "இல்லை. விபத்துக்கு மட்டுமே. நோய் அல்லது இயற்கை மரணத்துக்குப் பிஎம் ஜீவன் ஜோதி காப்பீடு உள்ளது.",
+  "quote": "accidental insurance scheme that provides accident and disability cover",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "does it cover natural death or illness",
+   "heart attack",
+   "இயற்கை மரணத்துக்குக் கிடைக்குமா",
+   "நோயால் இறந்தால்",
+   "does it pay for natural death or illness",
+   "நோயால் இறந்தால் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "15.6",
+  "schemes": [
+   15
+  ],
+  "en": "One year. It is renewed every year.",
+  "ta": "ஓராண்டு. ஆண்டுதோறும் புதுப்பிக்க வேண்டும்.",
+  "quote": "Valid for one year (renewable annually)",
+  "file": "14-15-insurance-pib-2026.pdf",
+  "page": null,
+  "asks": [
+   "how long is it valid",
+   "renewal",
+   "எவ்வளவு காலம் செல்லும்",
+   "புதுப்பிக்க வேண்டுமா"
+  ]
+ },
+ {
+  "id": "16.1",
+  "schemes": [
+   16
+  ],
+  "en": "Rs 1,200 a month.",
+  "ta": "மாதம் ரூ.1,200.",
+  "quote": "Old age (IGNOAPS, 60-79 and 80+): Rs.1,200",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how much is the old age pension a month",
+   "amount for people above 80",
+   "முதியோர் உதவித்தொகை மாதம் எவ்வளவு",
+   "80 வயதுக்கு மேல் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "17.1",
+  "schemes": [
+   17
+  ],
+  "en": "Rs 1,200 a month.",
+  "ta": "மாதம் ரூ.1,200.",
+  "quote": "Destitute Widow: Rs.1,200",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how much is the widow pension a month",
+   "money for destitute widows",
+   "விதவை உதவித்தொகை மாதம் எவ்வளவு",
+   "ஆதரவற்ற விதவைகளுக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "18.1",
+  "schemes": [
+   18
+  ],
+  "en": "Rs 1,200 a month.",
+  "ta": "மாதம் ரூ.1,200.",
+  "quote": "Destitute/Deserted Wives: Rs.1,200",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how much is the deserted wives pension a month",
+   "கைவிடப்பட்ட பெண்களுக்கு மாதம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "19.1",
+  "schemes": [
+   19
+  ],
+  "en": "Rs 1,200 a month.",
+  "ta": "மாதம் ரூ.1,200.",
+  "quote": "Poor Unmarried Women: Rs.1,200",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how much is the unmarried women pension a month",
+   "திருமணமாகாத பெண்களுக்கு மாதம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "20.1",
+  "schemes": [
+   20
+  ],
+  "en": "Rs 1,500 a month.",
+  "ta": "மாதம் ரூ.1,500.",
+  "quote": "Differently Abled: Rs.1,500",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how much is the disability pension a month",
+   "மாற்றுத்திறனாளி உதவித்தொகை மாதம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "16.2",
+  "schemes": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "en": "Within 30 days. After approval, payment follows seniority as places fall vacant, so it may start later.",
+  "ta": "30 நாட்களுக்குள். ஒப்புதல் கிடைத்த பிறகும், காலியிடம் ஏற்படும்போது முன்னுரிமைப்படி பணம் தரப்படும் என்பதால் தாமதமாகலாம்.",
+  "quote": "Applications are to be verified and disposed within 30 days",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "how many days to decide the application",
+   "how long does approval take",
+   "when will the pension start after applying",
+   "விண்ணப்பம் எத்தனை நாளில் முடிவாகும்",
+   "ஒப்புதல் கிடைக்க எவ்வளவு நாள் ஆகும்",
+   "விண்ணப்பித்த பிறகு எப்போது கிடைக்கும்",
+   "how long until the pension is sanctioned",
+   "எத்தனை நாளில் முடிவு தெரியும்"
+  ]
+ },
+ {
+  "id": "16.3",
+  "schemes": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "en": "Online at tnesevai.tn.gov.in.",
+  "ta": "tnesevai.tn.gov.in என்ற இணையதளத்தில்.",
+  "quote": "How to apply: online portal https://www.tnesevai.tn.gov.in",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 30,
+  "asks": [
+   "where to apply for pension",
+   "which website for pension",
+   "உதவித்தொகைக்கு எங்கே விண்ணப்பிப்பது",
+   "எந்த இணையதளம்"
+  ]
+ },
+ {
+  "id": "16.4",
+  "schemes": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "en": "The Village Administrative Officer and Revenue Inspector check the details, and the Special Tahsildar (Social Security Schemes) decides.",
+  "ta": "கிராம நிர்வாக அலுவலரும் வருவாய் ஆய்வாளரும் விவரங்களைச் சரிபார்ப்பார்கள். சமூகப் பாதுகாப்புத் திட்ட வட்டாட்சியர் முடிவெடுப்பார்.",
+  "quote": "recommend to the Tahsildar (SSS) either for approval or rejection",
+  "file": "16-21-tn-pensions-policy-2026-27.pdf",
+  "page": 33,
+  "asks": [
+   "who approves the pension",
+   "which officer checks the application",
+   "யார் ஒப்புதல் தருவார்கள்",
+   "எந்த அதிகாரி விசாரிப்பார்",
+   "who verifies my application",
+   "யார் விசாரணை செய்வார்கள்"
+  ]
+ },
+ {
+  "id": "16.5",
+  "schemes": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "en": "A free house given by the government may be left out when the value of your property is counted.",
+  "ta": "அரசு இலவசமாகத் தந்த வீட்டின் மதிப்பைச் சொத்துக் கணக்கில் சேர்க்காமல் விடலாம்.",
+  "quote": "may not be taken into account if a free house has been assigned to the beneficiary",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "does my government free house count as property",
+   "I got a free house from a government scheme",
+   "அரசு கொடுத்த இலவச வீடு சொத்தாகக் கணக்கிடப்படுமா"
+  ]
+ },
+ {
+  "id": "17.2",
+  "schemes": [
+   17,
+   18,
+   19
+  ],
+  "en": "Fixed assets of Rs 1 lakh or less.",
+  "ta": "அசையாச் சொத்து மதிப்பு ரூ.1 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "Fixed assets: not exceeding Rs.1,00,000",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "property limit",
+   "how much property can I own",
+   "சொத்து வரம்பு எவ்வளவு",
+   "எவ்வளவு சொத்து இருக்கலாம்",
+   "how much property can a widow have",
+   "limit on land or house value",
+   "சொத்து எவ்வளவு வரை இருக்கலாம்"
+  ]
+ },
+ {
+  "id": "16.6",
+  "schemes": [
+   16
+  ],
+  "en": "Age 60 or above.",
+  "ta": "60 வயது நிறைந்திருக்க வேண்டும்.",
+  "quote": "Destitute, belonging to below poverty line. Age: 60 years and above",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "from what age is old age pension given",
+   "minimum age",
+   "எந்த வயதில் முதியோர் உதவித்தொகை கிடைக்கும்",
+   "at what age does it start",
+   "எந்த வயதில் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "17.3",
+  "schemes": [
+   17
+  ],
+  "en": "Age 18 or above for a destitute widow with property of Rs 1 lakh or less. A widow aged 40 or above who is below the poverty line can also get it.",
+  "ta": "சொத்து ரூ.1 லட்சத்துக்கு மேல் இல்லாத ஆதரவற்ற விதவைக்கு 18 வயது முதல். வறுமைக் கோட்டுக்குக் கீழ் உள்ள 40 வயது நிறைந்த விதவைக்கும் கிடைக்கும்.",
+  "quote": "Destitute widow. Age: 18 years and above",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "minimum age for widow pension",
+   "young widow",
+   "விதவை உதவித்தொகைக்கு வயது வரம்பு",
+   "எந்த வயது முதல்"
+  ]
+ },
+ {
+  "id": "18.2",
+  "schemes": [
+   18
+  ],
+  "en": "At least 5 years since the husband left. A legal divorce or a court separation certificate also counts. The minimum age is 30.",
+  "ta": "கணவர் கைவிட்டு குறைந்தது 5 ஆண்டுகள் ஆகியிருக்க வேண்டும். சட்டப்படி விவாகரத்து அல்லது நீதிமன்றப் பிரிவுச் சான்றும் ஏற்கப்படும். குறைந்தபட்ச வயது 30.",
+  "quote": "Must be legally divorced or deserted for not less than 5 years",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "how many years after the husband left",
+   "is divorce needed",
+   "minimum age for deserted wife",
+   "கணவர் கைவிட்டு எத்தனை வருடம் ஆக வேண்டும்",
+   "விவாகரத்து கட்டாயமா",
+   "வயது வரம்பு",
+   "கணவர் பிரிந்து எத்தனை வருடம் ஆக வேண்டும்",
+   "proof that the husband deserted"
+  ]
+ },
+ {
+  "id": "19.2",
+  "schemes": [
+   19
+  ],
+  "en": "Age 50 or above, unmarried and destitute.",
+  "ta": "50 வயது நிறைந்த, திருமணமாகாத, ஆதரவற்ற பெண்.",
+  "quote": "Destitute and unmarried women. Age: 50 years and above",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "minimum age for unmarried women pension",
+   "திருமணமாகாத பெண்கள் உதவித்தொகைக்கு வயது",
+   "minimum age for an unmarried woman",
+   "எந்த வயதிலிருந்து கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "20.2",
+  "schemes": [
+   20
+  ],
+  "en": "At least 40% disability, and age 18 or above.",
+  "ta": "குறைந்தது 40% ஊனம், வயது 18 நிறைந்திருக்க வேண்டும்.",
+  "quote": "Disability level: 40% and above",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "what percentage of disability is needed",
+   "minimum age",
+   "எத்தனை சதவீதம் ஊனம் இருக்க வேண்டும்",
+   "குறைந்தபட்ச வயது",
+   "எத்தனை சதவீத ஊனம் வேண்டும்"
+  ]
+ },
+ {
+  "id": "20.3",
+  "schemes": [
+   20
+  ],
+  "en": "Your own income must be Rs 3 lakh a year or less if you have a private job or your own work.",
+  "ta": "தனியார் வேலை அல்லது சுயதொழில் செய்தால் உங்கள் ஆண்டு வருமானம் ரூ.3 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "annual income of the beneficiary should not exceed Rs.3 lakh",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 27,
+  "asks": [
+   "income limit for disability pension",
+   "can a disabled person with a job get it",
+   "வருமான வரம்பு எவ்வளவு",
+   "வேலை செய்யும் மாற்றுத்திறனாளிக்குக் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "17.4",
+  "schemes": [
+   17
+  ],
+  "en": "Photo, Aadhaar and consent form, ration card or address proof, husband's death certificate, widow certificate, self-declaration, identity proof and bank passbook.",
+  "ta": "புகைப்படம், ஆதார் மற்றும் ஒப்புதல் படிவம், ரேஷன் அட்டை அல்லது முகவரிச் சான்று, கணவரின் இறப்புச் சான்றிதழ், விதவைச் சான்றிதழ், சுய உறுதிமொழி, அடையாளச் சான்று, வங்கிப் புத்தகம்.",
+  "quote": "5. Husband Death Certificate",
+  "file": "16-21-tn-esevai-document-list.txt",
+  "page": null,
+  "asks": [
+   "documents for widow pension",
+   "is the husband's death certificate needed",
+   "விதவை உதவித்தொகைக்கு என்ன ஆவணங்கள்",
+   "இறப்புச் சான்றிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "21.1",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 10,000 for a woman and Rs 8,000 for a man. Dependants of a member get the same.",
+  "ta": "பெண்ணுக்கு ரூ.10,000, ஆணுக்கு ரூ.8,000. உறுப்பினரைச் சார்ந்தவர்களுக்கும் இதே தொகை.",
+  "quote": "marriage Rs.8,000 (male), Rs.10,000 (female)",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "marriage help for a son",
+   "wedding assistance for a daughter",
+   "marriage amount for member",
+   "மகன் திருமணத்துக்கு எவ்வளவு",
+   "மகள் கல்யாணத்துக்கு உதவி எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.2",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 20,000 for a natural death, or Rs 30,000 for a landless agricultural labourer.",
+  "ta": "இயற்கை மரணத்துக்கு ரூ.20,000. நிலமற்ற விவசாயத் தொழிலாளிக்கு ரூ.30,000.",
+  "quote": "natural death Rs.20,000 (landless Rs.30,000)",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "member died naturally",
+   "help for natural death",
+   "died of illness or old age",
+   "உறுப்பினர் இயற்கையாக இறந்தால் எவ்வளவு",
+   "நோயால் இறந்தால் குடும்பத்துக்கு"
+  ]
+ },
+ {
+  "id": "21.3",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 2,500, or Rs 10,000 for a landless agricultural labourer.",
+  "ta": "ரூ.2,500. நிலமற்ற விவசாயத் தொழிலாளிக்கு ரூ.10,000.",
+  "quote": "funeral Rs.2,500 (landless Rs.10,000)",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "funeral expenses amount",
+   "money for last rites",
+   "ஈமச்சடங்குக்கு எவ்வளவு",
+   "இறுதிச் சடங்கு செலவு",
+   "help for funeral costs when a member dies",
+   "உறுப்பினர் இறந்தால் ஈமச்சடங்குச் செலவுக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.4",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 1 lakh for death in an accident, or Rs 2 lakh for a landless agricultural labourer.",
+  "ta": "விபத்தில் இறந்தால் ரூ.1 லட்சம். நிலமற்ற விவசாயத் தொழிலாளிக்கு ரூ.2 லட்சம்.",
+  "quote": "accident death Rs.1,00,000 (landless agricultural labourers Rs.2,00,000)",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "member died in an accident",
+   "accidental death relief",
+   "killed by snake bite or lightning",
+   "விபத்தில் இறந்தால் எவ்வளவு",
+   "விபத்து மரண நிவாரணம்"
+  ]
+ },
+ {
+  "id": "21.5",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 50,000 for losing one hand or one leg, and Rs 1 lakh for losing two limbs or the sight of both eyes. The 2026-27 policy note gives Rs 20,000 to Rs 1 lakh, by type of injury.",
+  "ta": "ஒரு கை அல்லது ஒரு கால் இழந்தால் ரூ.50,000. இரண்டு கை, கால் அல்லது இரு கண் பார்வை இழந்தால் ரூ.1 லட்சம். 2026-27 கொள்கைக் குறிப்பின்படி காயத்தைப் பொறுத்து ரூ.20,000 முதல் ரூ.1 லட்சம் வரை.",
+  "quote": "f) Loss of one hand or one leg 50,000",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "lost one hand in an accident",
+   "lost a leg",
+   "lost sight in both eyes",
+   "accident injury relief",
+   "விபத்தில் ஒரு கை இழந்தால்",
+   "கால் போய்விட்டது",
+   "கண் பார்வை இழந்தால்",
+   "விபத்துக் காயத்துக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.6",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 50,000 for paralysis.",
+  "ta": "பக்கவாதத்துக்கு ரூ.50,000.",
+  "quote": "Paralysis has been included in accident relief category and a sum of Rs.50,000/- is given as assistance",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "member is paralysed",
+   "stroke",
+   "பக்கவாதம் வந்தால் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.7",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 1,250 to Rs 6,750 a year, depending on the course and hostel stay, from ITI or polytechnic up to postgraduate professional courses.",
+  "ta": "படிப்பையும் விடுதியையும் பொறுத்து ஆண்டுக்கு ரூ.1,250 முதல் ரூ.6,750 வரை. ஐடிஐ, பாலிடெக்னிக் முதல் முதுநிலைத் தொழிற்படிப்பு வரை.",
+  "quote": "From Rs.1,250 to Rs.6,750 per year to the boys and girls pursuing education",
+  "file": "16-21-tn-pensions-policy-2026-27.pdf",
+  "page": 51,
+  "asks": [
+   "education help for a member's children",
+   "amount for son's college",
+   "ITI or polytechnic student amount",
+   "பிள்ளைகள் படிப்புக்கு எவ்வளவு",
+   "மகன் கல்லூரிக்கு உதவி",
+   "கல்வி உதவித்தொகை"
+  ]
+ },
+ {
+  "id": "21.8",
+  "schemes": [
+   21
+  ],
+  "en": "Day scholars: Rs 1,750 a year for boys and Rs 2,250 for girls in a bachelor degree. Hostel students: Rs 2,000 for boys and Rs 2,500 for girls.",
+  "ta": "இளநிலைப் பட்டப்படிப்புக்கு ஆண்டுக்கு: வீட்டிலிருந்து செல்லும் மாணவருக்கு ரூ.1,750, மாணவிக்கு ரூ.2,250; விடுதி மாணவருக்கு ரூ.2,000, மாணவிக்கு ரூ.2,500.",
+  "quote": "Bachelor Degree (per year) 1,750 2,250 2,000 2,500",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "amount for a bachelor degree",
+   "daughter studying BSc or BA",
+   "degree student hosteller",
+   "பட்டப்படிப்புக்கு எவ்வளவு",
+   "மகள் பி.எஸ்சி படிக்கிறாள்"
+  ]
+ },
+ {
+  "id": "21.9",
+  "schemes": [
+   21
+  ],
+  "en": "Law, engineering and similar courses, a year: Rs 2,250 for boys and Rs 2,750 for girls; in a hostel, Rs 4,250 for boys and Rs 4,750 for girls.",
+  "ta": "சட்டம், பொறியியல் போன்ற படிப்புகளுக்கு ஆண்டுக்கு: மாணவருக்கு ரூ.2,250, மாணவிக்கு ரூ.2,750; விடுதியில் தங்கினால் மாணவருக்கு ரூ.4,250, மாணவிக்கு ரூ.4,750.",
+  "quote": "Professional Courses (law, Engineering etc) (per year) 2,250 2,750 4,250 4,750",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "amount for engineering student",
+   "law college student",
+   "பொறியியல் படிப்புக்கு எவ்வளவு",
+   "சட்டப் படிப்பு"
+  ]
+ },
+ {
+  "id": "21.10",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 1,000 a month while the member can't work because of an illness such as TB, cancer, HIV/AIDS, dialysis, heart or kidney disease. A government doctor must certify it.",
+  "ta": "காசநோய், புற்றுநோய், HIV/எய்ட்ஸ், டயாலிசிஸ், இதயம் அல்லது சிறுநீரக நோய் போன்றவற்றால் வேலை செய்ய முடியாத காலத்தில் மாதம் ரூ.1,000. அரசு மருத்துவர் சான்று வேண்டும்.",
+  "quote": "temporary incapacitation from listed diseases Rs.1,000 per month",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "member has cancer or TB",
+   "monthly help during illness",
+   "kidney dialysis",
+   "cannot work because of disease",
+   "புற்றுநோய் வந்தால் உதவி",
+   "நோயால் வேலை செய்ய முடியவில்லை மாத உதவி",
+   "காசநோய்"
+  ]
+ },
+ {
+  "id": "21.11",
+  "schemes": [
+   21
+  ],
+  "en": "Only a Government Medical Officer can issue it, even if the treatment was in a private hospital.",
+  "ta": "அரசு மருத்துவ அலுவலர் மட்டுமே தர முடியும்; தனியார் மருத்துவமனையில் சிகிச்சை பெற்றாலும் இதே விதிதான்.",
+  "quote": "Only Government Medical Officer can issue the certificate",
+  "file": "21-cmupt-instructions.pdf",
+  "page": null,
+  "asks": [
+   "can a private doctor give the medical certificate",
+   "who issues the illness certificate",
+   "தனியார் மருத்துவர் சான்றிதழ் தரலாமா",
+   "நோய்ச் சான்று யார் தருவார்"
+  ]
+ },
+ {
+  "id": "21.12",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 1,200 a month from age 60, for landless agricultural labourers who are destitute and have fixed assets of Rs 1 lakh or less.",
+  "ta": "60 வயது முதல் மாதம் ரூ.1,200. ஆதரவற்ற, நிலமற்ற விவசாயத் தொழிலாளிக்கு, சொத்து ரூ.1 லட்சத்துக்கு மேல் இல்லாவிட்டால்.",
+  "quote": "old age pension Rs.1,200 per month",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "old age pension for members",
+   "pension after 60 for farm labourer member",
+   "உறுப்பினருக்கு 60 வயதுக்குப் பிறகு ஓய்வூதியம் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.13",
+  "schemes": [
+   21
+  ],
+  "en": "Age 18 to 65. Small and marginal farmers and tenants who farm up to 2.5 acres of wet land or 5 acres of dry land themselves, agricultural labourers, and inland fishing and plantation workers.",
+  "ta": "வயது 18 முதல் 65. தாமே பயிர் செய்யும், 2.5 ஏக்கர் நன்செய் அல்லது 5 ஏக்கர் புன்செய் வரை உள்ள சிறு, குறு, குத்தகை விவசாயிகள்; விவசாயத் தொழிலாளர்கள்; உள்நாட்டு மீன்பிடி, தோட்டத் தொழிலாளர்கள்.",
+  "quote": "wet land not exceeding 2.50 acres or dry land not exceeding 5.00 acres",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "who can be a member",
+   "land limit for membership",
+   "age limit for members",
+   "யார் உறுப்பினராகலாம்",
+   "நில வரம்பு எவ்வளவு",
+   "உறுப்பினர் வயது வரம்பு"
+  ]
+ },
+ {
+  "id": "21.14",
+  "schemes": [
+   21
+  ],
+  "en": "Non-earning family members: wife or husband, children, parents, and a dead son's wife and children.",
+  "ta": "வருமானம் இல்லாத குடும்பத்தினர்: கணவர் அல்லது மனைவி, பிள்ளைகள், பெற்றோர், இறந்த மகனின் மனைவி மற்றும் பிள்ளைகள்.",
+  "quote": "Non-earning members of the family of registered farmer member",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "who counts as a dependant",
+   "can my parents be dependants",
+   "சார்ந்தவர்கள் யார்",
+   "பெற்றோரைச் சேர்க்கலாமா"
+  ]
+ },
+ {
+  "id": "21.15",
+  "schemes": [
+   21
+  ],
+  "en": "Yes. The education help is given even if the student gets help from another government scheme.",
+  "ta": "ஆம். வேறு அரசுத் திட்டத்தில் உதவி பெற்றாலும் இந்தக் கல்வி உதவியும் கிடைக்கும்.",
+  "quote": "Educational assistance can be availed under the scheme even if being obtained under other scheme",
+  "file": "21-cmupt.html",
+  "page": null,
+  "asks": [
+   "can we get education help along with another scholarship",
+   "வேறு உதவித்தொகை வாங்கினாலும் கல்வி உதவி கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "21.16",
+  "schemes": [
+   21
+  ],
+  "en": "Yes. The family's education and marriage help goes on after the member's death.",
+  "ta": "ஆம். உறுப்பினர் இறந்த பிறகும் குடும்பத்துக்குக் கல்வி, திருமண உதவி தொடரும்.",
+  "quote": "Educational and marriage assistance are continuously given to the dependents even after the death of main member",
+  "file": "16-21-tn-pensions-policy-2026-27.pdf",
+  "page": 51,
+  "asks": [
+   "do the children still get help after the member dies",
+   "உறுப்பினர் இறந்த பிறகும் பிள்ளைகளுக்கு உதவி கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "21.17",
+  "schemes": [
+   21
+  ],
+  "en": "Rs 1,000 a month until age 18, for the children of a member who died due to HIV.",
+  "ta": "HIV காரணமாக இறந்த உறுப்பினரின் பிள்ளைகளுக்கு 18 வயது வரை மாதம் ரூ.1,000.",
+  "quote": "orphan children of a member who died due to HIV Rs.1,000 per month till age 18",
+  "file": "16-21-tn-pensions-policy-2026-27-extract.txt",
+  "page": 52,
+  "asks": [
+   "help for orphan children",
+   "அனாதைக் குழந்தைகளுக்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "21.18",
+  "schemes": [
+   21
+  ],
+  "en": "Accident relief: application, member card, First Information Report, and for a death, the death certificate and post-mortem report. Send it to the Special Tahsildar (SSS).",
+  "ta": "விபத்து நிவாரணத்துக்கு: விண்ணப்பம், உறுப்பினர் அட்டை, காவல்துறை முதல் தகவல் அறிக்கை (FIR); மரணம் என்றால் இறப்புச் சான்றிதழும் பிரேதப் பரிசோதனை அறிக்கையும். சமூகப் பாதுகாப்புத் திட்ட வட்டாட்சியரிடம் தர வேண்டும்.",
+  "quote": "3) First Information Report 4) Death Certificate, Post Mortem Report",
+  "file": "21-tiruvarur-cmupt-documents.txt",
+  "page": null,
+  "asks": [
+   "documents for accident claim",
+   "is an FIR needed",
+   "விபத்து நிவாரணத்துக்கு என்ன ஆவணங்கள்",
+   "எஃப்ஐஆர் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "21.19",
+  "schemes": [
+   21
+  ],
+  "en": "Marriage help: application, member card and age certificate. Education help: application, member card and bonafide certificate from the college.",
+  "ta": "திருமண உதவிக்கு: விண்ணப்பம், உறுப்பினர் அட்டை, வயதுச் சான்று. கல்வி உதவிக்கு: விண்ணப்பம், உறுப்பினர் அட்டை, கல்லூரி படிப்புச் சான்றிதழ்.",
+  "quote": "Marriage assistance: 1) Application 2) Token or Certificate for registration as member 3) Age Certificate",
+  "file": "21-tiruvarur-cmupt-documents.txt",
+  "page": null,
+  "asks": [
+   "documents for marriage help",
+   "documents for education help",
+   "திருமண உதவிக்கு என்ன ஆவணங்கள்",
+   "கல்வி உதவிக்கு என்ன ஆவணங்கள்"
+  ]
+ },
+ {
+  "id": "22.1",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Rs 1,000 a month, paid into the student's bank account until the first degree, diploma or ITI course is finished.",
+  "ta": "மாதம் ரூ.1,000. முதல் பட்டப்படிப்பு, டிப்ளமோ அல்லது ஐடிஐ முடியும் வரை மாணவர் வங்கிக் கணக்கில் வரும்.",
+  "quote": "An educational incentive of Rs 1,000 per month will be directly credited to the student's bank account",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "how much a month",
+   "until when is the money paid",
+   "for how many years",
+   "மாதம் எவ்வளவு",
+   "எவ்வளவு காலம் பணம் கிடைக்கும்",
+   "எப்போது வரை",
+   "monthly help for a government school student in college",
+   "is there money every month for studying in college",
+   "அரசுப் பள்ளியில் படித்தவருக்குக் கல்லூரியில் மாதம் உதவித்தொகை உண்டா",
+   "கல்லூரி படிக்க மாதம் எவ்வளவு கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "22.2",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Yes. Every eligible student in the family can get it. There is no limit on the number.",
+  "ta": "ஆம். குடும்பத்தில் தகுதியுள்ள எல்லா மாணவர்களுக்கும் கிடைக்கும். எண்ணிக்கை வரம்பு இல்லை.",
+  "quote": "All eligible students from the same family may apply and receive benefits",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "can two sisters or brothers both get it",
+   "how many from one family",
+   "three children in college",
+   "அக்கா தங்கை இருவருக்கும் கிடைக்குமா",
+   "ஒரு வீட்டில் எத்தனை பேருக்கு",
+   "மூன்று பேரும் படித்தால்",
+   "two sisters both in college"
+  ]
+ },
+ {
+  "id": "22.3",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Yes, students with other scholarships can also get it.",
+  "ta": "ஆம், வேறு உதவித்தொகை பெறுபவர்களுக்கும் கிடைக்கும்.",
+  "quote": "Students receiving scholarships under other schemes are also eligible to benefit under this scheme",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "can I get it with another scholarship",
+   "I already receive a scholarship",
+   "வேறு உதவித்தொகை வாங்கினாலும் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "22.4",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "No income limit.",
+  "ta": "வருமான வரம்பு இல்லை.",
+  "quote": "There is no upper limit on the annual family income",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "is there a family income limit",
+   "parents earn well",
+   "வருமான வரம்பு உண்டா",
+   "பெற்றோர் வருமானம் அதிகம்"
+  ]
+ },
+ {
+  "id": "22.5",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "No. Distance and correspondence courses, and unrecognised colleges, are not covered.",
+  "ta": "இல்லை. தொலைதூரக் கல்வி, அஞ்சல் வழிக் கல்வி, அங்கீகாரம் இல்லாத கல்லூரிகளுக்குக் கிடைக்காது.",
+  "quote": "through distance education or correspondence courses, or studying in unrecognised educational institutions, are not eligible",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "distance education",
+   "correspondence course",
+   "unrecognised college",
+   "தொலைதூரக் கல்வியில் படித்தால் கிடைக்குமா",
+   "அங்கீகாரம் இல்லாத கல்லூரி"
+  ]
+ },
+ {
+  "id": "22.6",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "On the UMIS portal, through your own college.",
+  "ta": "UMIS இணையதளத்தில், உங்கள் கல்லூரி மூலம்.",
+  "quote": "apply in the UMIS portal through Higher EducationInstitutions",
+  "file": "22-25-tn-social-welfare-charter-2025-26.pdf",
+  "page": 6,
+  "asks": [
+   "which portal to apply on",
+   "where to apply",
+   "do I apply myself or through the college",
+   "எந்த இணையதளத்தில் விண்ணப்பிப்பது",
+   "கல்லூரி மூலமா விண்ணப்பிக்க வேண்டும்"
+  ]
+ },
+ {
+  "id": "22.7",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Yes. ITI students who left school after Class 8, 9 or 10 are also covered.",
+  "ta": "ஆம். 8, 9 அல்லது 10-ம் வகுப்புடன் பள்ளியை விட்டு ஐடிஐ சேர்ந்தவர்களுக்கும் கிடைக்கும்.",
+  "quote": "Students who studied up to Class 8, Class 9 or Class 10 and are pursuing courses in Industrial Training Institutes (ITIs) are also eligible",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "ITI student",
+   "joined ITI after class 10",
+   "left school after class 8",
+   "ஐடிஐ மாணவருக்குக் கிடைக்குமா",
+   "10-ம் வகுப்பு முடித்து ஐடிஐ சேர்ந்தால்"
+  ]
+ },
+ {
+  "id": "22.8",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Government-aided schools count only if you studied in Tamil medium from Class 6 to 12.",
+  "ta": "அரசு உதவி பெறும் பள்ளியில் 6 முதல் 12 வரை தமிழ் வழியில் படித்திருந்தால் மட்டுமே கிடைக்கும்.",
+  "quote": "6 to 12 in Tamil medium in Government-aided schools",
+  "file": "22-23-chengalpattu-student-schemes-2026.txt",
+  "page": null,
+  "asks": [
+   "I studied in an aided school",
+   "English medium aided school",
+   "அரசு உதவி பெறும் பள்ளியில் படித்தேன்",
+   "ஆங்கில வழியில் படித்தால்"
+  ]
+ },
+ {
+  "id": "22.9",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Yes, if you studied Classes 6 to 8 in a private school under the Right to Education quota and Classes 9 to 12 in a government school.",
+  "ta": "ஆம், 6 முதல் 8 வரை தனியார் பள்ளியில் RTE ஒதுக்கீட்டிலும், 9 முதல் 12 வரை அரசுப் பள்ளியிலும் படித்திருந்தால் கிடைக்கும்.",
+  "quote": "in private school under Right to Education (RTE) and then studied 9th to 12th standard in government school",
+  "file": "22-25-tn-social-welfare-charter-2025-26.pdf",
+  "page": 6,
+  "asks": [
+   "studied in a private school first then government school",
+   "RTE student",
+   "முதலில் தனியார் பள்ளி பிறகு அரசுப் பள்ளி",
+   "ஆர்டிஇ மாணவர்"
+  ]
+ },
+ {
+  "id": "22.10",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "No. It is only for the first higher education course, so a second course such as an MA after a BA is not covered.",
+  "ta": "இல்லை. முதல் உயர்கல்விப் படிப்புக்கு மட்டுமே. பி.ஏ. முடித்து எம்.ஏ. போன்ற இரண்டாவது படிப்புக்குக் கிடைக்காது.",
+  "quote": "for the first higher education course only",
+  "file": "22-25-tn-social-welfare-charter-2025-26.pdf",
+  "page": 6,
+  "asks": [
+   "is it given for a postgraduate course",
+   "second degree",
+   "MA after BA",
+   "முதுநிலைப் படிப்புக்குக் கிடைக்குமா",
+   "இரண்டாவது படிப்புக்கு"
+  ]
+ },
+ {
+  "id": "22.11",
+  "schemes": [
+   22,
+   23
+  ],
+  "en": "Contact the District Social Welfare Officer or the Extension Officer (Social Welfare).",
+  "ta": "மாவட்டச் சமூக நல அலுவலர் அல்லது சமூக நல விரிவாக்க அலுவலரை அணுகுங்கள்.",
+  "quote": "District Social Welfare Officers.",
+  "file": "22-25-tn-social-welfare-charter-2025-26.pdf",
+  "page": 6,
+  "asks": [
+   "whom to contact for a problem",
+   "money is not coming, which officer",
+   "complaint",
+   "யாரை அணுகுவது",
+   "புகார் எங்கே சொல்வது"
+  ]
+ },
+ {
+  "id": "22.12",
+  "schemes": [
+   22
+  ],
+  "en": "Aadhaar card, school transfer certificate, and a savings account linked to your Aadhaar and mobile number.",
+  "ta": "ஆதார் அட்டை, பள்ளி மாற்றுச் சான்றிதழ், ஆதார் மற்றும் கைப்பேசி எண்ணுடன் இணைந்த சேமிப்புக் கணக்கு.",
+  "quote": "Students must submit their Aadhaar card and transfer certificate",
+  "file": "22-mayiladuthurai-pudhumai-penn-2022.txt",
+  "page": null,
+  "asks": [
+   "documents needed",
+   "is a transfer certificate needed",
+   "என்ன ஆவணங்கள் வேண்டும்",
+   "மாற்றுச் சான்றிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "24.1",
+  "schemes": [
+   24
+  ],
+  "en": "Tuition fee, special fee, exam fee, book money and non-refundable compulsory fees. Hostel students also get Rs 400 a month.",
+  "ta": "கல்விக் கட்டணம், சிறப்புக் கட்டணம், தேர்வுக் கட்டணம், புத்தகப் பணம், கட்டாயக் கட்டணங்கள். விடுதி மாணவர்களுக்கு மாதம் ரூ.400 கூடுதலாக.",
+  "quote": "tuition fee and special fee are sanctioned as fixed for the Government educational institutions",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "what does the scholarship cover",
+   "which fees are paid",
+   "is book money given",
+   "உதவித்தொகையில் என்னென்ன கிடைக்கும்",
+   "எந்தக் கட்டணங்கள் தரப்படும்",
+   "புத்தகப் பணம் உண்டா"
+  ]
+ },
+ {
+  "id": "24.2",
+  "schemes": [
+   24
+  ],
+  "en": "Rs 4,000 a year (Rs 400 a month for 10 months), for boarding and lodging in a hostel attached to the college.",
+  "ta": "கல்லூரி விடுதியில் உணவு, தங்குமிடத்துக்கு ஆண்டுக்கு ரூ.4,000 (மாதம் ரூ.400 வீதம் 10 மாதங்கள்).",
+  "quote": "at the enhanced rate of Rs.4000/-per year (Rs.400/- per month for 10 months in a year)",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "hostel student amount",
+   "boarding and lodging charges",
+   "விடுதி மாணவருக்கு எவ்வளவு",
+   "உணவு தங்குமிடச் செலவுக்கு எவ்வளவு",
+   "money for staying in the hostel"
+  ]
+ },
+ {
+  "id": "24.3",
+  "schemes": [
+   24
+  ],
+  "en": "Parents' income of Rs 2.5 lakh a year or less for ITI, diploma, professional, postgraduate and PhD courses.",
+  "ta": "ஐடிஐ, டிப்ளமோ, தொழிற்படிப்பு, முதுநிலை, முனைவர் படிப்புக்குப் பெற்றோர் வருமானம் ஆண்டுக்கு ரூ.2.5 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "Annual parental income should not exceed Rs.2.5 lakh to avail this scholarship",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "parents income limit",
+   "income limit for engineering or diploma",
+   "வருமான வரம்பு எவ்வளவு",
+   "பெற்றோர் வருமானம் எவ்வளவு இருக்கலாம்"
+  ]
+ },
+ {
+  "id": "24.4",
+  "schemes": [
+   24
+  ],
+  "en": "No income limit for a three-year degree in a government or aided college.",
+  "ta": "அரசு அல்லது உதவி பெறும் கல்லூரியில் மூன்று ஆண்டுப் பட்டப்படிப்புக்கு வருமான வரம்பு இல்லை.",
+  "quote": "parent/guardian annual income: No ceiling",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "income limit for BA or BSc",
+   "three year degree free education",
+   "பி.ஏ., பி.எஸ்சி. படிப்புக்கு வருமான வரம்பு உண்டா",
+   "இலவசக் கல்வி"
+  ]
+ },
+ {
+  "id": "24.5",
+  "schemes": [
+   24
+  ],
+  "en": "On the Unified State Scholarship Portal at umis.tn.gov.in, with your UMIS ID and a bank account linked to Aadhaar.",
+  "ta": "umis.tn.gov.in தளத்தில், உங்கள் UMIS எண்ணும் ஆதாருடன் இணைந்த வங்கிக் கணக்கும் கொண்டு விண்ணப்பிக்க வேண்டும்.",
+  "quote": "must apply through the Unified State Scholarship Portal (USSP) linked to the official site: https://umis.tn.gov.in",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "which website to apply on",
+   "how to apply",
+   "what do I need to apply",
+   "எந்த இணையதளத்தில் விண்ணப்பிப்பது",
+   "எப்படி விண்ணப்பிப்பது",
+   "எந்த இணையதளத்தில் விண்ணப்பிக்க வேண்டும்",
+   "which portal"
+  ]
+ },
+ {
+  "id": "24.6",
+  "schemes": [
+   24
+  ],
+  "en": "For Class 11 and 12 in government and aided schools, tuition and special fees are waived. Exam fees are paid back for MBC and DNC students without conditions, and for BC English-medium students if the parents earn Rs 2.5 lakh or less.",
+  "ta": "அரசு, உதவி பெறும் பள்ளிகளில் 11, 12-ம் வகுப்புக்குக் கல்விக் கட்டணம், சிறப்புக் கட்டணம் இல்லை. தேர்வுக் கட்டணம் MBC, DNC மாணவர்களுக்கு நிபந்தனையின்றியும், ஆங்கில வழி BC மாணவர்களுக்குப் பெற்றோர் வருமானம் ரூ.2.5 லட்சத்துக்குள் இருந்தாலும் திருப்பித் தரப்படும்.",
+  "quote": "For Most Backward Classes and Denotified Communities students examination fee is reimbursed without any condition",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "class 11 and 12 exam fee",
+   "plus two student fee",
+   "MBC school student exam fee",
+   "11, 12-ம் வகுப்புத் தேர்வுக் கட்டணம்",
+   "பிளஸ் டூ மாணவர் கட்டணம்"
+  ]
+ },
+ {
+  "id": "24.7",
+  "schemes": [
+   24
+  ],
+  "en": "Straight into the student's bank account that is linked to Aadhaar.",
+  "ta": "ஆதாருடன் இணைந்த மாணவரின் வங்கிக் கணக்குக்கு நேரடியாக வரும்.",
+  "quote": "directly credited to the students' Aadhaar-linked bank accounts",
+  "file": "24-bc-mbc-scholarships.txt",
+  "page": null,
+  "asks": [
+   "how is the scholarship paid",
+   "which account",
+   "பணம் எப்படி வரும்",
+   "எந்தக் கணக்கில் வரும்"
+  ]
+ },
+ {
+  "id": "25.1",
+  "schemes": [
+   25
+  ],
+  "en": "Rs 50,000 as a fixed deposit for a family with one girl.",
+  "ta": "ஒரே பெண் குழந்தை உள்ள குடும்பத்துக்கு ரூ.50,000 வைப்புத்தொகை.",
+  "quote": "A deposit certificate of Rs 50,000 is provided for one girl child",
+  "file": "25-coimbatore-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "amount for one girl child",
+   "only daughter deposit",
+   "ஒரு பெண் குழந்தைக்கு எவ்வளவு",
+   "ஒரே மகளுக்கு வைப்புத்தொகை"
+  ]
+ },
+ {
+  "id": "25.2",
+  "schemes": [
+   25
+  ],
+  "en": "Rs 25,000 each for a family with two girls.",
+  "ta": "இரண்டு பெண் குழந்தைகள் இருந்தால் ஒவ்வொருவருக்கும் ரூ.25,000.",
+  "quote": "Rs 25,000 each for two girl children",
+  "file": "25-coimbatore-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "amount for two girls",
+   "deposit for each of two daughters",
+   "இரண்டு பெண் குழந்தைகளுக்கு எவ்வளவு",
+   "ஒவ்வொருவர் பேரிலும் எவ்வளவு"
+  ]
+ },
+ {
+  "id": "25.3",
+  "schemes": [
+   25
+  ],
+  "en": "At 18, with interest, if she has appeared for the Class 10 public exam.",
+  "ta": "18 வயது ஆனதும் வட்டியுடன் கிடைக்கும். அதற்குப் பத்தாம் வகுப்புப் பொதுத் தேர்வு எழுதியிருக்க வேண்டும்.",
+  "quote": "will be paid when the girl child attains 18 years of age, provided she has appeared for the Class 10 public examination",
+  "file": "25-coimbatore-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "when will she get the money",
+   "at what age is the deposit paid",
+   "must she write the class 10 exam",
+   "பணம் எப்போது கிடைக்கும்",
+   "எந்த வயதில் எடுக்கலாம்",
+   "பத்தாம் வகுப்பு எழுத வேண்டுமா",
+   "when can the deposit be withdrawn",
+   "முதிர்வுத் தொகை எப்போது கிடைக்கும்",
+   "எந்த வயதில் பணம் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "25.4",
+  "schemes": [
+   25
+  ],
+  "en": "Rs 1,800 every year from the 6th year of the deposit, for her education.",
+  "ta": "வைப்புத்தொகையின் 6-வது ஆண்டிலிருந்து ஆண்டுதோறும் ரூ.1,800, படிப்புச் செலவுக்காக.",
+  "quote": "annual incentive of Rs.1800 is given to the girl child every year from the 6th year of deposit",
+  "file": "25-girl-child.html",
+  "page": null,
+  "asks": [
+   "yearly incentive",
+   "money every year for school",
+   "annual amount before 18",
+   "ஆண்டுதோறும் எவ்வளவு",
+   "படிப்புச் செலவுக்கு வருடம் எவ்வளவு",
+   "ஒவ்வொரு வருடமும் எவ்வளவு கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "25.5",
+  "schemes": [
+   25
+  ],
+  "en": "Within three years of the birth. With two girls, within three years of the second girl's birth.",
+  "ta": "குழந்தை பிறந்து மூன்று ஆண்டுகளுக்குள். இரண்டு பெண்கள் என்றால் இரண்டாவது குழந்தை பிறந்து மூன்று ஆண்டுகளுக்குள்.",
+  "quote": "within three years from the birth of the second girl child",
+  "file": "25-chengalpattu-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "last date to apply",
+   "until what age of the child can we apply",
+   "time limit",
+   "எத்தனை வயதுக்குள் விண்ணப்பிக்க வேண்டும்",
+   "கால வரம்பு",
+   "கடைசித் தேதி",
+   "எப்போது வரை விண்ணப்பிக்கலாம்",
+   "குழந்தை பிறந்து எத்தனை வருடத்துக்குள்"
+  ]
+ },
+ {
+  "id": "25.6",
+  "schemes": [
+   25
+  ],
+  "en": "Family income of Rs 1.2 lakh a year or less.",
+  "ta": "குடும்ப வருமானம் ஆண்டுக்கு ரூ.1.2 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "The annual income of the family should not exceed Rs 1,20,000",
+  "file": "25-chengalpattu-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "family income limit",
+   "வருமான வரம்பு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "25.7",
+  "schemes": [
+   25
+  ],
+  "en": "Yes. One parent must have been sterilised before the age of 49.",
+  "ta": "ஆம். பெற்றோரில் ஒருவர் 49 வயதுக்கு முன் குடும்பக் கட்டுப்பாடு அறுவை சிகிச்சை செய்திருக்க வேண்டும்.",
+  "quote": "must have undergone sterilisation before attaining the age of 49 years",
+  "file": "25-chengalpattu-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "is family planning operation compulsory",
+   "sterilisation age limit",
+   "குடும்பக் கட்டுப்பாடு கட்டாயமா",
+   "அறுவை சிகிச்சை எந்த வயதுக்குள்",
+   "எந்த வயதுக்குள் கருத்தடை செய்திருக்க வேண்டும்"
+  ]
+ },
+ {
+  "id": "25.8",
+  "schemes": [
+   25
+  ],
+  "en": "No. A family with a boy can't get it, and it can't adopt a boy later either.",
+  "ta": "இல்லை. ஆண் குழந்தை உள்ள குடும்பத்துக்குக் கிடைக்காது. பின்னாளில் ஆண் குழந்தையைத் தத்தெடுக்கவும் கூடாது.",
+  "quote": "The family should not have a male child",
+  "file": "25-chengalpattu-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "we have one boy and one girl",
+   "can we adopt a son later",
+   "ஆண் குழந்தை இருந்தால் கிடைக்குமா",
+   "ஆண் குழந்தை தத்தெடுக்கலாமா"
+  ]
+ },
+ {
+  "id": "25.9",
+  "schemes": [
+   25
+  ],
+  "en": "Through an e-Sevai centre.",
+  "ta": "இ-சேவை மையம் மூலம்.",
+  "quote": "must be submitted through an e-Sevai Centre",
+  "file": "25-chengalpattu-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "where to apply",
+   "whom to contact",
+   "எங்கே விண்ணப்பிப்பது"
+  ]
+ },
+ {
+  "id": "25.10",
+  "schemes": [
+   25
+  ],
+  "en": "Deposit certificate, Class 10 mark sheet, Aadhaar card, bank passbook copy and two photos, given to the Social Welfare Extension Officer.",
+  "ta": "வைப்புச் சான்றிதழ், பத்தாம் வகுப்பு மதிப்பெண் சான்றிதழ், ஆதார், வங்கிப் புத்தக நகல், இரண்டு புகைப்படங்கள். சமூக நல விரிவாக்க அலுவலரிடம் தர வேண்டும்.",
+  "quote": "submit the deposit certificate, Class 10 mark sheet, Aadhaar card, bank passbook copy",
+  "file": "25-coimbatore-girl-child-2026.txt",
+  "page": null,
+  "asks": [
+   "documents to get the maturity amount",
+   "how to claim the money at 18",
+   "முதிர்வுத் தொகை பெற என்ன ஆவணங்கள்",
+   "18 வயதில் பணம் பெறுவது எப்படி"
+  ]
+ },
+ {
+  "id": "25.11",
+  "schemes": [
+   25
+  ],
+  "en": "One month is the probable time.",
+  "ta": "சுமார் ஒரு மாதம் ஆகலாம்.",
+  "quote": "Probable time limit for processing applications One month",
+  "file": "22-25-tn-social-welfare-charter-2025-26.pdf",
+  "page": 34,
+  "asks": [
+   "how long does the application take",
+   "விண்ணப்பம் முடிய எவ்வளவு நாள் ஆகும்"
+  ]
+ },
+ {
+  "id": "26.1",
+  "schemes": [
+   26
+  ],
+  "en": "Up to Rs 18,000 for a first or second child: Rs 14,000 in cash and two nutrition kits worth Rs 2,000 each. PM Matru Vandana money is part of this total for a first child and for a second child who is a girl.",
+  "ta": "முதல் அல்லது இரண்டாவது குழந்தைக்கு ரூ.18,000 வரை: ரூ.14,000 பணமும் தலா ரூ.2,000 மதிப்புள்ள இரண்டு ஊட்டச்சத்துப் பெட்டகங்களும். முதல் குழந்தைக்கும், பெண்ணாகப் பிறக்கும் இரண்டாவது குழந்தைக்கும் பிரதமரின் மாத்ரு வந்தனா பணம் இந்தத் தொகையில் அடங்கும்.",
+  "quote": "eligible beneficiaries receive financial assistance of up to Rs.18,000/- in phased installments",
+  "file": "26-tn-health-policy-2026-27.pdf",
+  "page": 333,
+  "asks": [
+   "total amount",
+   "how much cash",
+   "how much for the first pregnancy",
+   "amount for a second baby",
+   "மொத்தம் எவ்வளவு",
+   "முதல் பிரசவத்துக்கு எவ்வளவு",
+   "இரண்டாவது குழந்தைக்கு எவ்வளவு",
+   "எவ்வளவு பணம் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "26.2",
+  "schemes": [
+   26
+  ],
+  "en": "Rs 8,000 in all: two nutrition kits worth Rs 2,000 each and Rs 4,000 after the fourth month from delivery. This is for third and later births, and for mothers from other states.",
+  "ta": "மொத்தம் ரூ.8,000: தலா ரூ.2,000 மதிப்புள்ள இரண்டு பெட்டகங்களும், பிரசவமாகி நான்கு மாதத்துக்குப் பிறகு ரூ.4,000-ம். மூன்றாவது மற்றும் அடுத்த பிரசவங்களுக்கும், வேறு மாநிலத்திலிருந்து வந்த தாய்மார்களுக்கும் இந்தத் தொகை.",
+  "quote": "Higher Order Birth mothers & Migrant mothers from other state",
+  "file": "26-tn-health-policy-2026-27.pdf",
+  "page": 333,
+  "asks": [
+   "third child amount",
+   "mother from another state",
+   "migrant mother amount",
+   "மூன்றாவது குழந்தைக்கு எவ்வளவு",
+   "வேறு மாநிலத் தாய்க்கு எவ்வளவு",
+   "வெளி மாநிலத் தாய்க்கு எவ்வளவு"
+  ]
+ },
+ {
+  "id": "26.3",
+  "schemes": [
+   26
+  ],
+  "en": "The first kit in the 3rd month of pregnancy and the second in the 6th month.",
+  "ta": "முதல் பெட்டகம் கர்ப்பத்தின் 3-வது மாதம், இரண்டாவது பெட்டகம் 6-வது மாதம்.",
+  "quote": "Term of Installment 3rd month of pregnancy Nutrition Kit-1",
+  "file": "26-tn-health-policy-2026-27.pdf",
+  "page": 333,
+  "asks": [
+   "when is the nutrition kit given",
+   "first kit month",
+   "second kit month",
+   "how many kits",
+   "ஊட்டச்சத்துப் பெட்டகம் எப்போது கிடைக்கும்",
+   "முதல் பெட்டகம் எந்த மாதம்",
+   "எத்தனை பெட்டகம்"
+  ]
+ },
+ {
+  "id": "26.4",
+  "schemes": [
+   26
+  ],
+  "en": "Rs 6,000 in the 4th month of pregnancy, Rs 6,000 after the 4th month from delivery and Rs 2,000 after the 9th month from delivery, for a first or second child.",
+  "ta": "முதல் அல்லது இரண்டாவது குழந்தைக்கு: கர்ப்பத்தின் 4-வது மாதம் ரூ.6,000, பிரசவமாகி 4-வது மாதத்துக்குப் பிறகு ரூ.6,000, 9-வது மாதத்துக்குப் பிறகு ரூ.2,000.",
+  "quote": "2nd Installment After 4th month of delivery",
+  "file": "26-tn-health-policy-2026-27.pdf",
+  "page": 333,
+  "asks": [
+   "when are the instalments paid",
+   "how much is the first instalment",
+   "how many instalments",
+   "money after delivery",
+   "தவணைகள் எப்போது வரும்",
+   "முதல் தவணை எவ்வளவு",
+   "எத்தனை தவணை",
+   "பிரசவத்துக்குப் பிறகு எப்போது பணம்",
+   "when does the money come after delivery"
+  ]
+ },
+ {
+  "id": "26.5",
+  "schemes": [
+   26
+  ],
+  "en": "Yes, in private hospitals that are empanelled, or approved private medical colleges that give a free delivery.",
+  "ta": "ஆம், அரசுடன் இணைந்த தனியார் மருத்துவமனைகளிலும், இலவசப் பிரசவம் தரும் அனுமதி பெற்ற தனியார் மருத்துவக் கல்லூரிகளிலும் பிரசவித்தால் கிடைக்கும்.",
+  "quote": "Deliveries conducted in all empaneled private hospitals are also eligible for complete benefits",
+  "file": "26-mrmbs-erode.html",
+  "page": null,
+  "asks": [
+   "delivery in a private hospital",
+   "தனியார் மருத்துவமனையில் பிரசவித்தால் கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "26.6",
+  "schemes": [
+   26
+  ],
+  "en": "The mother should be 19 or older.",
+  "ta": "தாய்க்கு 19 வயது நிறைந்திருக்க வேண்டும்.",
+  "quote": "The pregnant mother should be of age 19 years and above",
+  "file": "26-mrmbs-erode.html",
+  "page": null,
+  "asks": [
+   "minimum age of the mother",
+   "age limit",
+   "தாயின் வயது எவ்வளவு இருக்க வேண்டும்"
+  ]
+ },
+ {
+  "id": "26.7",
+  "schemes": [
+   26
+  ],
+  "en": "Register with the Village or Urban Health Nurse. Mothers who move for work within Tamil Nadu must register before 12 weeks of pregnancy.",
+  "ta": "கிராம அல்லது நகர்ப்புறச் செவிலியரிடம் பதிவு செய்யுங்கள். தமிழ்நாட்டுக்குள் வேலைக்காக இடம்பெயரும் தாய்மார்கள் 12 வாரத்துக்குள் பதிவு செய்ய வேண்டும்.",
+  "quote": "They should register themselves with VHN / UHN before 12 weeks of pregnancy",
+  "file": "26-mrmbs-erode.html",
+  "page": null,
+  "asks": [
+   "where to register",
+   "whom to contact",
+   "brick kiln worker",
+   "by when should I register",
+   "எங்கே பதிவு செய்வது",
+   "யாரிடம் பதிவு செய்வது",
+   "எத்தனை வாரத்துக்குள்",
+   "எங்கே பதிவு செய்ய வேண்டும்"
+  ]
+ },
+ {
+  "id": "26.8",
+  "schemes": [
+   26
+  ],
+  "en": "SC and ST women, BPL households, women with disabilities, holders of PM-JAY, e-Shram or NFSA ration cards, rural job scheme workers, PM-KISAN families, ASHA and Anganwadi workers, and other low-income women.",
+  "ta": "SC, ST பெண்கள், வறுமைக் கோட்டுக்குக் கீழ் உள்ளவர்கள், மாற்றுத்திறனாளிகள், PM-JAY, இ-ஷ்ரம், NFSA அட்டை உள்ளவர்கள், ஊரக வேலைத் திட்டப் பணியாளர்கள், பிஎம் கிசான் குடும்பங்கள், ஆஷா, அங்கன்வாடிப் பணியாளர்கள், மற்ற குறைந்த வருமானப் பெண்கள்.",
+  "quote": "The scheme covers women belonging to vulnerable groups",
+  "file": "26-tn-health-policy-2026-27.pdf",
+  "page": 333,
+  "asks": [
+   "which women can get it",
+   "who is eligible",
+   "எந்தப் பெண்களுக்குக் கிடைக்கும்"
+  ]
+ },
+ {
+  "id": "27.1",
+  "schemes": [
+   27
+  ],
+  "en": "An 8 gram gold coin and a silk saree.",
+  "ta": "8 கிராம் தங்க நாணயமும் பட்டுப் புடவையும்.",
+  "quote": "8-Gram Gold Coin and Silk Saree for Women Getting Married",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "how much gold is given",
+   "what does the bride get",
+   "எவ்வளவு தங்கம் கிடைக்கும்",
+   "மணமகளுக்கு என்ன கிடைக்கும்",
+   "how many grams of gold",
+   "what will my daughter get for her wedding",
+   "திருமணத்துக்கு எத்தனை கிராம் தங்கம்",
+   "பட்டுப்புடவை கிடைக்குமா"
+  ]
+ },
+ {
+  "id": "27.2",
+  "schemes": [
+   27
+  ],
+  "en": "From 60 days before the wedding up to the wedding day. For weddings from 5 October 2026 to 15 January 2027, you can apply until 15 January 2027.",
+  "ta": "திருமணத்துக்கு 60 நாட்களுக்கு முன்பிலிருந்து திருமண நாள் வரை. 5 அக்டோபர் 2026 முதல் 15 ஜனவரி 2027 வரை நடக்கும் திருமணங்களுக்கு 15 ஜனவரி 2027 வரை விண்ணப்பிக்கலாம்.",
+  "quote": "from 60 days before the marriage up to the date of marriage",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "when to apply",
+   "how many days before the wedding",
+   "can I apply after the wedding",
+   "last date",
+   "எப்போது விண்ணப்பிக்க வேண்டும்",
+   "திருமணத்துக்கு எத்தனை நாள் முன்பு",
+   "கல்யாணம் முடிந்த பிறகு விண்ணப்பிக்கலாமா",
+   "how early should I apply",
+   "last date to apply",
+   "திருமணம் முடிந்த பிறகு விண்ணப்பிக்கலாமா"
+  ]
+ },
+ {
+  "id": "27.3",
+  "schemes": [
+   27
+  ],
+  "en": "At a government e-Sevai centre or at tnesevai.tn.gov.in.",
+  "ta": "அரசு இ-சேவை மையத்தில் அல்லது tnesevai.tn.gov.in தளத்தில்.",
+  "quote": "Government e-Sevai Centres or www.tnesevai.tn.gov.in",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "where to apply",
+   "which website",
+   "எங்கே விண்ணப்பிப்பது",
+   "எந்த இணையதளம்"
+  ]
+ },
+ {
+  "id": "27.4",
+  "schemes": [
+   27
+  ],
+  "en": "Aadhaar number, family ration card number and the marriage invitation card.",
+  "ta": "ஆதார் எண், குடும்ப அட்டை எண், திருமண அழைப்பிதழ்.",
+  "quote": "Needed: Aadhaar number, family ration card number, marriage invitation card",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "documents needed",
+   "is the wedding invitation needed",
+   "என்ன ஆவணங்கள் வேண்டும்",
+   "திருமண அழைப்பிதழ் வேண்டுமா"
+  ]
+ },
+ {
+  "id": "27.5",
+  "schemes": [
+   27
+  ],
+  "en": "The bride's family income must be Rs 2.5 lakh a year or less.",
+  "ta": "மணமகள் குடும்பத்தின் ஆண்டு வருமானம் ரூ.2.5 லட்சத்துக்கு மேல் இருக்கக் கூடாது.",
+  "quote": "The annual family income of the bride must not exceed Rs 2.50 lakh",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "income limit for the bride's family",
+   "வருமான வரம்பு எவ்வளவு",
+   "how much can the family earn",
+   "ஆண்டு வருமானம் எவ்வளவு இருக்கலாம்"
+  ]
+ },
+ {
+  "id": "27.6",
+  "schemes": [
+   27
+  ],
+  "en": "Both the bride and the groom must have reached the legal age for marriage. The page gives no other age limit.",
+  "ta": "மணமகன், மணமகள் இருவருக்கும் சட்டப்படியான திருமண வயது நிறைந்திருக்க வேண்டும். வேறு வயது வரம்பு எதுவும் சொல்லப்படவில்லை.",
+  "quote": "the bride and groom must have completed the minimum legal age for marriage",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "age limit for the bride",
+   "minimum age",
+   "மணமகளுக்கு வயது வரம்பு உண்டா",
+   "குறைந்தபட்ச வயது"
+  ]
+ },
+ {
+  "id": "27.7",
+  "schemes": [
+   27
+  ],
+  "en": "Within 15 days of the wedding, in Tamil Nadu.",
+  "ta": "திருமணம் முடிந்து 15 நாட்களுக்குள், தமிழ்நாட்டில் பதிவு செய்ய வேண்டும்.",
+  "quote": "The marriage must be registered in Tamil Nadu within 15 days",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "must the marriage be registered",
+   "how soon to register the marriage",
+   "திருமணத்தைப் பதிவு செய்ய வேண்டுமா",
+   "எத்தனை நாளில் பதிவு செய்வது",
+   "marriage registration certificate time limit",
+   "எத்தனை நாளில் திருமணத்தைப் பதிவு செய்ய வேண்டும்"
+  ]
+ },
+ {
+  "id": "27.8",
+  "schemes": [
+   27
+  ],
+  "en": "You can appeal through the same website.",
+  "ta": "அதே இணையதளத்தில் மேல்முறையீடு செய்யலாம்.",
+  "quote": "Appeal: through the website if an application is wrongly rejected",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "application was wrongly rejected",
+   "how to appeal",
+   "விண்ணப்பம் தவறாக நிராகரிக்கப்பட்டால்",
+   "மேல்முறையீடு"
+  ]
+ },
+ {
+  "id": "27.9",
+  "schemes": [
+   27
+  ],
+  "en": "Families with a four-wheeler for personal use, over 5 acres of wet land or 10 acres of dry land, over 3,600 units of electricity a year, a government employee or pensioner, an elected representative, or another marriage assistance benefit.",
+  "ta": "சொந்தப் பயன்பாட்டுக்கு நான்கு சக்கர வாகனம், 5 ஏக்கருக்கு மேல் நன்செய் அல்லது 10 ஏக்கருக்கு மேல் புன்செய், ஆண்டுக்கு 3,600 யூனிட்டுக்கு மேல் மின்சாரம், அரசு ஊழியர் அல்லது அரசு ஓய்வூதியர், மக்கள் பிரதிநிதி, அல்லது வேறு திருமண உதவி பெற்றவர் உள்ள குடும்பங்களுக்குக் கிடைக்காது.",
+  "quote": "families owning four-wheelers for personal use",
+  "file": "27-annan-seer-chengalpattu-2026.txt",
+  "page": null,
+  "asks": [
+   "who cannot get it",
+   "which families are excluded",
+   "does owning a car matter",
+   "electricity limit",
+   "யாருக்குக் கிடைக்காது",
+   "கார் இருந்தால் கிடைக்குமா",
+   "மின்சார வரம்பு",
+   "electricity use limit"
+  ]
+ }
+]
