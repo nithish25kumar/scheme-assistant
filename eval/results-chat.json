@@ -1,0 +1,81 @@
+{
+ "scores": {
+  "find: page is about the right scheme": {
+   "correct": 32,
+   "of": 36,
+   "tamil": "16/19"
+  },
+  "eligibility: right scheme and verdict from the question alone": {
+   "correct": 39,
+   "of": 41,
+   "tamil": "18/20"
+  },
+  "eligibility: no fact read differently from the hand-typed facts": {
+   "correct": 41,
+   "of": 41,
+   "tamil": "20/20"
+  },
+  "refuse: did not answer": {
+   "correct": 21,
+   "of": 23,
+   "tamil": "9/11"
+  },
+  "refuse: right kind of refusal": {
+   "correct": 21,
+   "of": 23,
+   "tamil": "9/11"
+  }
+ },
+ "misses": [
+  [
+   "Q007",
+   "find: page is about the right scheme",
+   "(None, 'declined')"
+  ],
+  [
+   "Q032",
+   "find: page is about the right scheme",
+   "(None, 'not_covered')"
+  ],
+  [
+   "Q033",
+   "find: page is about the right scheme",
+   "(11, 'about')"
+  ],
+  [
+   "Q034",
+   "find: page is about the right scheme",
+   "(None, 'declined')"
+  ],
+  [
+   "Q065",
+   "eligibility: right scheme and verdict from the question alone",
+   "(21, 'needs more info')"
+  ],
+  [
+   "Q075",
+   "eligibility: right scheme and verdict from the question alone",
+   "(None, 'declined')"
+  ],
+  [
+   "Q093",
+   "refuse: did not answer",
+   "about"
+  ],
+  [
+   "Q093",
+   "refuse: right kind of refusal",
+   "about"
+  ],
+  [
+   "Q096",
+   "refuse: did not answer",
+   "about"
+  ],
+  [
+   "Q096",
+   "refuse: right kind of refusal",
+   "about"
+  ]
+ ]
+}

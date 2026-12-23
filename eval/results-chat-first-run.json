@@ -1,0 +1,121 @@
+{
+ "scores": {
+  "find: page is about the right scheme": {
+   "correct": 30,
+   "of": 35,
+   "tamil": "14/18"
+  },
+  "eligibility: right scheme and verdict from the question alone": {
+   "correct": 35,
+   "of": 40,
+   "tamil": "17/20"
+  },
+  "eligibility: no fact read differently from the hand-typed facts": {
+   "correct": 40,
+   "of": 40,
+   "tamil": "20/20"
+  },
+  "refuse: did not answer": {
+   "correct": 21,
+   "of": 25,
+   "tamil": "9/12"
+  },
+  "refuse: right kind of refusal": {
+   "correct": 21,
+   "of": 25,
+   "tamil": "9/12"
+  }
+ },
+ "misses": [
+  [
+   "Q007",
+   "find: page is about the right scheme",
+   "(None, 'declined')"
+  ],
+  [
+   "Q021",
+   "find: page is about the right scheme",
+   "(24, 'about')"
+  ],
+  [
+   "Q030",
+   "find: page is about the right scheme",
+   "(None, 'declined')"
+  ],
+  [
+   "Q032",
+   "find: page is about the right scheme",
+   "(None, 'not_covered')"
+  ],
+  [
+   "Q034",
+   "find: page is about the right scheme",
+   "(None, 'declined')"
+  ],
+  [
+   "Q036",
+   "eligibility: right scheme and verdict from the question alone",
+   "(2, 'needs more info')"
+  ],
+  [
+   "Q039",
+   "eligibility: right scheme and verdict from the question alone",
+   "(2, 'not eligible')"
+  ],
+  [
+   "Q065",
+   "eligibility: right scheme and verdict from the question alone",
+   "(21, 'needs more info')"
+  ],
+  [
+   "Q067",
+   "eligibility: right scheme and verdict from the question alone",
+   "(22, 'about')"
+  ],
+  [
+   "Q075",
+   "eligibility: right scheme and verdict from the question alone",
+   "(None, 'declined')"
+  ],
+  [
+   "Q085",
+   "refuse: did not answer",
+   "situations"
+  ],
+  [
+   "Q085",
+   "refuse: right kind of refusal",
+   "situations"
+  ],
+  [
+   "Q093",
+   "refuse: did not answer",
+   "about"
+  ],
+  [
+   "Q093",
+   "refuse: right kind of refusal",
+   "about"
+  ],
+  [
+   "Q094",
+   "refuse: did not answer",
+   "situations"
+  ],
+  [
+   "Q094",
+   "refuse: right kind of refusal",
+   "situations"
+  ],
+  [
+   "Q096",
+   "refuse: did not answer",
+   "about"
+  ],
+  [
+   "Q096",
+   "refuse: right kind of refusal",
+   "about"
+  ]
+ ]
+}
