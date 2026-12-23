@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: scheme-assistant
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
