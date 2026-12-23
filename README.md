@@ -30,15 +30,32 @@ uv run scheme-assistant-web      # http://127.0.0.1:8000
 
 Someone asks in Tamil or English, answers short questions and gets each verdict with the rule and the official source. The page is an MCP client of the four tools above.
 
-- **No AI model writes the answers.** Fixed patterns read facts from a sentence (`facts.py`), and every line shown is either written in `wording.py` or quoted from a saved document. Running it costs nothing in API fees.
+- **Works with or without an AI model.** Without one, fixed patterns read facts from a sentence (`facts.py`), and running it costs nothing in API fees. The next section describes the model.
 - **Facts are shown back.** The person can remove anything that was misread. Doubtful facts are left out and asked about instead.
 - **When the exact detail is missing, it says so.** Related passages are labelled as possibly not holding the answer.
-- **Nothing is stored.** Answers stay in the browser tab and travel with each request. Messages are not logged.
+- **Nothing is stored here.** Answers stay in the browser tab and travel with each request. Messages are not logged. With the AI model on, typed messages go to that service, and the page says so.
 - **Not covered:** Tamil typed in English letters ("enakku 65 vayasu"). Questions outside the fixed kinds get quoted passages, usually in English.
 
 `python scripts/evaluate_chat.py <test-questions.json>` sends each question through the whole conversation. `eval/results-chat-first-run.json` has the first run and `eval/results-chat.json` the latest. The fact patterns were written after seeing the 100 questions, so neither is an unseen score.
 
-To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses about 310 MB of memory while running.
+### The AI model
+
+Set `ANTHROPIC_API_KEY` in the environment to turn it on. Claude Haiku 5.5 then does two jobs in `ai.py`, and code checks both:
+
+| Job | Check |
+| --- | --- |
+| Sort the message, pick the scheme and read the facts | Each fact must come with words that are in the message. The rules in `rules.py` still decide eligibility. |
+| Find the answer in the official passages | The quote must be in the passage word for word, and every number in the answer must be in the quote. Otherwise the page says "I don't know" or shows only the quote. |
+
+- **Declined questions** get the fixed wording in `data/intents.json`, never the model's.
+- **If the service fails** or a limit is reached, the page works as it does without a model.
+- **Only typed text is sent**, with the question it answers and the name of the scheme being checked. Button presses and short answers are not sent, and a message with a long number never is.
+- **Limits:** $0.50 a day (`SCHEME_AI_DAILY_USD`) and 40 messages an hour from one address (`SCHEME_AI_PER_HOUR`). They restart with the server, so also set a spending limit on the API account.
+- `SCHEME_AI_MODEL` and `SCHEME_AI_EFFORT` change the model and how much it thinks.
+
+`python scripts/evaluate_chat.py <questions.json> --ai --replies replies.json` scores the page with the model. It lists any question that was answered without it.
+
+To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses about 310 MB of memory while running, or 370 MB with the AI model on.
 
 ## How it works
 
