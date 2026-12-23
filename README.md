@@ -58,11 +58,23 @@ To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses a
 
 `eval/chat_dev.json` has 384 questions written while improving the patterns. Every miss in it was used to fix something, so it guards against regressions and is not an accuracy score.
 
+### Unseen questions
+
+Each set has 100 new questions (50 English, 50 Tamil), sent once to a frozen version as a single typed message. Later sets use more spoken Tamil, so the rows are not directly comparable.
+
+| Version | Information questions: right scheme | ...and the reply holds the fact | Eligibility: right result from the first message | Should refuse: did not answer |
+|---|---|---|---|---|
+| 8fd3fe7 | 31/36 | 18/36 | 21/41 | 20/23 |
+| 7e9c047 | 30/35 | 20/35 | 11/40 | 21/25 |
+| 501236c | 32/35 | 25/35 | 16/40 | 20/25 |
+
+In the last run the app gave a yes or no on 12 of the 40 eligibility questions, and all 12 were right. Most of the others got a follow-up question instead. The questions and expected answers have not been independently reviewed.
+
 Read the scores with these limits in mind:
 
 - After the first run, the example questions were extended and the ranking was tuned on `eval/dev_questions.json`, a separate set. The misses in the first run guided what to extend, so later scores are not from an unseen test.
-- Eligibility verdicts are scored from facts typed by hand in `eval/eligibility_facts.json`. Reading those facts out of a sentence is the chat app's job and has not been measured.
-- The refusal check stops wrong searches. The final wording of an answer has not been measured either.
+- Eligibility verdicts are scored from facts typed by hand in `eval/eligibility_facts.json`. The unseen table above includes reading those facts from a sentence.
+- The refusal check stops wrong searches. Whether a reply holds the expected fact was judged by reading it.
 
 ## Update the documents
 
