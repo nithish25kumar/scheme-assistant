@@ -5,3 +5,6 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY  # typed in on Render, never kept here
+        sync: false
