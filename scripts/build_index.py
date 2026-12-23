@@ -25,7 +25,7 @@ WORDS, OVERLAP = 110, 30
 # (first page, last page, start marker, end marker, scheme ids)
 SECTIONS = {
     "03-04-tn-agriculture-charter-2026-27.pdf": [
-        (50, 50, None, None, [3]), (53, 54, "XV) Income Support", None, [1]), (58, 58, None, None, [4])],
+        (50, 50, None, None, [3]), (53, 55, "XV) Income Support", None, [1]), (58, 58, None, None, [4])],
     "22-25-tn-social-welfare-charter-2025-26.pdf": [
         (6, 7, None, "2.1.2 Tamizh", [22]), (7, 8, "2.1.2 Tamizh", "2.1.3", [23]), (34, 37, "2.2.1 Chief", None, [25])],
     # The pension tables come from the typed extract, which was compared with this PDF on 2026-12-23.
@@ -174,6 +174,8 @@ def main(folder: Path) -> None:
     texts = [" / ".join(f'{schemes[i]["name_en"]} {schemes[i]["name_ta"]}' for i in p["schemes"][:2]) + ". " + p["text"] for p in passages]
     cards = [f'{s["name_en"]} {s["name_ta"]}. {s["benefit_en"]} {s["benefit_ta"]} {" ".join(s["aliases"])}' for s in schemes.values()]
     intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))
+    answers = json.loads((DATA / "answers.json").read_text(encoding="utf-8"))
+    asks = [(k, q) for k, a in enumerate(answers) for q in a["asks"]]
     written = sum(map(len, intents["scheme_questions"].values()))  # these also help rank schemes
     examples = [(k, e) for k, v in intents["scheme_questions"].items() for e in v] + \
                [(g["id"], e) for g in intents["refusals"] for e in g["examples"]] + \
@@ -181,8 +183,9 @@ def main(folder: Path) -> None:
     (DATA / "passages.json").write_text(json.dumps(passages, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     np.savez_compressed(DATA / "index.npz", passages=embed(texts, "passage"), cards=embed(cards, "passage"),
-                        examples=embed([e for _, e in examples], "query"), example_labels=np.array([k for k, _ in examples]), written=written)
-    print(f"{len(passages)} passages, {len(cards)} scheme cards, {len(examples)} example questions")
+                        examples=embed([e for _, e in examples], "query"), example_labels=np.array([k for k, _ in examples]), written=written,
+                        asks=embed([q for _, q in asks], "query"), ask_answers=np.array([k for k, _ in asks]))
+    print(f"{len(passages)} passages, {len(cards)} scheme cards, {len(examples)} example questions, {len(answers)} answers")
 
 
 if __name__ == "__main__":

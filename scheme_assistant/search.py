@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .embed import embed
+from .sorting import refuse
 from .text import tokens
 
 DATA = Path(__file__).parent / "data"
@@ -23,6 +24,11 @@ RRF_K = 20
 STRONG_MATCH = 10.0  # BM25 score of a clear keyword match
 # Passage order: tuned on eval/dev_questions.json, never on the 100 test questions.
 KEYWORD_WEIGHT, SCHEME_WEIGHT = 0.3, 2.0
+# A short answer is shown only when the question is close enough to one the answer was written for,
+# and below SURE it is shown as the closest thing found, not as the answer.
+WORD_WEIGHT, ANSWER_FLOOR, SURE, NEAR_TIE = 0.35, 0.42, 0.5, 0.08
+# A refusal decided by likeness alone gives way when it was close and a short answer fits well.
+CLOSE_CALL, GOOD_ANSWER = 0.06, 0.58
 
 NOT_COVERED = {
     "message_en": "I don't know. The official documents I have don't cover this.",
@@ -39,21 +45,42 @@ _STATES = re.compile(
     r"|கேரள|கர்நாடக|ஆந்திர|தெலங்கான|தெலுங்கான|புதுச்சேரி|மகாராஷ்டிர|குஜராத்|கோவா|ஒடிசா|பீகார்|ராஜஸ்தான்|பஞ்சாப்|டெல்லி|மேற்கு வங்க", re.I)
 # Proper names only. A question that names a scheme is about that scheme, whatever else it mentions.
 _NAMES = {
-    1: r"pm[- ]?kisan(?![- ]?ma)|kisan samman|பிஎம் ?கிசான்(?! மா)|கிசான் சம்மான்", 2: r"pm-?kmy|kisan ma+n ?dhan|கிசான் மான்தன்", 3: r"pmfby|fasal bima",
-    5: r"mgnrega|\bnrega|vb-?g ram ?g|100 நாள் வேலை|நூறு நாள் வேலை|125 நாள் வேலை", 6: r"vishwakarma|விஸ்வகர்மா", 7: r"pmmvy|matru vandana|மாத்ரு வந்தனா",
+    1: r"pm[- ]?kisan(?![- ]?ma)|kisan samman|பிஎம் ?கிசான்(?! மா)|கிசான் சம்மான்", 2: r"pm-?kmy|kisan ma+n ?dhan|கிசான் மான்த[னா]|maan?dhan", 3: r"pmfby|fasal bima",
+    5: r"mgnrega|\bnrega|vb-?g ram ?g|100 நாள் வேலை|நூறு நாள் வேலை|125 நாள் வேலை|\b1[02][05][- ]days?\b.{0,20}\b(?:work|job|employment|scheme)|\b(?:rural|village) (?:job|work|employment) (?:guarantee|scheme)|ஊரக வேலை", 6: r"vishwakarma|விஸ்வகர்மா", 7: r"pmmvy|matru vandana|மாத்ரு வந்தனா",
     8: r"pmuy|ujjwala|உஜ்வலா", 9: r"sukanya|selvamagal|செல்வமகள்|சுகன்யா", 10: r"\bnmms|means[- ]cum[- ]merit|வருவாய் வழி", 12: r"vay vandana|வய வந்தனா",
-    13: r"\bapy\b|atal pension|அடல்", 14: r"pmjjby|jeevan jyoti|ஜீவன் ஜோதி", 15: r"pmsby|suraksha bima|சுரக்ஷா",
+    13: r"\bapy\b|atal pension|அடல் ?(?:ஓய்|பென்|பெ)|அடல்", 14: r"pmjjby|jeevan jyoti|ஜீவன் ஜோதி", 15: r"pmsby|suraksha bima|சுரக்ஷா",
     16: r"old age pension|முதியோர் (?:உதவித்தொகை|ஓய்வூதியம்)", 17: r"widow'?s? pension|விதவை (?:உதவித்தொகை|ஓய்வூதியம்)", 18: r"deserted wi(?:fe|ves) pension|கைவிடப்பட்ட பெண்கள்",
     20: r"(?:disability|differently abled) pension|மாற்றுத்திறனாளி\S* (?:உதவித்தொகை|ஓய்வூதியம்)", 21: r"cmupt|uzhavar pathukap+u|உழவர் பாதுகாப்பு",
-    22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child protection|பெண் குழந்தை பாதுகாப்பு", 27: r"annan se+r|அண்ணன் ?சீர்",
+    22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child (?:protection|deposit|fixed deposit|scheme)|பெண் குழந்தை பாதுகாப்பு", 27: r"annan se+r|அண்ணன் ?சீர்",
     26: r"mrmbs|muth?ulakshmi|முத்துலட்சுமி",
 }
+_ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
+# Words that belong to one scheme without being its name. They count only when no scheme is named.
+_TOPICS = {
+    12: r"\bvandana card\b", 17: r"\b(?:destitute |poor )?widows?\b.{0,40}\b(?:pension|monthly|a month)\b|விதவை\S*.{0,30}(?:மாதம்|உதவி|ஓய்வூதிய)",
+    19: r"\bunmarried (?:\w+ )?women\b|திருமணமாகாத (?:\S+ )?பெண்", 20: r"\b(?:disabled|handicapped)\b.{0,40}\b(?:pension|monthly|a month)\b|மாற்றுத்திறன\S*.{0,30}(?:மாதம்|ஓய்வூதிய)",
+    11: r"\bsc (?:post[- ]?matric|scholarship)|\b(?:sc|dalit|adi dravidar|scheduled caste)\b.{0,60}\b(?:scholarship|fees?|students?|allowance)\b|\bscholarship\b.{0,40}\b(?:sc|dalit|scheduled caste)\b|(?:ஆதி ?திராவிட|பட்டியல் (?:இன|சாதி|வகுப்)|எஸ்\.?சி)\S*.{0,40}(?:உதவித்தொகை|மாணவ|கட்டண)",
+    24: r"\b(?:backward class\w*|bc|mbc|dnc|denotified)\b.{0,60}\b(?:scholarship|fees?|students?)\b|\bscholarship\b.{0,40}\b(?:backward|bc|mbc|dnc)\b|பிற்படுத்தப்பட்ட|சீர்மரபின",
+    3: r"\bcrop insurance|பயிர்க் ?காப்பீ|பயிர் ?காப்பீ|பயிருக்கு(?:க்)? ?காப்பீ", 4: r"\b(?:drip|sprinkler|micro irrigation)\b|சொட்டு ?நீர்|தெளிப்பு ?நீர்",
+}
+_PAPERS = re.compile(r"\b(?:documents?|papers)\b|ஆவண", re.I)
 _LONG_NUMBER = re.compile(r"(?<!\d)(?:\d[ -]?){10,}(?!\d)")  # phone, Aadhaar or account number
 
 
 def named(question: str) -> int | None:
     """The scheme the question names outright; the last one, since people ask after giving background."""
     hits = [(m.end(), i) for i, p in _NAMES.items() for m in re.finditer(p, question, re.I)]
+    return max(hits)[1] if hits else None
+
+
+def topic(question: str) -> int | None:
+    """The scheme those words belong to; the last one mentioned, as in "I am SC, can I get the BC scholarship?"."""
+    hits = []
+    for i, p in _TOPICS.items():
+        at = -1
+        while m := re.compile(p, re.I).search(question, at + 1):
+            at = m.start()
+        hits += [(at, i)] if at >= 0 else []
     return max(hits)[1] if hits else None
 
 
@@ -100,6 +127,7 @@ class Index:
         self.mean = self.ev.mean(0)
         self.centred = self._centre(self.ev)
         self.ids = list(self.schemes)
+        self._load_answers(z["asks"], z["ask_answers"])
         name = lambda i: " ".join([self.schemes[i]["name_en"], self.schemes[i]["name_ta"], *self.schemes[i]["aliases"]])  # noqa: E731
         self.bm_p = BM25([tokens(p["text"] + " " + " ".join(name(i) for i in p["schemes"][:2])) for p in self.passages])
         self.bm_c = BM25([tokens(name(i) + " " + self.schemes[i]["benefit_en"] + " " + self.schemes[i]["benefit_ta"]) for i in self.ids])
@@ -116,12 +144,47 @@ class Index:
         for key, h in self.on_hold.items():  # named outright: never leave this to similarity
             if any(n in question.lower() for n in h["names"]):
                 return self._refusal(key)
+        if key := refuse(question):
+            return self._refusal(key)
         # Compare the three closest examples on each side; one odd neighbour should not decide.
         sims = self.centred @ self._centre(qv)
         top = lambda mask: np.sort(sims[mask])[-3:].mean()  # noqa: E731
-        if top(self.is_refusal) <= top(~self.is_refusal):
+        margin = top(self.is_refusal) - top(~self.is_refusal)
+        if margin <= 0:
             return None
+        if margin < CLOSE_CALL:
+            if named(question) or (short := self.answer(question, self.rank(question, qv)[0][0])) and short[0][0] >= GOOD_ANSWER:
+                return None
         return self._refusal(self.labels[int(np.argmax(np.where(self.is_refusal, sims, -np.inf)))])
+
+    def _load_answers(self, asks: np.ndarray, owner: np.ndarray) -> None:
+        self.answers = json.loads((DATA / "answers.json").read_text(encoding="utf-8"))
+        self.asks, self.ask_owner = self._centre(asks), owner
+        self.files = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+        self.ask_words = [set(tokens(q)) for a in self.answers for q in a["asks"]]
+        seen = Counter(t for k in range(len(self.answers)) for t in set().union(*(self.ask_words[j] for j in np.flatnonzero(owner == k))))
+        self.word_value = {t: math.log(1 + len(self.answers) / n) for t, n in seen.items()}
+
+    def answer(self, question: str, scheme: int) -> list[tuple[float, dict]]:
+        """The short answers about this scheme, closest first, with how close each is to the question."""
+        bare = _ANY_NAME.sub(" ", question)
+        bare = re.sub(r"\s+", " ", bare).strip()
+        rows = [j for j, k in enumerate(self.ask_owner) if scheme in self.answers[k]["schemes"]]
+        if len(bare) < 4 or not rows:
+            return []
+        near = self.asks @ self._centre(embed([bare], "query")[0])
+        words = set(tokens(bare))
+        total = sum(self.word_value.get(t, 0) for t in words) or 1
+        best: dict[int, float] = {}
+        for j in rows:
+            score = float(near[j]) + WORD_WEIGHT * sum(self.word_value[t] for t in words & self.ask_words[j]) / total
+            best[self.ask_owner[j]] = max(score, best.get(self.ask_owner[j], -1))
+        return [(s, self.answers[k]) for k, s in sorted(best.items(), key=lambda x: -x[1])]
+
+    def _quoted(self, a: dict) -> dict:
+        f = self.files[a["file"]]
+        return {"text_en": a["en"], "text_ta": a["ta"], "document_says": a["quote"], "source_url": f["url"], "source_page": a["page"],
+                "date_checked": f["date_checked"], "scheme_ids": a["schemes"]}
 
     def _centre(self, v: np.ndarray) -> np.ndarray:
         """This model puts all texts close together; removing the mean spreads them out."""
@@ -155,7 +218,8 @@ class Index:
             s = self.pv @ qv
             passage += _rr(s)
             scheme += _rr(best(s, self.of.values())) + _rr(self.cv @ qv) + _rr(best(self.ev @ qv, self.ex_of.values()))
-        if name := named(question):
+        name = named(question) or topic(question)
+        if name:
             scheme[self.ids.index(name)] = scheme.max() + 1 / RRF_K
         # A passage is lifted by the rank of its best scheme.
         pos = {i: k for k, i in enumerate(self.ids)}
@@ -168,10 +232,15 @@ class Index:
         if refusal:
             return refusal
         schemes, order = self.rank(question, qv)
+        ranked = self.answer(question, schemes[0])
+        if _PAPERS.search(question):  # only an answer about documents will do
+            ranked = [x for x in ranked if any(_PAPERS.search(q) for q in x[1]["asks"])]
+        short = [{**self._quoted(a), "sure": s >= SURE} for s, a in ranked if s >= max(ANSWER_FLOOR, ranked[0][0] - NEAR_TIE)]
         return {
             "status": "answer",
-            "named": named(question),
+            "named": named(question) or topic(question),
             "schemes": [{"id": i, "name_en": self.schemes[i]["name_en"], "name_ta": self.schemes[i]["name_ta"]} for i in schemes[:3]],
+            "answers": short[:2],
             "passages": [{"scheme_ids": p["schemes"], "text": p["text"], "source_url": p["url"], "source_page": p["page"],
                           "date_checked": p["date_checked"], **({"warning": p["warning"]} if "warning" in p else {})} for p in (self.passages[k] for k in order[:limit])],
         }
