@@ -4,31 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find central and Tamil Nadu government schemes in Tamil or English, with the official source for every answer.">
-<meta name="theme-color" content="#1d3557">
+<meta name="theme-color" content="#005f63">
 <title>Scheme Assistant | திட்ட உதவியாளர்</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <div class="bar">
-    <h1 id="title">Scheme Assistant</h1>
-    <div class="langs" role="group" aria-label="Language / மொழி">
-      <button type="button" data-lang="ta" lang="ta">தமிழ்</button>
-      <button type="button" data-lang="en" lang="en">English</button>
+<body class="home">
+<div class="side">
+  <header>
+    <div class="bar">
+      <img src="icon.svg" alt="" width="40" height="40">
+      <p id="brand"></p>
+      <div class="langs" role="group" aria-label="Language / மொழி">
+        <button type="button" data-lang="ta" lang="ta">தமிழ்</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+      </div>
     </div>
-  </div>
-  <p id="notice"></p>
-</header>
-<main>
-  <div id="log" role="log" aria-live="polite"></div>
-</main>
-<footer>
+    <h1 id="title">Which government schemes can you get?</h1>
+    <p id="notice"></p>
+  </header>
   <details id="known" hidden>
     <summary id="known-title"></summary>
     <p id="known-help"></p>
     <ul id="facts"></ul>
   </details>
+</div>
+<main>
+  <div id="log" role="log" aria-live="polite"></div>
+</main>
+<footer>
   <form id="form" autocomplete="off">
     <label class="hidden" for="text" id="text-label"></label>
     <input id="text" maxlength="500" enterkeyhint="send">

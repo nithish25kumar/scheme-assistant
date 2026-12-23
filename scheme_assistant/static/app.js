@@ -2,7 +2,7 @@
 // Everything the server sends is put on the page as text, never as HTML.
 const UI = {
   en: {
-    title: "Scheme Assistant", notice: "Central and Tamil Nadu schemes. This is not a government website.",
+    brand: "Scheme Assistant", title: "Which government schemes can you get?", notice: "Central and Tamil Nadu schemes. This is not a government website.",
     placeholder: "Type your question or answer", send: "Send", restart: "Start again",
     privacy: "Your answers are not saved. Never type your Aadhaar number, bank number or OTP.",
     known: n => `What I understood (${n})`, knownHelp: "Remove anything that is wrong.", remove: "Remove",
@@ -21,8 +21,8 @@ const UI = {
     examples: "Or ask, for example:", ex: ["I am a 45 year old farmer with 2 acres", "How much is the old age pension?", "Can I get a free gas connection?"],
   },
   ta: {
-    title: "திட்ட உதவியாளர்", notice: "மத்திய, தமிழ்நாடு அரசுத் திட்டங்கள். இது அரசு இணையதளம் அல்ல.",
-    placeholder: "கேள்வி அல்லது பதிலை எழுதுங்கள்", send: "அனுப்பு", restart: "மீண்டும் தொடங்கு",
+    brand: "திட்ட உதவியாளர்", title: "உங்களுக்கு எந்த அரசுத் திட்டங்கள் கிடைக்கும்?", notice: "மத்திய, தமிழ்நாடு அரசுத் திட்டங்கள். இது அரசு இணையதளம் அல்ல.",
+    placeholder: "இங்கே எழுதுங்கள்", send: "அனுப்பு", restart: "மீண்டும் தொடங்கு",
     privacy: "உங்கள் பதில்கள் சேமிக்கப்படுவதில்லை. ஆதார், வங்கி எண், ஓடிபி எதையும் எழுத வேண்டாம்.",
     known: n => `நான் புரிந்துகொண்டவை (${n})`, knownHelp: "தவறாக இருப்பதை நீக்குங்கள்.", remove: "நீக்கு",
     next: "தொடர்க", unsure: "தெரியாது", none: "இவை எதுவும் இல்லை", results: "இப்போதே முடிவைக் காட்டு",
@@ -55,6 +55,16 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids.filter(k => k != null));
   return e;
 }
+// Drawings come from icons.svg. They repeat what the words say, so screen readers skip them.
+const ICONS = ["farm", "study", "mother", "girl", "support", "elder", "work", "home", "insurance", "wedding"];
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `icons.svg#${name}`);
+  svg.setAttribute("aria-hidden", "true");
+  svg.append(use);
+  return svg;
+}
+const wide = matchMedia("(min-width: 960px)");
 const button = (label, cls, on) => el("button", { type: "button", class: cls, on }, label);
 const list = items => el("ul", {}, ...items.map(x => el("li", {}, x)));
 
@@ -78,7 +88,7 @@ const papers = s => [el("h4", {}, t().docs), s.documents_note ? el("p", { class:
 const sources = s => el("p", { class: "small" }, `${t().source}: `, ...s.sources.flatMap((x, i) => [i ? "; " : "", source(x)]));
 
 function card(s, kind) {
-  const u = t(), c = el("article", { class: `box ${kind}` }, el("span", { class: "tag" }, u[kind === "eligible" ? "yes" : kind]), el("h3", {}, s.name));
+  const u = t(), c = el("article", { class: `box ${kind}` }, el("div", { class: "head" }, icon(kind === "eligible" ? "yes" : kind), el("span", { class: "tag" }, u[kind === "eligible" ? "yes" : kind]), el("h3", {}, s.name)));
   if (kind !== "no") c.append(el("p", {}, s.benefit));
   if (kind === "no") c.append(el("h4", {}, u.whyNot), el("ul", {}, ...s.failed.map(reason)));
   if (kind === "more") c.append(el("h4", {}, u.missing), list(s.unknown));
@@ -100,7 +110,7 @@ function tickBoxes(b, action, first) {
   const sync = () => { go.disabled = !inputs.some(i => i.checked); };
   inputs.forEach(i => i.addEventListener("change", sync));
   sync();
-  box.append(el("div", { class: "choices" }, ...inputs.map((i, k) => el("label", { class: "check" }, i, b.options[k].label))), el("div", { class: "actions" }, go, ...first));
+  box.append(el("div", { class: "choices" }, ...inputs.map((i, k) => el("label", { class: "check" }, i, ICONS.includes(i.value) ? icon(i.value) : null, el("span", {}, b.options[k].label)))), el("div", { class: "actions" }, go, ...first));
   return box;
 }
 function progress(b) {
@@ -112,10 +122,11 @@ const draw = {
   refusal: b => {
     // Turn site names in the message into links.
     const parts = b.text.split(/((?:https:\/\/)?[a-z0-9.-]+\.(?:gov|nic)\.in)/g);
-    return el("div", { class: "box refusal" }, el("p", {}, ...parts.map((p, i) => i % 2 ? link(p.startsWith("https") ? p : `https://${p}`, p) : p)));
+    return el("div", { class: "box refusal" }, icon("ask"), el("p", {}, ...parts.map((p, i) => i % 2 ? link(p.startsWith("https") ? p : `https://${p}`, p) : p)));
   },
   situations: b => {
     const box = tickBoxes(b, "situations", []);
+    box.classList.add("tiles");
     if (turnNo === 1) box.append(el("p", { class: "small examples" }, t().examples), el("div", { class: "actions" }, ...t().ex.map(x => button(x, "link", () => send({ action: "message", text: x }, x)))));
     return box;
   },
@@ -168,12 +179,13 @@ const draw = {
 function paint() {
   const u = t();
   document.documentElement.lang = state.lang;
-  $("title").textContent = u.title; $("notice").textContent = u.notice; $("privacy").textContent = u.privacy;
+  $("brand").textContent = u.brand; $("title").textContent = u.title; $("notice").textContent = u.notice; $("privacy").textContent = u.privacy;
   $("restart").textContent = u.restart; $("send").textContent = u.send; $("text").placeholder = u.placeholder; $("text-label").textContent = u.placeholder;
   $("known-help").textContent = u.knownHelp;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
 }
 function showFacts(facts) {
+  if ($("known").hidden && facts.length) $("known").open = wide.matches;
   $("known").hidden = !facts.length;
   $("known-title").textContent = t().known(facts.length);
   $("facts").replaceChildren(...facts.map(f => {
@@ -186,10 +198,13 @@ function showFacts(facts) {
 async function send(turn, shown) {
   if (busy) return;
   busy = true; turnNo += 1; $("send").disabled = true;
+  const first = turnNo === 1 && !shown;
+  document.body.classList.toggle("home", first);
   log.querySelectorAll(".turn").forEach(x => x.classList.add("old"));
   if (shown) log.append(el("div", { class: "me" }, shown));
   const wait = el("div", { class: "box small" }, t().wait);
-  log.append(wait); wait.scrollIntoView({ block: "end" });
+  log.append(wait);
+  if (!first) wait.scrollIntoView({ block: "end" });
   let reply;
   try {
     const r = await fetch("api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...turn, state }) });
@@ -198,14 +213,14 @@ async function send(turn, shown) {
   } catch (e) {
     busy = false; $("send").disabled = false;
     wait.replaceWith(el("div", { class: "turn" }, el("div", { class: "box refusal" }, el("p", {}, e.shown || t().offline), button(t().tryAgain, "main", () => send(turn, null)))));
-    log.lastChild.scrollIntoView({ block: "start" });
+    if (first) turnNo = 0; else log.lastChild.scrollIntoView({ block: "start" });
     return;
   }
   state = reply.state; lastBlocks = reply.blocks;
   paint(); showFacts(reply.facts);
   const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => draw[b.type](b)).filter(Boolean));
   wait.replaceWith(box);
-  (shown ? box.previousElementSibling : box).scrollIntoView({ block: "start" });
+  if (first) scrollTo(0, 0); else (shown ? box.previousElementSibling : box).scrollIntoView({ block: "start" });
   busy = false; $("send").disabled = false;
 }
 
