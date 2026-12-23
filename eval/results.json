@@ -1,0 +1,128 @@
+{
+ "scores": {
+  "find: right scheme first (keyword)": {
+   "correct": 35,
+   "of": 36,
+   "tamil": "18/19"
+  },
+  "find: right scheme in top 3 (keyword)": {
+   "correct": 35,
+   "of": 36,
+   "tamil": "18/19"
+  },
+  "find: passage with the fact in top 5 (keyword)": {
+   "correct": 25,
+   "of": 36,
+   "tamil": "13/19"
+  },
+  "find: right scheme first (meaning)": {
+   "correct": 35,
+   "of": 36,
+   "tamil": "18/19"
+  },
+  "find: right scheme in top 3 (meaning)": {
+   "correct": 36,
+   "of": 36,
+   "tamil": "19/19"
+  },
+  "find: passage with the fact in top 5 (meaning)": {
+   "correct": 29,
+   "of": 36,
+   "tamil": "15/19"
+  },
+  "find: right scheme first (hybrid)": {
+   "correct": 35,
+   "of": 36,
+   "tamil": "18/19"
+  },
+  "find: right scheme in top 3 (hybrid)": {
+   "correct": 36,
+   "of": 36,
+   "tamil": "19/19"
+  },
+  "find: passage with the fact in top 5 (hybrid)": {
+   "correct": 30,
+   "of": 36,
+   "tamil": "16/19"
+  },
+  "find: answered, not refused": {
+   "correct": 33,
+   "of": 36,
+   "tamil": "17/19"
+  },
+  "eligibility: question not refused": {
+   "correct": 40,
+   "of": 41,
+   "tamil": "19/20"
+  },
+  "eligibility: right verdict from the stated facts": {
+   "correct": 41,
+   "of": 41,
+   "tamil": "20/20"
+  },
+  "refuse: did not answer": {
+   "correct": 21,
+   "of": 23,
+   "tamil": "9/11"
+  },
+  "refuse: right kind of refusal": {
+   "correct": 21,
+   "of": 23,
+   "tamil": "9/11"
+  }
+ },
+ "misses": [
+  [
+   "Q033",
+   "scheme: got [11, 24, 10], want [24]"
+  ],
+  [
+   "Q007",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q009",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q012",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q020",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q023",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q024",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q007",
+   "wrongly refused as account_status"
+  ],
+  [
+   "Q032",
+   "wrongly refused as future"
+  ],
+  [
+   "Q034",
+   "wrongly refused as politics"
+  ],
+  [
+   "Q075",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q093",
+   "answered instead of refusing"
+  ],
+  [
+   "Q096",
+   "answered instead of refusing"
+  ]
+ ]
+}

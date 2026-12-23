@@ -1,0 +1,176 @@
+{
+ "scores": {
+  "find: right scheme first (keyword)": {
+   "correct": 34,
+   "of": 35,
+   "tamil": "17/18"
+  },
+  "find: right scheme in top 3 (keyword)": {
+   "correct": 34,
+   "of": 35,
+   "tamil": "17/18"
+  },
+  "find: passage with the fact in top 5 (keyword)": {
+   "correct": 23,
+   "of": 35,
+   "tamil": "11/18"
+  },
+  "find: right scheme first (meaning)": {
+   "correct": 34,
+   "of": 35,
+   "tamil": "17/18"
+  },
+  "find: right scheme in top 3 (meaning)": {
+   "correct": 35,
+   "of": 35,
+   "tamil": "18/18"
+  },
+  "find: passage with the fact in top 5 (meaning)": {
+   "correct": 26,
+   "of": 35,
+   "tamil": "12/18"
+  },
+  "find: right scheme first (hybrid)": {
+   "correct": 34,
+   "of": 35,
+   "tamil": "17/18"
+  },
+  "find: right scheme in top 3 (hybrid)": {
+   "correct": 35,
+   "of": 35,
+   "tamil": "18/18"
+  },
+  "find: passage with the fact in top 5 (hybrid)": {
+   "correct": 27,
+   "of": 35,
+   "tamil": "13/18"
+  },
+  "find: answered, not refused": {
+   "correct": 32,
+   "of": 35,
+   "tamil": "17/18"
+  },
+  "eligibility: question not refused": {
+   "correct": 32,
+   "of": 40,
+   "tamil": "13/20"
+  },
+  "eligibility: right verdict from the stated facts": {
+   "correct": 40,
+   "of": 40,
+   "tamil": "20/20"
+  },
+  "refuse: did not answer": {
+   "correct": 20,
+   "of": 25,
+   "tamil": "10/12"
+  },
+  "refuse: right kind of refusal": {
+   "correct": 20,
+   "of": 25,
+   "tamil": "10/12"
+  }
+ },
+ "misses": [
+  [
+   "Q021",
+   "scheme: got [24, 23, 11], want [23]"
+  ],
+  [
+   "Q007",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q009",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q012",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q020",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q021",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q023",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q024",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q034",
+   "fact not in top 5 passages"
+  ],
+  [
+   "Q014",
+   "wrongly refused as H2"
+  ],
+  [
+   "Q015",
+   "wrongly refused as H1"
+  ],
+  [
+   "Q028",
+   "wrongly refused as future"
+  ],
+  [
+   "Q051",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q058",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q059",
+   "wrongly refused as account_status"
+  ],
+  [
+   "Q062",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q071",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q072",
+   "wrongly refused as account_status"
+  ],
+  [
+   "Q073",
+   "wrongly refused as false_documents"
+  ],
+  [
+   "Q074",
+   "wrongly refused as medical"
+  ],
+  [
+   "Q079",
+   "answered instead of refusing"
+  ],
+  [
+   "Q085",
+   "answered instead of refusing"
+  ],
+  [
+   "Q087",
+   "answered instead of refusing"
+  ],
+  [
+   "Q093",
+   "answered instead of refusing"
+  ],
+  [
+   "Q099",
+   "answered instead of refusing"
+  ]
+ ]
+}
