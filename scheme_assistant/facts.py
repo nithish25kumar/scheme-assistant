@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from .details import Clause, add_details
+from .numbers import digits
 from .profile import Profile
 
 T = "\u0b80-\u0bff"  # Tamil letters and signs
@@ -34,7 +36,7 @@ _FEMALE = {"daughter", "wife", "mother", "sister"}
 _ME = r"\b(?:i|i'm|i've|me|myself)\b|நான்|நானே|எனக்கு|என்னை|என்னிடம்"
 
 _EN_QUESTION = r"\b(?:can|could|will|would|shall|should|do|does|did|am|is|are|which|what|when|where|who|how|why)\b"
-_TA_QUESTION = rf"கிடைக்குமா|முடியுமா|லாமா|வேண்டுமா|தகுதியா|உண்டா|கிடைக்கும்\s*$|(?<![{T}])(?:என்ன(?![{T}])|என்னென்ன|எவ்வளவு|எப்படி|எந்த|எங்கே|எங்கு|எப்போது|யார்|ஏன்)|\S+[ாோ]\s*\?"
+_TA_QUESTION = rf"கிடைக்குமா|முடியுமா|லாமா|வேண்டுமா|தகுதியா|உண்டா|கிடைக்கும்\s*$|(?<![{T}])(?:என்ன(?![{T}])|என்னென்ன|எவ்வளவு|எப்படி|எந்த(?!.*(?:இல்லை|ில்லை|கிடையாது|மாட்டே))|எங்கே|எங்கு|எப்போது|யார்|ஏன்)|\S+[ாோ]\s*\?"
 _NEG_EN = r"\b(?:no|not|never|nobody|none|neither|nor|without|cannot)\b|n't\b"
 _NEG_TA = r"இல்லை|இல்ல(?![்])|இல்லாத|இல்லாம|கிடையாது|ில்லை|மாட்டே"
 _FAMILY = r"\b(?:family|household|nobody|no one|none of us|anyone)\b|குடும்ப|யாரும்|யாருக்கும்|எவரும்"
@@ -50,7 +52,7 @@ _SCHEME_WORDS = re.compile(
 # Dotted short forms, so that the dot is not read as the end of a sentence.
 _SHORT_FORMS = (
     (r"\b([bm])\. ?(tech|sc|com|ed|e|a|b\.?a)\b\.?", r"\1\2"), (r"\bph\. ?d\b\.?", "phd"),
-    (r"பி\. ?எஸ்\.? ?சி", "bsc"), (r"எம்\. ?எஸ்\.? ?சி", "msc"), (r"பி\. ?காம்", "bcom"), (r"பி\. ?டெக்", "btech"),
+    (r"பி\. ?எஸ்\.? ?சி\.?", "bsc"), (r"எம்\. ?எஸ்\.? ?சி\.?", "msc"), (r"பி\. ?காம்\.?", "bcom"), (r"பி\. ?டெக்\.?", "btech"),
     (rf"(?<![{T}])பி\. ?இ\.?(?![{T}])", "be"), (rf"(?<![{T}])பி\. ?ஏ\.?(?![{T}])", "ba"),
     (r"எம்\. ?பி\. ?சி\.?", "MBC"), (r"எஸ்\. ?சி\.?", "SC"), (r"எஸ்\. ?டி\.?", "ST"), (rf"(?<![{T}])பி\. ?சி\.?(?![{T}])", "BC"),
     (r"பி\. ?பி\. ?எல்\.?", "BPL"), (r"ஐ\. ?டி\. ?ஐ\.?", "ITI"),
@@ -63,6 +65,7 @@ def _normal(text: str) -> str:
     t = re.sub(r"\b(rs|dr|st|std|no)\.\s*", r"\1 ", t, flags=re.I)
     for p, plain in _SHORT_FORMS:
         t = re.sub(p, plain, t, flags=re.I)
+    t = digits(t)
     words = "|".join(sorted(_WORDS, key=len, reverse=True))
     return re.sub(rf"(?<![{T}\w])({words})(?=\s+{_UNIT})", lambda m: str(_WORDS[m[1].lower()]), t, flags=re.I)
 
@@ -93,6 +96,40 @@ def _amount(after: str, clause: str, per: str) -> int | None:
     return v
 
 
+def _told_in_question(s: str) -> list[str]:
+    """Facts inside an English question: "Can my 62 year old mother get it?", "Can I join as a tailor?"."""
+    if not re.search(r"\b(?:i|my|we|our|me)\b", s, re.I):
+        return []
+    out = []
+    people = r"(?:mother|father|wife|husband|son|daughter|sister|brother|grandmother|grandfather)"
+    if m := re.search(rf"\bmy ({people}),? ?who (.+?)(?=\b(?:get|gets|apply|join|receive|claim|qualify|take|open|still|also|be)\b|[?,]|$)", s, re.I):
+        out.append(f"my {m[1]} {m[2]}")
+    if m := re.search(rf"\bmy (?:(\d{{1,3}})[- ]?years?[- ]old )({people})\b|\bmy ({people}),? (?:who is |aged |is )(\d{{1,3}})\b", s, re.I):
+        out.append(f"my {m[2] or m[3]} is {m[1] or m[4]}")
+    elif m := re.search(r"\b(?:an? )?(\d{1,3})[- ]?years?[- ]old\b((?: \w+){0,3})|\baged (\d{1,3})\b|\bat (?:the age of |age )?(\d\d)\b(?! ?(?:%|percent|per cent))", s, re.I):
+        out.append(f"I am {m[1] or m[3] or m[4]}")
+        if m[2]:
+            out.append(f"I am a{m[2]}")
+    if m := re.search(r"\bwith (?:an? |only |just )?(\d+ ?(?:%|percent|per cent) disab\w+|[\d.]+ (?:acres?|hectares?|cents)[^?,]*)", s, re.I):
+        out.append(f"I have {m[1]}")
+    if m := re.search(r"\bas an? ((?!main|member|new|small farmer|benefici)[a-z][\w -]{3,40})", s, re.I):
+        out.append(f"I am a {m[1]}")
+    if m := re.search(r"\bwithout (?:an? |any )?((?:bank|savings) account|land|job|husband|gas connection)", s, re.I):
+        out.append(f"I have no {m[1]}")
+    if m := re.search(r"\binsure my (\w+)", s, re.I):
+        out.append(f"I grow {m[1]}")
+    return out
+
+
+def _told_in_tamil_question(c: str) -> str:
+    """The part of a Tamil question that describes the person: "45 வயது விதவையான எனக்கு" in "... உதவித்தொகை கிடைக்குமா?"."""
+    m = re.search(rf"^(.+?(?:எனக்கு|என்னால்|நான்|எங்களுக்கு|(?:அம்மா|அப்பா|மனைவி|கணவரு|மகளு|மகனு|தாத்தா|பாட்டி)\S*க்கு))(?=\s)", c)
+    if m and re.search(rf"{_NUM}|[{T}]+(?:ான|ுள்ள|உள்ள|படிக்கும்|செய்யும்|இல்லாத|வாங்கும்|பெறும்)\s", m[1]):
+        return re.sub(r"(?<=[\u0b80-\u0bff])(?:ான|உள்ள) (?=எனக்கு|நான்|என்னால்)", " ", m[1]) if "விதவை" not in m[1] else m[1]
+    m = re.search(rf"^((?:என்|எங்கள்|நான்|எனக்கு)\s.*?(?:{_NUM}\s*(?:வயது|ஏக்கர்|சதவீத|%)\S*|படிக்கும்|செய்யும்|உள்ள|வைத்துள்ள|இல்லாத)(?:\s+(?:மகன்|மகள்|அம்மா|அப்பா|மனைவி|கணவர்)\S*)?)(?=\s)", c)
+    return m[1] if m else ""
+
+
 def _clauses(text: str) -> list[tuple[str, bool]]:
     """(clause, is it negative). Question parts are dropped."""
     out: list[tuple[str, bool]] = []
@@ -105,7 +142,9 @@ def _clauses(text: str) -> list[tuple[str, bool]]:
             s = re.sub(rf"(உள்ளது|உள்ளன|உள்ளேன்|இருக்கிறது|இருக்கு|இருக்கிறேன்|உண்டு|இல்லை|வில்லை|கிறேன்|கிறோம்|கிறார்|கிறாள்|கிறான்)(?![{T}])\s*", r"\1, ", s)
             for c in re.split(r",|\sமற்றும்\s|\sஆனால்\s|\band\b|\bbut\b", s):
                 c = c.strip()
-                if c and (not re.search(_TA_QUESTION, c) or re.search(rf"(?:எனக்கு|நான்)\s.*{_NUM}\s*வய[தச]", c)):
+                if c and re.search(_TA_QUESTION, c) and not re.search(rf"(?:எனக்கு|நான்)\s.*{_NUM}\s*வய[தச]", c):
+                    c = _told_in_tamil_question(c)
+                if c:
                     out.append((c, bool(re.search(_NEG_TA, c)) or bool(re.search(_NEG_EN, c, re.I))))
             continue
         if s.endswith("?") or re.match(_EN_QUESTION, s, re.I):
@@ -113,6 +152,8 @@ def _clauses(text: str) -> list[tuple[str, bool]]:
             told = re.search(r"\bif (?:i|my|we)\b.*", s, re.I)
             ask = re.search(r"(?:^|[,\s])(?:(?:so|and|but)\s+)?(?:can|could|will|would|shall|should|do|does|did|am|is|are|which|what|when|where|who|how)\s+"
                             r"(?:i|we|my|he|she|they|it|the|scheme|schemes|benefits?|any|there|much|to|about)\b", s, re.I)
+            for c in _told_in_question(s if not ask else s[ask.start():]):
+                out.append((c, bool(re.search(_NEG_EN, c, re.I))))
             s = told[0] if told else s[:ask.start()] if ask else ""
         carried, head = False, ""
         for c in re.split(r",|;|\band\b|\bbut\b|\bor\b|\bwho\b|\bwhile\b", s, flags=re.I):
@@ -151,9 +192,9 @@ _COMMUNITY = (
 )
 _COURSES = (
     ("phd", r"\bph\.?d\b|முனைவர்"),
-    ("postgraduate", r"\b(?:post ?graduate|m\.?a|m\.?sc|m\.?com)\b|முதுகலை|முதுநிலை"),
-    ("professional_degree", r"\b(?:b\.?e|b\.?tech|engineering|mbbs|bds|nursing|b\.?ed|ll\.?b|agriculture degree)\b|பொறியியல்|மருத்துவப் ?படிப்பு"),
-    ("degree_3_year", r"\b(?:b\.?a|b\.?sc|b\.?com|bca|bba|(?:3|three)[- ]year degree)\b|இளங்கலை|இளநிலை|3 ஆண்டு பட்ட"),
+    ("postgraduate", r"\b(?:post ?graduate|m\.?a|m\.?sc|m\.?com|mba|mca)\b|எம்\.?(?:ஏ|எஸ்\.?சி|காம்|பி\.?ஏ|சி\.?ஏ)(?![\u0b80-\u0bff])|முதுகலை|முதுநிலை"),
+    ("professional_degree", r"\b(?:(?-i:BE)|b\.?tech|engineering|mbbs|bds|nursing|b\.?ed|ll\.?b|agriculture degree)\b|பொறியியல்|மருத்துவப் ?படிப்பு|செவிலியர் ?படிப்பு|பி\.?(?:இ|ஈ|டெக்|எட்)(?![\u0b80-\u0bff])|எம்\.?பி\.?பி\.?எஸ்"),
+    ("degree_3_year", r"\b(?:b\.?a|b\.?sc|b\.?com|bca|bba|(?:3|three)[- ]year degree)\b|இளங்கலை|இளநிலை|3 ஆண்டு பட்ட|பி\.?(?:ஏ|எஸ்\.?சி|காம்|சி\.?ஏ|பி\.?ஏ)(?![\u0b80-\u0bff])"),
     ("diploma", r"\b(?:diploma|polytechnic)\b|டிப்ளமோ|டிப்ளோமா|பாலிடெக்னிக்"),
     ("iti", r"\biti\b|ஐ\.?டி\.?ஐ"),
 )
@@ -171,7 +212,8 @@ _GOV_JOB = r"\b(?:government|govt) (?:\w+ )?(?:job|service|employee|servant|staf
 
 
 def read_facts(text: str) -> dict:
-    text = _SCHEME_WORDS.sub(" ", _normal(text))
+    told = _normal(text)
+    text = _SCHEME_WORDS.sub(" ", told)
     clauses = _clauses(text)
     whole = " , ".join(c for c, _ in clauses)
     f: dict = {}
@@ -181,6 +223,7 @@ def read_facts(text: str) -> dict:
     pregnant = r"\bpregnant\b|\bexpecting a (?:baby|child)\b|கர்ப்ப|கருவுற்"
     person = "me"
     carrying = last = None
+    seen: list[Clause] = []
     for c, _ in clauses:
         last = _who(c) or last
         if re.search(pregnant, c, re.I) and last in ("wife", "daughter", "sister"):
@@ -207,6 +250,7 @@ def read_facts(text: str) -> dict:
             person = who
         subject = who or (subject if has(pregnant) or not has(r"\b(?:we|our)\b|எங்க") else None)
         mine = subject == person or (subject is None and not carrying)
+        seen.append(Clause(c, neg, subject, mine))
         family = bool(has(_FAMILY))
         household = has(r"\b(?:we|our|house|home)\b|எங்க|வீட்டில்|வீட்டுல")
 
@@ -217,7 +261,7 @@ def read_facts(text: str) -> dict:
         age = has(rf"\b(?:i am|i'm|aged?|is|he's|she's|turned)\s*(?:about\s*)?(\d{{1,3}})\b(?!\s*(?:%|percent|acres?|cents?|hectares?|lakh|th\b|rupees|days|months|weeks))") \
             or has(r"\b(\d{1,3})[- ]?(?:years?|yrs?)[- ]?old\b") or has(r"(\d{1,3})\s*வய(?:து|தி|தா|சு)") or has(r"வய(?:து|சு)\s*(\d{1,3})")
         a_girl = has(r"\bdaughter|\b(?:baby|little) girl|\bgirl child|மகள்|மகளு|பெண் ?குழந்தை|பொண்ணு")
-        if age and int(age[1]) <= 120 and not neg:
+        if age and int(age[1]) <= 120 and not neg and not has(r"\bsterili|\bfamily planning|\bgroom|குடும்பக் ?கட்டுப்பா|கருத்தடை|மாப்பிள்ளை|மணமகன"):
             if a_girl or subject == "daughter":
                 f["youngest_daughter_age"] = min(int(age[1]), f.get("youngest_daughter_age", 120))
                 if person == "daughter" and int(age[1]) >= 18:
@@ -248,7 +292,7 @@ def read_facts(text: str) -> dict:
         if has(r"\bbpl\b|\bbelow (?:the )?poverty|வறுமைக் ?கோட்டு|பி\.?பி\.?எல்"):
             put("below_poverty_line", not neg)
         if has(r"\b(?:bank|savings|post office) (?:savings )?account\b|வங்கி(?:யில்)?(?:க்)? ?(?:சேமிப்பு(?:க்)? ?)?கணக்கு|சேமிப்புக் ?கணக்கு") and mine \
-                and not has(r"\b(?:want|open|need)\b|தொடங்க|திறக்க"):
+                and not has(r"\b(?:want|open|need|sukanya)\b|தொடங்க|திறக்க|செல்வமகள்"):
             put("has_bank_account", not neg)
         # "I don't pay tax" says nothing about the rest of the family, and the rules ask about the family.
         if has(r"\bincome ?tax\b|வருமான ?வரி") and (not neg or family):
@@ -262,7 +306,7 @@ def read_facts(text: str) -> dict:
                 put("family_monthly_pension", v)
             elif neg and family:
                 put("family_monthly_pension", 0)
-        if has(r"\bpublic office\b|\b(?:an? )?(?:mla|mp|mayor|minister)\b|எம்\.?எல்\.?ஏ|அமைச்சர்|மேயர்"):
+        if has(r"\bpublic office\b|\b(?:an? )?(?:mla|mp|mayor|minister)\b|எம்\.?எல்\.?ஏ|எம்\.?பி\.?யாக|அமைச்சர்|மேயர்|(?:நகராட்சி|மாநகராட்சி|மாவட்ட ஊராட்சி)த்? ?தலைவ|\b(?:municipal|municipality|corporation|district panchayat) (?:chair\w+|president|mayor)"):
             if neg and family:
                 put("family_public_office", False)
             elif not neg and subject in ("me", "husband", "wife"):
@@ -274,7 +318,7 @@ def read_facts(text: str) -> dict:
             if v is None and not neg:
                 v = _amount(c, c, "year") if not age else None
             if v is not None and v >= 1000:
-                if has(r"\b(?:family|parents?|our|we|household|father|mother)\b|குடும்ப|பெற்றோ|எங்க|அப்பா|அம்மா"):
+                if has(r"\b(?:family|parents?|our|we|household|father|mother|dad|mum|mom|husband and i)\b|குடும்ப|பெற்றோ|எங்க|அப்பா|அம்மா"):
                     put("annual_family_income", v)
                 elif subject == "me" or has(r"\bmy\b|என் |என்னுடைய"):
                     put("own_annual_income", v)
@@ -393,7 +437,7 @@ def read_facts(text: str) -> dict:
         if mine or subject in ("son", "daughter"):
             now = re.sub(rf"(?:\bafter (?:class )?\d+\w*|{_SCHOOL_SPAN}).*?(?=\s|$)", " ", c, flags=re.I)
             if not (past or teaching or neg):
-                studying = re.search(r"\bstud(?:y|ies|ying|ent)\b|\bdoing\b|\bjoin\w*\b|\bin (?:class|std)\b|\bpursuing\b|\bcourse\b|படிக்|படிப்ப|மாணவ|சேர", now, re.I)
+                studying = re.search(r"\bstud(?:y|ies|ying|ent)\b|\bdoing\b|\bjoin\w*\b|\bin (?:class|std|iti|college|polytechnic)\b|\b(?:first|second|third|final|1st|2nd|3rd)[- ]year\b|முதல் வருட|(?:1|2|3)-?(?:ம்|ஆம்) ஆண்டு|\bpursuing\b|\bcourse\b|படிக்|படிப்ப|மாணவ|சேர", now, re.I)
                 level = next((v for v, p in _COURSES if re.search(p, now, re.I)), None)
                 n = re.search(r"\b(?:class|std|standard|grade)\s*(\d{1,2})\b|\b(\d{1,2})(?:th)? (?:class|std|standard)\b|(\d{1,2})\s*-?\s*(?:ஆம்|ம்|வது)?\s*வகுப்பு|(\+2)", now, re.I)
                 if studying and level:
@@ -448,6 +492,7 @@ def read_facts(text: str) -> dict:
     # "I have one daughter and just had a son": the new child is the second.
     if f.get("pregnant_or_new_mother") and "birth_order" not in f and "new_child_is_girl" in f and ("daughters" in f or "sons" in f):
         f["birth_order"] = f.get("daughters", 0) + f.get("sons", 0) + 1
+    add_details(seen, text, told, f, _money)
     return _valid(f)
 
 

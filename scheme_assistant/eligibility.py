@@ -6,7 +6,7 @@ from collections import Counter
 from functools import lru_cache
 
 from .engine import Source, check
-from .profile import Profile, question
+from .profile import Profile, question, with_implied
 from .rules import RULES
 from .search import DATA
 
@@ -35,7 +35,7 @@ def _ids(scheme_ids: list[int] | None) -> list[int]:
 
 
 def check_schemes(profile: Profile, scheme_ids: list[int] | None = None) -> list[dict]:
-    out = []
+    profile, out = with_implied(profile), []
     for i in _ids(scheme_ids):
         r, s = check(RULES[i], profile), registry()[i]
         item = {"scheme_id": i, "name_en": s["name_en"], "name_ta": s["name_ta"], "verdict": r["verdict"]}
@@ -57,6 +57,7 @@ def check_schemes(profile: Profile, scheme_ids: list[int] | None = None) -> list
 
 def next_questions(profile: Profile, scheme_ids: list[int] | None = None, limit: int = 5) -> dict:
     """The unknown facts that would settle the most schemes still open."""
+    profile = with_implied(profile)
     results = {i: check(RULES[i], profile) for i in _ids(scheme_ids)}
     still_open = [i for i, r in results.items() if r["verdict"] == "needs more info"]
     count = Counter(f for i in still_open for f in results[i]["missing_facts"])

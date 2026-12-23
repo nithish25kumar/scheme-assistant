@@ -15,7 +15,7 @@
  "Q049": {"course": "class_8", "institution": "kendriya_or_navodaya"},
  "Q050": {"community": "sc", "state": "tamil_nadu", "course": "diploma"},
  "Q051": {"age": 74},
- "Q052": {"age": 35, "has_bank_account": true, "pays_income_tax": true},
+ "Q052": {"age": 35, "has_bank_account": true, "pays_tax_self": true},
  "Q053": {"age": 55, "has_bank_account": true},
  "Q054": {"age": 67, "landless": true, "farm_worker_type": "agricultural_labourer"},
  "Q055": {"community": "mbc", "course": "degree_3_year", "institution": "government", "annual_family_income": 400000},

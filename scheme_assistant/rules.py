@@ -190,7 +190,7 @@ RULES: dict[int, tuple[Rule, ...]] = {
     13: (
         between("age", 18, 40, "Age 18 to 40 when joining", S(APY, "age group of 18 to 40 years")),
         yes("has_bank_account", "Has a bank account", S(APY, "bank account holders")),
-        no("pays_income_tax", "Not an income tax payer", S(APY, "who are not income tax payers")),
+        no("pays_tax_self", "Not an income tax payer", S(APY, "who are not income tax payers")),
     ),
     14: (
         between("age", 18, 50, "Age 18 to 50 when joining", S(INS, "aged 18–50 years")),

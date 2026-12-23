@@ -24,6 +24,7 @@ class Profile(BaseModel):
     community: Literal["sc", "st", "bc", "mbc", "dnc", "other"] | None = _f("Community: SC, ST, BC, MBC, DNC or other", "உங்கள் சமூகப் பிரிவு என்ன (SC, ST, BC, MBC, DNC)?")
     annual_family_income: int | None = _f("Family (or parents') income in rupees a year", "குடும்பத்தின் ஆண்டு வருமானம் எவ்வளவு ரூபாய்?", ge=0)
     below_poverty_line: bool | None = _f("Family is below the poverty line (BPL card or certificate)", "வறுமைக் கோட்டுக்குக் கீழ் உள்ள குடும்பமா (BPL)?")
+    pays_tax_self: bool | None = _f("The person pays income tax", "நீங்கள் வருமான வரி கட்டுகிறீர்களா?")
     has_bank_account: bool | None = _f("Has a savings bank account", "வங்கி சேமிப்புக் கணக்கு உள்ளதா?")
     pays_income_tax: bool | None = _f("Anyone in the family paid income tax last year", "குடும்பத்தில் யாராவது கடந்த ஆண்டு வருமான வரி கட்டினார்களா?")
 
@@ -107,3 +108,33 @@ class Profile(BaseModel):
 def question(field: str) -> dict:
     info = Profile.model_fields[field]
     return {"field": field, "ask_en": info.description, "ask_ta": info.json_schema_extra["ask_ta"]}
+
+
+_AFTER_SCHOOL = {"iti", "diploma", "degree_3_year", "professional_degree", "postgraduate", "phd"}
+
+
+def with_implied(p: Profile) -> Profile:
+    """Adds what the stated facts already settle, so nobody is asked twice. Never changes a stated fact."""
+    known = p.model_dump(exclude_none=True)
+    more: dict = {}
+    if known.get("pays_income_tax") is False:
+        more["pays_tax_self"] = False
+    if known.get("pays_tax_self"):
+        more["pays_income_tax"] = True
+    if known.get("land_acquired") == "before_feb_2019":
+        more["in_land_records_aug_2019"] = True
+    elif known.get("land_acquired") in ("bought_later", "inherited_later"):
+        more["in_land_records_aug_2019"] = False
+    if known.get("own_annual_income"):
+        more["unemployed"] = False
+    if known.get("farms_land") and known.get("owns_farmland") and known.get("land_acres"):
+        more["farm_worker_type"] = "small_farmer"  # the land limit is then checked by its own rule
+    if known.get("course") in ("postgraduate", "phd"):
+        more["first_higher_course"] = False
+    if known.get("course") in _AFTER_SCHOOL and known.get("institution") == "government":
+        more["recognised_tn_college"] = True
+    if known.get("family_government_job"):
+        more["family_government_or_elected"] = True
+    elif known.get("family_government_job") is False and known.get("family_public_office") is False and known.get("family_monthly_pension") == 0:
+        more["family_government_or_elected"] = False
+    return Profile(**{**more, **known})
