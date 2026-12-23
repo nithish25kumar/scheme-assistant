@@ -12,6 +12,7 @@ dependencies = [
   "huggingface-hub>=1",
   "starlette>=1",
   "uvicorn>=0.30",
+  "anthropic>=2.25.0",
 ]
 
 [project.scripts]
