@@ -5,7 +5,7 @@
  {"text": "Can a widow aged 45 get the pension?", "facts": {}},
  {"text": "What is the age limit? Is it 60 years?", "facts": {}},
  {"text": "Do I need an income tax certificate or a government job proof?", "facts": {}},
- {"text": "I don't pay income tax.", "facts": {}},
+ {"text": "I don't pay income tax.", "facts": {"self_pays_income_tax": false}},
  {"text": "No one in my family pays income tax or has a government job.", "facts": {"pays_income_tax": false, "family_government_job": false}},
  {"text": "My wife is 23 and pregnant with our second child. I am 30.", "facts": {"age": 23, "gender": "female", "pregnant_or_new_mother": true, "birth_order": 2}},
  {"text": "I am 30 and my wife is pregnant.", "facts": {"gender": "female", "pregnant_or_new_mother": true}},

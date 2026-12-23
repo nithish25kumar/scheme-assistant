@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 def _f(en: str, ta: str, **kw):
@@ -26,6 +26,8 @@ class Profile(BaseModel):
     below_poverty_line: bool | None = _f("Family is below the poverty line (BPL card or certificate)", "வறுமைக் கோட்டுக்குக் கீழ் உள்ள குடும்பமா (BPL)?")
     has_bank_account: bool | None = _f("Has a savings bank account", "வங்கி சேமிப்புக் கணக்கு உள்ளதா?")
     pays_income_tax: bool | None = _f("Anyone in the family paid income tax last year", "குடும்பத்தில் யாராவது கடந்த ஆண்டு வருமான வரி கட்டினார்களா?")
+
+    self_pays_income_tax: bool | None = _f("This person pays income tax", "நீங்கள் வருமான வரி கட்டுகிறீர்களா?")
 
     # Farming
     owns_farmland: bool | None = _f("Owns cultivable land in their own name", "உங்கள் பெயரில் விவசாய நிலம் உள்ளதா?")
@@ -102,6 +104,15 @@ class Profile(BaseModel):
     electricity_over_3600_units: bool | None = _f("The house uses more than 3,600 units of electricity a year", "வீட்டில் ஆண்டுக்கு 3,600 யூனிட்டுக்கு மேல் மின்சாரம் பயன்படுத்துகிறீர்களா?")
     family_government_or_elected: bool | None = _f("A family member works for the government at any level, draws a government pension, or is an elected representative (village panchayat council members do not count)", "குடும்பத்தில் யாராவது அரசு ஊழியர், அரசு ஓய்வூதியர் அல்லது மக்கள் பிரதிநிதியா (ஊராட்சி மன்ற உறுப்பினர் தவிர)?")
     gst_business_over_50_lakh: bool | None = _f("The family has a GST-paying business with turnover above Rs 50 lakh a year", "குடும்பத்துக்கு ஆண்டுக்கு ரூ.50 லட்சத்துக்கு மேல் வருவாய் உள்ள, ஜிஎஸ்டி கட்டும் தொழில் உள்ளதா?")
+
+    @model_validator(mode="after")
+    def _same_fact_twice(self):
+        """If nobody in the family pays income tax, this person does not. If this person does, someone in the family does."""
+        if self.pays_income_tax is False and self.self_pays_income_tax is None:
+            self.self_pays_income_tax = False
+        elif self.self_pays_income_tax and self.pays_income_tax is None:
+            self.pays_income_tax = True
+        return self
 
 
 def question(field: str) -> dict:

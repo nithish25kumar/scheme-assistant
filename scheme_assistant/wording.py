@@ -18,6 +18,7 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "below_poverty_line": ("Is your family below the poverty line (BPL card or certificate)?", "Below poverty line", "வறுமைக் கோட்டுக்குக் கீழ்"),
     "has_bank_account": ("Do you have a savings account in a bank or post office?", "Savings account", "சேமிப்புக் கணக்கு"),
     "pays_income_tax": ("Did anyone in your family pay income tax last year?", "Income tax in family", "குடும்பத்தில் வருமான வரி"),
+    "self_pays_income_tax": ("Do you pay income tax yourself?", "Pays income tax", "வருமான வரி கட்டுகிறார்"),
     "owns_farmland": ("Do you have farm land in your own name?", "Own farm land", "சொந்த விவசாய நிலம்"),
     "farms_land": ("Do you farm land, your own or leased?", "Farms land", "விவசாயம் செய்கிறார்"),
     "land_acres": ("How many acres of farm land do you have in total?", "Land in acres", "நிலம் (ஏக்கர்)"),

@@ -253,6 +253,8 @@ def read_facts(text: str) -> dict:
         # "I don't pay tax" says nothing about the rest of the family, and the rules ask about the family.
         if has(r"\bincome ?tax\b|வருமான ?வரி") and (not neg or family):
             put("pays_income_tax", not neg)
+        if has(r"\bincome ?tax\b|வருமான ?வரி") and mine and not family and not household:
+            put("self_pays_income_tax", not neg)
         exempt = has(r"\bclass (?:iv|4)\b|\bgroup d\b|நான்காம் ?நிலை")
         if has(_GOV_JOB) and not exempt and (family or household or subject in ("me", "wife", "husband", None) or neg) and (not neg or family):
             put("family_government_job", not neg)
@@ -448,10 +450,10 @@ def read_facts(text: str) -> dict:
     # "I have one daughter and just had a son": the new child is the second.
     if f.get("pregnant_or_new_mother") and "birth_order" not in f and "new_child_is_girl" in f and ("daughters" in f or "sons" in f):
         f["birth_order"] = f.get("daughters", 0) + f.get("sons", 0) + 1
-    return _valid(f)
+    return valid(f)
 
 
-def _valid(facts: dict) -> dict:
+def valid(facts: dict) -> dict:
     """Drop any value outside what the profile allows."""
     good = {}
     for k, v in facts.items():
@@ -500,4 +502,4 @@ def read_answer(field: str, text: str, options: dict[str, tuple[str, str]] | Non
         if v is not None and field in ("annual_family_income", "own_annual_income") and re.search(_MONTHLY, t, re.I):
             v *= 12
         value = v
-    return None if value is None else _valid({field: value}).get(field)
+    return None if value is None else valid({field: value}).get(field)
