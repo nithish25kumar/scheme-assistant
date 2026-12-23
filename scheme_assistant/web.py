@@ -1,6 +1,7 @@
 """The chat page. It serves static files and one JSON endpoint, and calls the MCP server for everything else.
 
 Nothing is stored or logged about a person: their answers travel with each request and stay in their browser.
+With an AI model set up, typed messages also go to that service, and the page says so.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from . import ai
 from .chat import TEXT, Conversation, Turn
 from .search import index
 from .server import mcp
@@ -37,6 +39,13 @@ HEADERS = {
 
 def _problem(code: int, lang: str = "en") -> JSONResponse:
     return JSONResponse({"error": TEXT["error"][lang == "ta"]}, status_code=code)
+
+
+def visitor(request: Request) -> str:
+    """Who to count a message against. Render sits behind Cloudflare, which sets cf-connecting-ip itself.
+    Someone could fake these headers on another host; the daily spending limit holds either way."""
+    h = request.headers
+    return h.get("cf-connecting-ip") or h.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "")
 
 
 async def chat(request: Request) -> JSONResponse:
@@ -58,7 +67,7 @@ async def chat(request: Request) -> JSONResponse:
 
     lang = turn.state.lang
     try:
-        return JSONResponse(await Conversation(call, turn.state).run(turn))
+        return JSONResponse(await Conversation(call, turn.state, request.app.state.reader, visitor(request)).run(turn))
     except ValidationError:  # an answer outside the allowed range, such as an age of 900
         return _problem(400, lang)
     except Exception as e:
@@ -81,6 +90,7 @@ class SafeStatic(StaticFiles):
 async def lifespan(app: Starlette):
     # Load the search model before the first visitor, not during their question.
     await run_in_threadpool(lambda: index().search("PM-KISAN"))
+    app.state.reader = ai.from_env()
     async with Client(mcp) as client:
         app.state.mcp = client
         yield

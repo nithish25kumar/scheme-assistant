@@ -1,8 +1,9 @@
 """The conversation behind the chat page.
 
 It is an MCP client: search, details, eligibility and the next question all come from the four tools
-in server.py. No language model takes part. Fixed patterns read the message, and every sentence
-shown is either written here or quoted from a saved document, so nothing can be made up.
+in server.py. If an AI model is set up (ai.py), it reads the message and finds the words in the official
+document that answer a question. It never decides eligibility, and code checks what it returns. Without
+it, or when it fails, fixed patterns read the message.
 
 The server keeps nothing. The page sends the whole state with each message and gets it back.
 """
@@ -15,9 +16,12 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import ai
 from . import wording as w
+from .eligibility import registry
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
+from .search import index
 
 Call = Callable[[str, dict], Awaitable[dict]]
 Lang = Literal["en", "ta"]
@@ -56,6 +60,8 @@ TEXT = {
                  "எனக்குத் தெரியாது. {name} பெற எப்படி விண்ணப்பிப்பது என்று என்னிடம் உள்ள அதிகாரப்பூர்வ ஆவணங்களில் இல்லை."),
     "closest": ("I can't give an exact answer to that. These are the closest parts of the official documents on {name}. They may not have your answer.",
                 "இதற்குச் சரியான பதிலை என்னால் தர முடியவில்லை. {name} பற்றிய அதிகாரப்பூர்வ ஆவணங்களில் இதற்கு நெருக்கமான பகுதிகள் இவை. உங்கள் பதில் இவற்றில் இல்லாமலும் இருக்கலாம்."),
+    "not_in_documents": ("I don't know. The official documents I have on {name} don't answer that.",
+                         "எனக்குத் தெரியாது. {name} பற்றி என்னிடம் உள்ள அதிகாரப்பூர்வ ஆவணங்களில் இதற்குப் பதில் இல்லை."),
     "error": ("Something went wrong. Please try again.", "ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்."),
 }
 
@@ -122,10 +128,11 @@ def options(field: str) -> dict[str, tuple[str, str]] | None:
 
 
 class Conversation:
-    def __init__(self, call: Call, state: State):
-        self.call, self.s = call, state
+    def __init__(self, call: Call, state: State, reader: ai.Reader | None = None, visitor: str = ""):
+        self.call, self.s, self.reader, self.visitor = call, state, reader, visitor
         self.blocks: list[dict] = []
         self.heard: list[str] = []
+        self.fell_back = False  # the model was asked and could not help
 
     # Wording
     @property
@@ -200,7 +207,7 @@ class Conversation:
 
     def reply(self) -> dict:
         facts = [{"field": f, "label": w.FIELDS[f][1 + self.i], "value": self.fact_text(f, v), "new": f in self.heard} for f, v in self.known().items()]
-        return {"state": self.s.model_dump(exclude_none=True), "facts": facts, "blocks": self.blocks}
+        return {"state": self.s.model_dump(exclude_none=True), "facts": facts, "blocks": self.blocks, "ai": self.reader is not None}
 
     async def message(self, text: str) -> None:
         text = unicodedata.normalize("NFC", text)
@@ -211,7 +218,9 @@ class Conversation:
 
         # An answer to the question just asked
         ask = self.s.asking
-        if ask and not is_question(text) and not re.search(r"(?:\d[ -]?){10,}", text):
+        # A long reply may hold more than the answer, so the model reads it when there is one.
+        short = self.reader is None or len(text.split()) <= 6
+        if ask and short and not is_question(text) and not re.search(r"(?:\d[ -]?){10,}", text):
             if ask in w.GROUPS and re.search(r"^\s*(?:no|none|nobody|no one)\b|இல்லை|யாரும்", text, re.I) and len(text.split()) < 5:
                 self.learn({f: False for f in w.GROUPS[ask][1]})
                 return await self.go_on()
@@ -224,6 +233,13 @@ class Conversation:
                     self.learn({**read_facts(text), ask: got})
                     return await self.go_on()
 
+        if self.reader and await self.guided(text):
+            return
+        await self.by_patterns(text)
+
+    async def by_patterns(self, text: str) -> None:
+        """Reads the message without a model."""
+        ask = self.s.asking
         found = await self.call("search_schemes", {"question": text, "limit": 8})
         refused = found["status"] != "answer"
         broad = bool(_DISCOVER.search(text))
@@ -232,8 +248,7 @@ class Conversation:
             if found["reason"] == "other_topic" and ask:
                 self.say("not_understood")
                 return await self.go_on()
-            self.blocks.append({"type": "refusal", "status": found["status"], "text": found["message_ta" if self.i else "message_en"]})
-            return
+            return self.refuse(found)
         self.learn(facts)
         if broad:
             self.s.focus = []
@@ -250,7 +265,75 @@ class Conversation:
             await self.check_one(ids[0] if found["named"] else await self.most_likely(ids))
         else:
             await self.about(ids[0], kind, found["passages"])
-        self.blocks.append({"type": "also", "schemes": [{"id": s["id"], "name": self.name(s)} for s in found["schemes"][1:3]]})
+        self.also(found["schemes"][1:3])
+
+    def refuse(self, r: dict) -> None:
+        self.blocks.append({"type": "refusal", "status": r["status"], "text": r["message_ta" if self.i else "message_en"]})
+
+    def also(self, schemes: list[dict]) -> None:
+        self.blocks.append({"type": "also", "schemes": [{"id": s["id"], "name": self.name(s)} for s in schemes]})
+
+    async def guided(self, text: str) -> bool:
+        """Lets the model sort the message. False means it could not, and the patterns take over."""
+        if fixed := index().fixed_refusal(text):  # a message with a long number never leaves this server
+            self.refuse(fixed)
+            return True
+        ask, focus = self.s.asking, self.s.focus
+        asked = w.GROUPS[ask][0][0] if ask in w.GROUPS else w.FIELDS[ask][0] if ask in w.FIELDS else None
+        r = await self.reader.read(text, asked, registry()[focus[0]]["name_en"] if len(focus) == 1 and focus[0] in registry() else None, self.visitor)
+        if r is None:
+            self.fell_back = True
+            return False
+        if r.kind == "decline":
+            self.refuse(ai.refusal(r.reason))
+            return True
+        facts = ai.checked_facts(r, text)
+        self.learn(facts)
+        if r.kind == "which_schemes":
+            self.s.focus = []
+            self.situations()
+        elif r.kind in ("details", "unclear"):
+            if not facts:
+                self.say("not_understood")
+            await self.go_on()  # shows the choices of situation when nothing is being checked
+        else:
+            # Without a scheme from the model, the search picks. The model has already judged the topic.
+            ids = r.scheme_ids or index().rank_schemes(text)[:3]
+            if r.kind == "check":
+                chosen = ids[0] if len(ids) == 1 else await self.most_likely(ids)
+                await self.check_one(chosen)
+            else:
+                chosen = await self.answer(text, ids)
+            self.also([registry()[i] for i in ids if i != chosen])
+        return True
+
+    async def answer(self, text: str, ids: list[int]) -> int:
+        """Answers a question in the words of the official document, or says that it is not there."""
+        found = await self.call("search_schemes", {"question": text, "limit": 30, "scheme_ids": ids})
+        passages, kind = found["passages"], aspect(text)
+        got = await self.reader.quote(text, self.s.lang, passages)
+        if not got:
+            if got is None:
+                self.fell_back = True
+                await self.about(ids[0], kind, passages)
+            else:
+                # The lists of papers and steps come from the documents too, and may be all that was wanted.
+                d = self.scheme(await self.call("get_scheme_details", {"scheme_id": ids[0]}))
+                listed = kind == "documents" and d["documents"] or kind == "apply" and d["how"]
+                if not listed:
+                    self.say("not_in_documents", name=d["name"])
+                await self.about(ids[0], kind if listed else "benefit", [])
+            return ids[0]
+        self.blocks.append({"type": "answer", "text": got["answer"], "quotes": [self.quoted(p, words) for words, p in got["quotes"]]})
+        source = got["quotes"][0][1]["scheme_ids"]
+        chosen = next((i for i in ids if i in source), ids[0])
+        await self.about(chosen, kind if kind != "other" else "benefit", [])
+        return chosen
+
+    def quoted(self, p: dict, words: str) -> dict:
+        warning = p.get("warning")
+        return {"text": words, "url": p["source_url"], "page": p["source_page"], "checked": p["date_checked"],
+                "warning": (w.WARNINGS_TA[warning] if self.i else warning) if warning else None}
 
     # Eligibility
     async def most_likely(self, ids: list[int]) -> int:
@@ -351,8 +434,7 @@ class Conversation:
             # Related text is never shown as if it were the answer.
             self.say("closest", name=s["name"])
             own = [p for p in passages if scheme_id in p["scheme_ids"]][:2]
-            block["passages"] = [{"text": p["text"], "url": p["source_url"], "page": p["source_page"], "checked": p["date_checked"],
-                                  "warning": (w.WARNINGS_TA[p["warning"]] if self.i else p["warning"]) if p.get("warning") else None} for p in own]
+            block["passages"] = [self.quoted(p, p["text"]) for p in own]
         self.blocks.append(block)
 
 

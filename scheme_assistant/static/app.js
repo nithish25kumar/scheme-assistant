@@ -4,6 +4,8 @@ const UI = {
   en: {
     title: "Scheme Assistant", notice: "Central and Tamil Nadu schemes. This is not a government website.",
     placeholder: "Type your question or answer", send: "Send", restart: "Start again",
+    privacyAI: "What you type is sent to an outside AI service (Anthropic) to understand it. This page does not save it. Leave out names. Never type your Aadhaar number, bank number or OTP.",
+    answer: "Answer from the official documents", fromAI: "Put into simple words by AI. The quote below is the official text.",
     privacy: "Your answers are not saved. Never type your Aadhaar number, bank number or OTP.",
     known: n => `What I understood (${n})`, knownHelp: "Remove anything that is wrong.", remove: "Remove",
     next: "Continue", unsure: "I don't know", none: "None of these", results: "Show results now",
@@ -23,6 +25,8 @@ const UI = {
   ta: {
     title: "திட்ட உதவியாளர்", notice: "மத்திய, தமிழ்நாடு அரசுத் திட்டங்கள். இது அரசு இணையதளம் அல்ல.",
     placeholder: "கேள்வி அல்லது பதிலை எழுதுங்கள்", send: "அனுப்பு", restart: "மீண்டும் தொடங்கு",
+    privacyAI: "நீங்கள் எழுதுவதைப் புரிந்துகொள்ள, அது வெளி AI சேவைக்கு (Anthropic) அனுப்பப்படும். இந்தப் பக்கம் அதைச் சேமிக்காது. பெயர் எழுத வேண்டாம். ஆதார், வங்கி எண், ஓடிபி எதையும் எழுத வேண்டாம்.",
+    answer: "அதிகாரப்பூர்வ ஆவணங்களிலிருந்து பதில்", fromAI: "எளிய சொற்களில் AI எழுதியது. கீழே உள்ள மேற்கோளே அதிகாரப்பூர்வ வாசகம்.",
     privacy: "உங்கள் பதில்கள் சேமிக்கப்படுவதில்லை. ஆதார், வங்கி எண், ஓடிபி எதையும் எழுத வேண்டாம்.",
     known: n => `நான் புரிந்துகொண்டவை (${n})`, knownHelp: "தவறாக இருப்பதை நீக்குங்கள்.", remove: "நீக்கு",
     next: "தொடர்க", unsure: "தெரியாது", none: "இவை எதுவும் இல்லை", results: "இப்போதே முடிவைக் காட்டு",
@@ -44,7 +48,7 @@ const $ = id => document.getElementById(id);
 const log = $("log");
 const fresh = lang => ({ lang, profile: {}, skipped: [], focus: [] });
 let state = fresh((navigator.language || "").startsWith("ta") ? "ta" : "en");
-let busy = false, lastBlocks = [], turnNo = 0;
+let usesAI = false, busy = false, lastBlocks = [], turnNo = 0;
 const t = () => UI[state.lang];
 
 function el(tag, props = {}, ...kids) {
@@ -114,6 +118,11 @@ const draw = {
     const parts = b.text.split(/((?:https:\/\/)?[a-z0-9.-]+\.(?:gov|nic)\.in)/g);
     return el("div", { class: "box refusal" }, el("p", {}, ...parts.map((p, i) => i % 2 ? link(p.startsWith("https") ? p : `https://${p}`, p) : p)));
   },
+  answer: b => {
+    const u = t();
+    return el("article", { class: "box" }, el("h3", {}, u.answer), b.text ? el("p", {}, b.text) : "", b.text ? el("p", { class: "small" }, u.fromAI) : "",
+      el("h4", {}, u.quoteLang), ...b.quotes.flatMap(p => [p.warning ? el("p", { class: "note" }, p.warning) : "", el("blockquote", {}, `“${p.text}” `, source(p))]));
+  },
   situations: b => {
     const box = tickBoxes(b, "situations", []);
     if (turnNo === 1) box.append(el("p", { class: "small examples" }, t().examples), el("div", { class: "actions" }, ...t().ex.map(x => button(x, "link", () => send({ action: "message", text: x }, x)))));
@@ -168,7 +177,7 @@ const draw = {
 function paint() {
   const u = t();
   document.documentElement.lang = state.lang;
-  $("title").textContent = u.title; $("notice").textContent = u.notice; $("privacy").textContent = u.privacy;
+  $("title").textContent = u.title; $("notice").textContent = u.notice; $("privacy").textContent = usesAI ? u.privacyAI : u.privacy;
   $("restart").textContent = u.restart; $("send").textContent = u.send; $("text").placeholder = u.placeholder; $("text-label").textContent = u.placeholder;
   $("known-help").textContent = u.knownHelp;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
@@ -201,7 +210,7 @@ async function send(turn, shown) {
     log.lastChild.scrollIntoView({ block: "start" });
     return;
   }
-  state = reply.state; lastBlocks = reply.blocks;
+  state = reply.state; usesAI = reply.ai; lastBlocks = reply.blocks;
   paint(); showFacts(reply.facts);
   const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => draw[b.type](b)).filter(Boolean));
   wait.replaceWith(box);
