@@ -31,6 +31,8 @@ _UNIT_TA = r"(?=\s*(?:லட்ச|இலட்ச|ஆயிர|கோடி|ஏ
 def digits(t: str) -> str:
     half = {"one": 1.5, "two": 2.5, "three": 3.5, "four": 4.5}
     t = re.sub(rf"\b({_any(half)}|\d) and a half\b", lambda m: str(half.get(m[1].lower(), 0) or float(m[1]) + 0.5), t, flags=re.I)
+    t = re.sub(r"\ban? (acre|hectare|lakh) and a half\b", r"1.5 \1s", t, flags=re.I)
+    t = re.sub(r"\ba couple of (?=acre|year|month|lakh)", "2 ", t, flags=re.I)
     t = re.sub(r"\bhalf an? (?=acre|lakh|hectare)", "0.5 ", t, flags=re.I)
     t = re.sub(rf"\b({_any(_TENS)})[- ]({_any(_ONES)})\b", lambda m: str(_TENS[m[1].lower()] + _ONES[m[2].lower()]), t, flags=re.I)
     plain = _TENS | _TEENS
