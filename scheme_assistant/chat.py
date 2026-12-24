@@ -19,8 +19,10 @@ from . import voice
 from . import wording as w
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
+from .search import ANY_NAME
 from .sorting import by_facts, personal_yes_no, refuse
 from .spoken import in_english_letters, written
+from .text import tokens
 
 Call = Callable[[str, dict], Awaitable[dict]]
 Lang = Literal["en", "ta"]
@@ -72,7 +74,7 @@ _ASPECTS = (
     ("other", r"\b(?:premium|interest|deadline|last date|withdraw\w*|cancel\w*|stop|leave|penalty|renew\w*|status|expire\w*|fee|pay|days|how (?:soon|long)|when)\b|"
               r"பிரீமிய|வட்டி|கடைசி (?:தேதி|நாள்)|கட்டணம்|எப்போது|எத்தனை நாள்|எவ்வளவு நாள்|கட்ட வேண்டும்|செலுத்த"),
     ("apply", r"\bapply|\bapplication\b|\bregister|\benrol|\bwhere (?:do|can|should)\b|விண்ணப்பி|பதிவு செய்|எங்கே|எங்கு|எப்படி(?:ப்)? (?:சேர|பெற)"),
-    ("who", r"\bwho\b|\beligib|\bqualif|\bage limit\b|\brules?\b|\bconditions?\b|(?<![\u0b80-\u0bff])யார்|தகுதி|விதி|வயது வரம்பு|வருமான வரம்பு"),
+    ("who", r"\bwho\b|\beligib|\bqualif|\bage limit\b|\brules?\b|\bconditions?\b|(?<![\u0b80-\u0bff])யார்|(?<!வருவாய் வழி மற்றும் )தகுதி|விதி|வயது வரம்பு|வருமான வரம்பு"),
     ("benefit", r"\bhow much\b|\bbenefits?\b|\bamount\b|\bwhat (?:is|are|does)\b|\bmoney\b|\btell me\b|\babout\b|\bis there\b|\bwhich scheme\b|எவ்வளவு|என்ன கிடைக்கும்|பணம்|தொகை|பற்றி|என்றால் என்ன|உள்ளதா|உண்டா|எந்தத் திட்ட|திட்டம் எது"),
 )
 _DISCOVER = re.compile(
@@ -83,6 +85,14 @@ _CAN_I = re.compile(
     r"\b(?:can|could|will|would|may|do|does|am|is|are)\s+(?:(?:i|we|he|she|they|it|my|our|a|an|the)\b[\w' -]{0,40}?)?\s*\b(?:get|join|receive|apply|open|take|enrol|qualify|eligible|claim|ask|have|be covered|covered)\b|"
     r"\beligible\b|\bqualify\b|கிடைக்குமா|தகுதியா|தகுதி (?:உண்டா|உள்ளதா|இருக்கிறதா)|தகுதியானவ|பெறலாமா|சேரலாமா|பெற முடியுமா|சேர முடியுமா|தொடங்கலாமா|விண்ணப்பிக்கலாமா|வாங்கலாமா", re.I)
 _HOW = re.compile(r"\b(?:how|what)\b|(?:^|[.?!,]\s*)(?:when|where|which|who)\b|எப்படி|என்ன(?![\u0b80-\u0bff])|எவ்வளவு|எப்போது|எங்கே|(?<![\u0b80-\u0bff])யார்", re.I)
+_HOW_MUCH = re.compile(r"\bhow much\b|\bamount\b|எவ்வளவு", re.I)
+# Words that ask for the amount of a whole scheme. Any other word ("premium", "instalment", "second child") asks about a part of it.
+_PLAIN_WORDS = frozenset(tokens(
+    "how much is the a an of for in from by to does do can will i we you my me get give given gives receive money cash amount rupees rs per each every month monthly year yearly total "
+    "what scheme yojana pension scholarship assistance help benefit under paid pay "
+    "எவ்வளவு பணம் தொகை ரூபாய் காசு கிடைக்கும் தருவார்கள் கொடுப்பார்கள் தரும் வரும் தருகிறார்கள் கிடைக்கிறது மாதம் மாதத்துக்கு மாதத்திற்கு மாதா ஆண்டுக்கு வருடத்துக்கு வருடம் ஆண்டு "
+    "எனக்கு எங்களுக்கு திட்டம் திட்டத்தில் திட்டத்தின் உதவி உதவித்தொகை ஓய்வூதியம் பென்ஷன் என்ன எத்தனை மொத்தம்"))
+_RUPEES = re.compile(r"\bRs ([\d.,]*\d(?: lakh)?)")
 _GREETING = re.compile(r"^\s*(?:hi|hello|hey|help|start|vanakkam|வணக்கம்|உதவி|தொடங்கு)[\s!.]*$", re.I)
 # These refusals come from likeness alone and mean "off topic". They give way when the message plainly
 # asks for a list of schemes or states facts. Every other refusal stands.
@@ -313,11 +323,24 @@ class Conversation:
             if self.blocks[-1]["type"] == "results":  # the verdict replaces a general yes or no
                 self.blocks = [b for b in self.blocks if not (b["type"] == "answer" and re.match(r"(?:Yes|No)\b|ஆம்|இல்லை", b["text"]))]
         else:
+            if kind == "benefit" and _HOW_MUCH.search(text):
+                short = await self.about_amount(text, ids[0], found["answers"])
             if short and not sure and kind == "other":
                 self.say("closest", name=self.name(found["schemes"][0]))
             self.blocks += short
             await self.about(ids[0], "benefit" if short and kind == "other" else kind, found["passages"])
         self.blocks.append({"type": "also", "schemes": [{"id": s["id"], "name": self.name(s)} for s in found["schemes"][1:3]]})
+
+    async def about_amount(self, text: str, scheme_id: int, answers: list[dict]) -> list[dict]:
+        """The short answers to "how much?". When it is asked about the scheme as a whole, only those that give
+        the scheme's own amount are kept: the closest wording can be a website, an age or an income limit."""
+        d = await self.call("get_scheme_details", {"scheme_id": scheme_id})
+        plain = _PLAIN_WORDS | set(tokens(f"{d['name_en']} {d['name_ta']}"))
+        # A Tamil word with another case ending has the same stem, so the stem decides.
+        if any(tokens(word)[-1:] and tokens(word)[-1] not in plain for word in re.sub(rf"(?:{ANY_NAME.pattern})\S*", " ", text, flags=re.I).split()):
+            return [self.short(a) for a in answers]
+        main = _RUPEES.search(d["benefit_en"])
+        return [self.short(a) for a in answers if (main[1] in _RUPEES.findall(a["text_en"]) if main else _RUPEES.search(a["text_en"]))]
 
     async def not_understood(self, ask: str) -> None:
         """Ask once more; after a second reply that can't be read, move on as if it were unknown."""

@@ -55,7 +55,7 @@ _NAMES = {
     22: r"pudhumai penn|புதுமைப் ?பெண்", 23: r"pudhalvan|தமிழ்ப் ?புதல்வ", 25: r"girl child (?:protection|deposit|fixed deposit|scheme)|பெண் குழந்தை(?:கள்)?(?:ப்|த்)? ?(?:பாதுகாப்பு|திட்ட)", 27: r"annan se+r|அண்ணன் ?சீர்",
     26: r"mrmbs|muth?ulakshmi|முத்துலட்சுமி",
 }
-_ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
+ANY_NAME = re.compile("|".join(f"(?:{p})" for p in _NAMES.values()), re.I)
 # Words that belong to one scheme without being its name. They count only when no scheme is named.
 _TOPICS = {
     7: r"^(?=.*\b(?:pregnan\w*|expecting)\b).*\bcentral (?:government|govt)\b",
@@ -175,7 +175,7 @@ class Index:
 
     def answer(self, question: str, scheme: int) -> list[tuple[float, dict]]:
         """The short answers about this scheme, closest first, with how close each is to the question."""
-        bare = _ANY_NAME.sub(" ", question)
+        bare = ANY_NAME.sub(" ", question)
         bare = re.sub(r"\s+", " ", bare).strip()
         rows = [j for j, k in enumerate(self.ask_owner) if scheme in self.answers[k]["schemes"]]
         if len(bare) < 4 or not rows:
