@@ -15,8 +15,8 @@ function browser(voices = []) {
     abort() { this.onerror({ error: "aborted" }); this.onend(); }
   }
   class SpeechSynthesisUtterance { constructor(text) { this.text = text; } }
-  const window = { webkitSpeechRecognition: Recognition, SpeechSynthesisUtterance, speechSynthesis: { getVoices: () => voices, speak: u => spoken.push(u), cancel() {} } };
-  const Voice = vm.runInNewContext(`${code};Voice`, { window, SpeechSynthesisUtterance, navigator: {}, setTimeout, clearTimeout });
+  const window = { webkitSpeechRecognition: Recognition, SpeechSynthesisUtterance, speechSynthesis: { getVoices: () => voices, speak: u => spoken.push(u), cancel() {}, addEventListener() {} } };
+  const Voice = vm.runInNewContext(`${code};Voice`, { window, SpeechSynthesisUtterance, navigator: {}, setTimeout, clearTimeout, Date });
   return { Voice, made, spoken };
 }
 const results = (...texts) => ({ results: texts.map(transcript => [{ transcript }]) });
@@ -63,10 +63,11 @@ test("problems are named", () => {
   }
 });
 
-test("a voice on the device is preferred to an online one", () => {
+test("a voice on the device is preferred to an online one", async () => {
   const { Voice, spoken } = browser([voice("ta-IN", false), voice("ta_LK"), voice("en-US")]);
   assert.equal(Voice.onlineVoice("ta"), false);
   Voice.speak("வணக்கம்.", "ta", () => {});
+  await null;
   assert.equal(spoken[0].voice.lang, "ta_LK");
   assert.equal(browser([voice("en-US")]).Voice.hasVoice("ta"), false);
   assert.equal(browser([voice("ta-IN", false)]).Voice.onlineVoice("ta"), true);
@@ -75,9 +76,9 @@ test("a voice on the device is preferred to an online one", () => {
 test("long text is split without losing words or breaking decimals", () => {
   const { Voice } = browser(), text = "You own 2.5 acres. " + "word ".repeat(80).trim();
   const parts = plain(Voice.pieces(text));
-  assert.equal(parts[0], "You own 2.5 acres.");
+  assert.equal(parts[0], "You own 2.5 acres");
   assert.ok(parts.every(p => p.length <= 150));
-  assert.equal(parts.join(" "), text);
+  assert.equal(parts.join(" "), text.replace("acres.", "acres"));
 });
 
 test("rupee amounts are said as words", () => {
@@ -89,4 +90,23 @@ test("rupee amounts are said as words", () => {
   assert.equal(Voice.sayable("ரூ.2.5 லட்சம் அல்லது", "ta"), "2.5 லட்சம் அல்லது");
   assert.equal(Voice.sayable("மாதம் ₹1,200.", "ta"), "மாதம் 1,200 ரூபாய்.");
   assert.equal(Voice.sayable("₹2 லட்சத்துக்குள்", "ta"), "2 லட்சத்துக்குள்");
+});
+
+test("a voice that skips the Tamil words is noticed, and a real one is not", async () => {
+  for (const [ms, want] of [[300, "unread"], [2500, undefined]]) {
+    const { Voice, spoken } = browser([voice("ta-IN")]), ends = [];
+    const now = Date.now;
+    await Voice.speak("நீங்கள் எந்த ஊரில் வசிக்கிறீர்கள்?", "ta", why => ends.push(why));
+    spoken[0].onstart();
+    Date.now = () => now() + ms;
+    spoken[0].onend();
+    Date.now = now;
+    assert.deepEqual(ends, [want]);
+  }
+});
+
+test("without a Tamil voice nothing is read", async () => {
+  const { Voice, spoken } = browser([voice("en-US")]), ends = [];
+  await Voice.speak("வணக்கம்", "ta", why => ends.push(why));
+  assert.deepEqual([spoken.length, ends], [0, ["unread"]]);
 });

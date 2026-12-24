@@ -70,7 +70,7 @@ const Voice = (() => {
       }
       if (line) out.push(line);
     }
-    return out;
+    return out.map(p => p.replace(/\.$/, ""));  // each piece ends in a pause anyway, and a voice may say "dot"
   }
   function sayable(text, lang) {
     return text.replace(/(?:₹|\bRs\.?|ரூ\.?)\s?(\d[\d,.]*\d|\d)(\s*(?:lakh|crore|thousand|லட்ச|இலட்ச|கோடி|ஆயிர))?/g, (_, n, unit) =>
@@ -80,19 +80,37 @@ const Voice = (() => {
       .replace(/https?:\/\/(www\.)?/g, "");
   }
 
-  function speak(text, lang, onEnd) {
+  // Some browsers fill the list of voices late. Without it, a voice for another language may be used.
+  function voicesReady() {
+    if (voices().length) return Promise.resolve();
+    return new Promise(done => { synth.addEventListener("voiceschanged", done, { once: true }); setTimeout(done, 1500); });
+  }
+
+  // onEnd("unread") means that the voice skipped the words. An English voice given Tamil says only "dot" and
+  // finishes at once; a Tamil voice needs about 70 ms for each letter.
+  async function speak(text, lang, onEnd) {
     stop();
-    const me = playing = { onEnd, parts: [] }, voice = voiceFor(lang), last = () => { if (playing === me) { playing = null; onEnd(); } };
-    me.parts = pieces(sayable(text, lang)).map(p => {  // kept in a list, or some browsers drop them halfway
+    const me = playing = { onEnd, parts: [] };
+    await voicesReady();
+    if (playing !== me) return;
+    const voice = voiceFor(lang), last = why => { if (playing === me) { playing = null; onEnd(why); } };
+    if (!voice && voices().length) return last("unread");
+    me.parts = pieces(sayable(text, lang)).map((p, i, all) => {  // kept in a list, or some browsers drop them halfway
       const u = new SpeechSynthesisUtterance(p);
       u.lang = TAG[lang];
       if (voice) u.voice = voice;
       u.rate = 0.95;
-      u.onerror = last;
+      let began = 0;
+      u.onstart = () => { began = Date.now(); };
+      u.onerror = () => last();
+      u.onend = () => {
+        if (playing !== me) return;
+        const letters = (p.match(/[\u0b80-\u0bff]/g) || []).length;
+        if (letters >= 15 && Date.now() - began < letters * 25) { last("unread"); synth.cancel(); } else if (i === all.length - 1) last();
+      };
       return u;
     });
     if (!me.parts.length) return last();
-    me.parts[me.parts.length - 1].onend = last;
     me.parts.forEach(u => synth.speak(u));
   }
   function stop() {

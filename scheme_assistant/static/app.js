@@ -25,7 +25,7 @@ const UI = {
     agreeNo: "No, I'll type", agreeReadNo: "No",
     silent: "I didn't hear anything. Tap the microphone and speak again.", blocked: "The microphone is blocked. Allow it for this website in your browser settings, or type instead.",
     network: "Your browser can't turn speech into words right now. Check your internet, try Chrome, or type instead.", failed: "Speaking didn't work. Try again, or type instead.",
-    listen: "Listen", stop: "Stop", noVoice: "This device has no English voice. You can add one in its text-to-speech settings.", onScreen: "The details are on the screen.",
+    listen: "Listen", stop: "Stop", noVoice: "This device or browser has no working English voice. You can add one in the device's text-to-speech settings.", onScreen: "The details are on the screen.",
   },
   ta: {
     brand: "திட்ட உதவியாளர்", title: "உங்களுக்கு எந்த அரசுத் திட்டங்கள் கிடைக்கும்?", notice: "மத்திய, தமிழ்நாடு அரசுத் திட்டங்கள். இது அரசு இணையதளம் அல்ல.",
@@ -51,7 +51,7 @@ const UI = {
     agreeNo: "வேண்டாம், எழுதுகிறேன்", agreeReadNo: "வேண்டாம்",
     silent: "எதுவும் கேட்கவில்லை. மைக்கைத் தொட்டு மீண்டும் பேசுங்கள்.", blocked: "மைக் தடுக்கப்பட்டுள்ளது. பிரவுசர் அமைப்புகளில் இந்த இணையதளத்துக்கு அனுமதி கொடுங்கள், அல்லது எழுதுங்கள்.",
     network: "உங்கள் பிரவுசரால் இப்போது பேச்சை எழுத்தாக மாற்ற முடியவில்லை. இணையத்தைப் பாருங்கள், Chrome-இல் முயலுங்கள், அல்லது எழுதுங்கள்.", failed: "பேச்சு வேலை செய்யவில்லை. மீண்டும் முயலுங்கள், அல்லது எழுதுங்கள்.",
-    listen: "கேளுங்கள்", stop: "நிறுத்து", noVoice: "இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை. சாதனத்தின் text-to-speech அமைப்புகளில் சேர்க்கலாம்.", onScreen: "விவரங்கள் திரையில் உள்ளன.",
+    listen: "கேளுங்கள்", stop: "நிறுத்து", noVoice: "இந்தச் சாதனத்தில் அல்லது பிரவுசரில் தமிழ்க் குரல் வேலை செய்யவில்லை. சாதனத்தின் text-to-speech அமைப்புகளில் தமிழ்க் குரலைச் சேர்க்கலாம்.", onScreen: "விவரங்கள் திரையில் உள்ளன.",
   },
 };
 const $ = id => document.getElementById(id);
@@ -281,7 +281,7 @@ function listenButton(blocks) {
     if (!Voice.hasVoice(lang)) return panel(UI[lang].noVoice);
     if (Voice.onlineVoice(lang) && !agreed) return consent(UI[lang].agreeRead, UI[lang].agreeReadYes, UI[lang].agreeReadNo, play);
     Voice.cancel(); panel();
-    Voice.speak(aloud(blocks), lang, () => look(false));
+    Voice.speak(aloud(blocks), lang, why => { look(false); if (why === "unread") panel(UI[lang].noVoice); });
     look(true);
   };
   look(false);
