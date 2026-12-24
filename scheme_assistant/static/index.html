@@ -34,14 +34,20 @@
   <div id="log" role="log" aria-live="polite"></div>
 </main>
 <footer>
+  <div id="voice" hidden>
+    <p id="voice-text" role="status"></p>
+    <div id="voice-actions" class="actions"></div>
+  </div>
   <form id="form" autocomplete="off">
     <label class="hidden" for="text" id="text-label"></label>
     <input id="text" maxlength="500" enterkeyhint="send">
+    <button type="button" id="mic" hidden></button>
     <button type="submit" id="send"></button>
   </form>
   <div class="foot"><span id="privacy"></span> <button type="button" class="link" id="restart"></button></div>
 </footer>
 <noscript>This page needs JavaScript. இந்தப் பக்கத்துக்கு JavaScript தேவை.</noscript>
+<script src="voice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
