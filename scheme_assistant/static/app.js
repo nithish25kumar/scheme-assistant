@@ -47,11 +47,10 @@ const UI = {
     examples: "அல்லது இப்படிக் கேளுங்கள்:", ex: ["நான் 45 வயது விவசாயி, 2 ஏக்கர் நிலம் உள்ளது", "முதியோர் உதவித்தொகை எவ்வளவு?", "இலவச கேஸ் இணைப்பு கிடைக்குமா?"],
     mic: "பேசுங்கள்", micStop: "பேசி முடித்துவிட்டேன்", listening: "கேட்கிறேன். தமிழில் பேசுங்கள்.", cancel: "வேண்டாம்",
     agree: "இந்த இணையதளம் உங்கள் குரலைப் பதிவு செய்யாது. குரலை எழுத்தாக மாற்ற, உங்கள் பிரவுசர் அதை Google, Apple, Microsoft போன்ற அதன் நிறுவனத்துக்கு அனுப்பலாம்.", agreeYes: "சரி, பேசுகிறேன்",
-    agreeRead: "இதைப் படித்துக் காட்ட, உங்கள் பிரவுசர் இந்தப் பதிலை இணையம் வழியாக Google, Microsoft போன்ற அதன் நிறுவனத்துக்கு அனுப்பும்.", agreeReadYes: "சரி, படியுங்கள்",
-    agreeNo: "வேண்டாம், எழுதுகிறேன்", agreeReadNo: "வேண்டாம்",
+    agreeNo: "வேண்டாம், எழுதுகிறேன்",
     silent: "எதுவும் கேட்கவில்லை. மைக்கைத் தொட்டு மீண்டும் பேசுங்கள்.", blocked: "மைக் தடுக்கப்பட்டுள்ளது. பிரவுசர் அமைப்புகளில் இந்த இணையதளத்துக்கு அனுமதி கொடுங்கள், அல்லது எழுதுங்கள்.",
     network: "உங்கள் பிரவுசரால் இப்போது பேச்சை எழுத்தாக மாற்ற முடியவில்லை. இணையத்தைப் பாருங்கள், Chrome-இல் முயலுங்கள், அல்லது எழுதுங்கள்.", failed: "பேச்சு வேலை செய்யவில்லை. மீண்டும் முயலுங்கள், அல்லது எழுதுங்கள்.",
-    listen: "கேளுங்கள்", stop: "நிறுத்து", noVoice: "இந்தச் சாதனத்தில் அல்லது பிரவுசரில் தமிழ்க் குரல் வேலை செய்யவில்லை. சாதனத்தின் text-to-speech அமைப்புகளில் தமிழ்க் குரலைச் சேர்க்கலாம்.", onScreen: "விவரங்கள் திரையில் உள்ளன.",
+    listen: "கேளுங்கள்", stop: "நிறுத்து", onScreen: "விவரங்கள் திரையில் உள்ளன.",
   },
 };
 const $ = id => document.getElementById(id);
@@ -278,10 +277,11 @@ function listenButton(blocks) {
   const lang = state.lang, b = button("", "listen", () => { if (b.classList.contains("on")) { readAloud = false; Voice.stop(); } else { readAloud = true; play(); } });
   const look = on => { b.classList.toggle("on", on); b.replaceChildren(icon("speaker"), on ? UI[lang].stop : UI[lang].listen); };
   const play = () => {
+    Voice.unlock();
     if (!Voice.hasVoice(lang)) return panel(UI[lang].noVoice);
     if (Voice.onlineVoice(lang) && !agreed) return consent(UI[lang].agreeRead, UI[lang].agreeReadYes, UI[lang].agreeReadNo, play);
     Voice.cancel(); panel();
-    Voice.speak(aloud(blocks), lang, why => { look(false); if (why === "unread") panel(UI[lang].noVoice); });
+    Voice.speak(aloud(blocks), lang, why => { look(false); if (why) panel(UI[lang][why]); });
     look(true);
   };
   look(false);
@@ -312,7 +312,7 @@ async function send(turn, shown) {
   state = reply.state; lastBlocks = reply.blocks;
   paint(); showFacts(reply.facts);
   const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => Object.hasOwn(draw, b.type) ? draw[b.type](b) : null).filter(Boolean));
-  const speaker = Voice.canSpeak ? listenButton(reply.blocks) : null;
+  const speaker = Voice.canSpeak(state.lang) ? listenButton(reply.blocks) : null;
   if (speaker) box.prepend(speaker.b);
   wait.replaceWith(box);
   if (first) scrollTo(0, 0); else (shown ? box.previousElementSibling : box).scrollIntoView({ block: "start" });

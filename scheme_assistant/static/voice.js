@@ -1,5 +1,5 @@
 "use strict";
-// Speaking and listening, with the speech features the browser already has. Nothing is recorded here, and no sound
+// Speaking and listening, with the speech features the browser already has, and recordings for Tamil replies. Nothing is recorded here, and no sound
 // goes to our server. A browser may send the sound to its own maker, so app.js asks before the first use.
 const Voice = (() => {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -59,10 +59,14 @@ const Voice = (() => {
     return voices().filter(v => v.lang.toLowerCase().split(/[-_]/)[0].slice(0, 2) === lang).sort((a, b) => score(b) - score(a))[0];
   }
 
+  // scripts/tamil_lines.py splits in the same way, because a recording is found by its exact words.
+  function sentences(text) {
+    return text.replace(/([.?!;:])\s+/g, "$1\n").split("\n").map(x => x.replace(/\s+/g, " ").trim().replace(/\.$/, "")).filter(Boolean);
+  }
   // Long pieces are cut off by some voices, so each sentence is spoken separately.
   function pieces(text, limit = 150) {
     const out = [];
-    for (const sentence of text.replace(/([.?!;:])\s+/g, "$1\n").split("\n")) {
+    for (const sentence of sentences(text)) {
       let line = "";
       for (const word of sentence.split(/\s+/).filter(Boolean)) {
         if (line && line.length + word.length >= limit) { out.push(line); line = ""; }
@@ -70,13 +74,12 @@ const Voice = (() => {
       }
       if (line) out.push(line);
     }
-    return out.map(p => p.replace(/\.$/, ""));  // each piece ends in a pause anyway, and a voice may say "dot"
+    return out;
   }
-  function sayable(text, lang) {
-    return text.replace(/(?:₹|\bRs\.?|ரூ\.?)\s?(\d[\d,.]*\d|\d)(\s*(?:lakh|crore|thousand|லட்ச|இலட்ச|கோடி|ஆயிர))?/g, (_, n, unit) =>
-      lang === "ta" ? (unit ? n + unit : `${n} ரூபாய்`) : `${n}${unit || ""} rupees`)
+  function sayable(text) {
+    return text.replace(/(?:₹|\bRs\.?)\s?(\d[\d,.]*\d|\d)(\s*(?:lakh|crore|thousand))?/g, (_, n, unit) => `${n}${unit || ""} rupees`)
       .replace(/\bType 0\b/g, "Say 0")
-      .replace(/ \/ /g, lang === "ta" ? " அல்லது " : " or ")
+      .replace(/ \/ /g, " or ")
       .replace(/https?:\/\/(www\.)?/g, "");
   }
 
@@ -85,56 +88,74 @@ const Voice = (() => {
     if (voices().length) return Promise.resolve();
     return new Promise(done => { synth.addEventListener("voiceschanged", done, { once: true }); setTimeout(done, 1500); });
   }
-
-  // onEnd("unread") means that the voice skipped the words. An English voice given Tamil says only "dot" and
-  // finishes at once; a Tamil voice needs about 70 ms for each letter.
-  async function speak(text, lang, onEnd) {
-    stop();
-    const me = playing = { onEnd, parts: [] };
+  // Tamil voices are missing or broken on many devices, so every Tamil sentence is a recording on our own site.
+  let player = null, clips = null;
+  const recorded = () => clips = clips || fetch("tamil/clips.json").then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { clips = null; throw e; });
+  async function playClips(text, alive, last) {
+    let files;
+    try { files = await recorded(); } catch (_) { return last("offline"); }
+    const queue = sentences(text).map(x => files[x]).filter(Boolean).map(x => `tamil/${x}.mp3`);
+    const next = () => {
+      if (!alive()) return;
+      if (!queue.length) return last();
+      player.src = queue.shift();
+      if (queue.length) new Audio(queue[0]).preload = "auto";  // so that there is no gap between sentences
+      player.play().catch(() => alive() && last("offline"));
+    };
+    if (!alive()) return;
+    player = player || new Audio();
+    player.onended = next;
+    next();
+  }
+  async function useDeviceVoice(text, lang, me, last) {
     await voicesReady();
     if (playing !== me) return;
-    const voice = voiceFor(lang), last = why => { if (playing === me) { playing = null; onEnd(why); } };
-    if (!voice && voices().length) return last("unread");
-    me.parts = pieces(sayable(text, lang)).map((p, i, all) => {  // kept in a list, or some browsers drop them halfway
+    const voice = voiceFor(lang);
+    me.parts = pieces(sayable(text)).map(p => {  // kept in a list, or some browsers drop them halfway
       const u = new SpeechSynthesisUtterance(p);
       u.lang = TAG[lang];
       if (voice) u.voice = voice;
       u.rate = 0.95;
-      let began = 0;
-      u.onstart = () => { began = Date.now(); };
       u.onerror = () => last();
-      u.onend = () => {
-        if (playing !== me) return;
-        const letters = (p.match(/[\u0b80-\u0bff]/g) || []).length;
-        if (letters >= 15 && Date.now() - began < letters * 25) { last("unread"); synth.cancel(); } else if (i === all.length - 1) last();
-      };
       return u;
     });
     if (!me.parts.length) return last();
+    me.parts[me.parts.length - 1].onend = () => last();
     me.parts.forEach(u => synth.speak(u));
+  }
+
+  // onEnd(problem) runs once.
+  function speak(text, lang, onEnd) {
+    stop();
+    const me = playing = { onEnd, parts: [] }, last = why => { if (playing === me) { playing = null; onEnd(why); } };
+    return lang === "ta" ? playClips(text, () => playing === me, last) : useDeviceVoice(text, lang, me, last);
   }
   function stop() {
     if (!playing) return;
     const { onEnd } = playing;
     playing = null;
-    synth.cancel();
+    if (player) player.pause();
+    if (synth) synth.cancel();
     onEnd();
   }
-  // Safari speaks later only if it has spoken once during a tap.
+  // Safari speaks or plays later only if it has done so once during a tap.
   function unlock() {
-    if (unlocked || !synth || !/^Apple/.test(navigator.vendor || "")) return;
+    if (unlocked || !/^Apple/.test(navigator.vendor || "")) return;
     unlocked = true;
+    player = new Audio("tamil/silence.mp3");
+    player.play().catch(() => {});
+    if (!synth) return;
     const u = new SpeechSynthesisUtterance(" ");
     u.volume = 0;
     synth.speak(u);
   }
 
   return {
-    canListen: Boolean(Recognition), canSpeak: Boolean(synth),
+    canListen: Boolean(Recognition), canSpeak: lang => lang === "ta" || Boolean(synth),
     listening: () => Boolean(current), staysHere: lang => Boolean(local[lang]),
     // An empty list means the browser doesn't say, so it is worth trying.
-    hasVoice: lang => !voices().length || Boolean(voiceFor(lang)),
-    onlineVoice: lang => { const v = voiceFor(lang); return Boolean(v) && !v.localService; },
-    listen, cancel, finish: () => current && current.finish(), speak, stop, unlock, pieces, sayable,
+    hasVoice: lang => lang === "ta" || !voices().length || Boolean(voiceFor(lang)),
+    onlineVoice: lang => { const v = lang !== "ta" && voiceFor(lang); return Boolean(v) && !v.localService; },
+    listen, cancel, finish: () => current && current.finish(), speak, stop, unlock, pieces, sayable, sentences,
   };
 })();

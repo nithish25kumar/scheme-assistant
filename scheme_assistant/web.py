@@ -73,7 +73,7 @@ async def health(_: Request) -> JSONResponse:
 class SafeStatic(StaticFiles):
     async def get_response(self, path, scope):
         response = await super().get_response(path, scope)
-        response.headers.update({**HEADERS, "Cache-Control": "no-cache"})
+        response.headers.update({**HEADERS, "Cache-Control": "public, max-age=31536000, immutable" if path.endswith(".mp3") else "no-cache"})
         return response
 
 
