@@ -36,9 +36,19 @@ Someone asks in Tamil or English, answers short questions and gets each verdict 
 - **Nothing is stored.** Answers stay in the browser tab and travel with each request. Messages are not logged.
 - **Replies:** `replies.py` reads the answer to the question just asked, such as "illa", "3 weeks" or "என் பேர்ல தான்". After two replies it can't read, the app moves on and treats the fact as unknown.
 - **Spoken Tamil:** `spoken.py` turns spoken Tamil ("வயசு", "புருஷன்") and common Tamil typed in English letters ("enakku 65 vayasu") into written Tamil before anything else reads it. Rare spellings are still missed.
+- **Voice:** people can speak and listen in Tamil and English, with the speech features their browser already has (`static/voice.js`), so it costs nothing and needs no key. See [Voice](#voice).
 - **Not covered:** Questions outside the fixed kinds get quoted passages, usually in English.
 
 - **Short answers come first.** `data/answers.json` holds 239 one or two sentence answers in both languages. Each carries the exact words of the document it rests on, and a test checks those words are there.
+
+### Voice
+
+- **Speaking:** the microphone button turns speech into text and sends it. The words are shown, and wrong facts can be removed as usual. `voice.py` reads what speech leaves out: it adds the missing question mark, and lets someone say "farmer", "none" or "show results" instead of tapping.
+- **Listening:** every reply has a Listen button. After someone speaks once, replies are read aloud until they tap Stop. Quotes and links stay on the screen.
+- **Privacy:** the server never gets any sound. Many browsers send speech to their maker, such as Google or Apple, so the page says so and asks first. It uses speech recognition on the device when the browser offers it for that language, and prefers voices on the device.
+- **Limits:** the microphone button is hidden in browsers without speech recognition, such as Firefox. Reading aloud in Tamil needs a Tamil voice on the device. How well a browser hears Tamil has not been measured.
+
+`node --test tests/voice.test.mjs` tests the browser part with a fake microphone and voice.
 
 `python scripts/evaluate_chat.py <test-questions.json>` sends each question through the whole conversation. `eval/results-chat-first-run.json` has the first run and `eval/results-chat.json` the latest. The fact patterns were written after seeing the 100 questions, so neither is an unseen score.
 
