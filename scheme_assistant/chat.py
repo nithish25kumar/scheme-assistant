@@ -15,6 +15,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import voice
 from . import wording as w
 from .facts import T, UNKNOWN, read_answer, read_facts
 from .profile import Profile, question as profile_question
@@ -43,6 +44,7 @@ class Turn(BaseModel):
     value: bool | int | float | str | None = None
     choices: list[str] = Field(default=[], max_length=12)
     scheme_id: int | None = Field(default=None, ge=1, le=99)
+    spoken: bool = False  # the message came from the microphone
 
 
 TEXT = {
@@ -50,6 +52,8 @@ TEXT = {
               "உங்களைப் பற்றிச் சொல்லுங்கள், அல்லது ஒரு திட்டத்தைப் பற்றிக் கேளுங்கள். உங்களுக்குப் பொருந்துவதைத் தேர்ந்தெடுத்தும் தொடங்கலாம்."),
     "situations": ("Which of these fits you, or the person who needs help? Choose all that apply.",
                    "உங்களுக்கு, அல்லது உதவி தேவைப்படுபவருக்கு, எவை பொருந்தும்? பொருந்துவதை எல்லாம் தேர்ந்தெடுங்கள்."),
+    "say_situation": ("Please say what fits you. For example: farmer, student, widow, or above 60.",
+                      "உங்களுக்குப் பொருந்துவதைச் சொல்லுங்கள். உதாரணமாக: விவசாயி, மாணவர், விதவை, 60 வயதுக்கு மேல்."),
     "not_understood": ("I didn't understand that. Please choose an answer, or type it in a few words.",
                        "அது எனக்குப் புரியவில்லை. ஒரு பதிலைத் தேர்ந்தெடுங்கள், அல்லது சில சொற்களில் எழுதுங்கள்."),
     "checking": ("Checking {name}.", "{name}: தகுதியைப் பார்க்கிறேன்."),
@@ -171,7 +175,9 @@ class Conversation:
 
     # One turn
     async def run(self, t: Turn) -> dict:
-        if t.action == "message":
+        if t.action == "message" and t.spoken:
+            await self.spoken(unicodedata.normalize("NFC", t.text.strip()))
+        elif t.action == "message":
             await self.message(t.text.strip())
         elif t.action == "answer":
             field = self.s.asking
@@ -207,6 +213,50 @@ class Conversation:
     def reply(self) -> dict:
         facts = [{"field": f, "label": w.FIELDS[f][1 + self.i], "value": self.fact_text(f, v), "new": f in self.heard} for f, v in self.known().items()]
         return {"state": self.s.model_dump(exclude_none=True), "facts": facts, "blocks": self.blocks}
+
+    async def spoken(self, text: str) -> None:
+        """A message from the microphone. Someone who can't see or tap the tick boxes can say them instead."""
+        ask, on_tick_boxes = self.s.asking, not self.s.asking and not self.s.focus
+        if self.s.focus and voice.wants_results(text):
+            return await self.results()
+        if ask in w.GROUPS:
+            if voice.says_none(text):
+                self.learn({f: False for f in w.GROUPS[ask][1]})
+                return await self.go_on()
+            if voice.doesnt_know(text):
+                self.s.skipped += [f for f in w.GROUPS[ask][1] if getattr(self.s.profile, f) is None]
+                return await self.go_on()
+        if is_question(text) or voice.sounds_like_question(text):
+            return await self.message(voice.with_question_mark(text))
+        if on_tick_boxes and not refuse(written(text)):
+            named = voice.situations(text)
+            if named or voice.goes_on(text):
+                self.s.lang = language(text, self.s.lang)
+                # "Gas connection" names the box "need a gas connection", and "above 60" is not an age of 60.
+                self.learn({k: v for k, v in read_facts(written(text)).items() if k != "household_has_lpg" and not (k == "age" and "elder" in named)})
+                if await self.tick(named):
+                    return
+            # A short statement of fact needs no search, which can mistake it for something to refuse.
+            if not re.search(r"\d{5,}", text) and len(text.split()) <= 6 and (facts := read_facts(written(text))):
+                self.s.lang = language(text, self.s.lang)
+                self.learn(facts)
+                return None if await self.tick([]) else self.situations()
+            if voice.goes_on(text) or voice.says_none(text) or voice.doesnt_know(text):
+                self.say("say_situation")
+                return self.situations()
+        await self.message(text)
+        if on_tick_boxes and self.heard and self.blocks[-1]["type"] == "situations":
+            shown = self.blocks.pop()
+            if not await self.tick([]):
+                self.blocks.append(shown)
+
+    async def tick(self, named: list[str]) -> bool:
+        """Go on with the situations that were said, or that the known facts show."""
+        picked = [k for k, test in _SITUATION_FACTS.items() if k in named or test(self.s.profile)]
+        self.s.focus = sorted({i for k in picked for i in w.SITUATIONS[k]["schemes"]})
+        if picked:
+            await self.go_on()
+        return bool(picked)
 
     async def message(self, text: str) -> None:
         text = unicodedata.normalize("NFC", text)
