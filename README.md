@@ -57,6 +57,8 @@ After changing any Tamil text, run `scripts/record_tamil.py`; a test fails until
 
 To put it online, `Dockerfile` and `render.yaml` are ready for Render. It uses about 310 MB of memory while running.
 
+`netlify.toml` puts the page on Netlify too. Netlify serves the page and the Tamil recordings, and passes each chat request on to the Render server, because it can't run the Python app. Render's free server sleeps after 15 quiet minutes, so the page keeps asking while it wakes up, for up to about two minutes. A copy of this project needs its own server address in `netlify.toml`.
+
 ## How it works
 
 - **Search:** BM25 keywords and multilingual-e5-small embeddings, joined by reciprocal rank. Scheme names in both languages are attached to each passage, so a Tamil question can find an English document.

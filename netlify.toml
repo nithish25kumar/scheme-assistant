@@ -1,0 +1,23 @@
+# Netlify serves the page and the recordings. It can't run the Python app, so chat requests go on to Render.
+[build]
+  publish = "scheme_assistant/static"
+  command = ""
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://scheme-assistant-m9pc.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# The same headers as in web.py.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/tamil/*.mp3"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
