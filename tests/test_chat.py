@@ -1,6 +1,7 @@
 """The conversation, run against the real MCP server in memory."""
 import asyncio
 import json
+import re
 
 import pytest
 from mcp import Client
@@ -159,3 +160,27 @@ def test_professional_courses_are_asked_about_management_seats():
 def test_not_knowing_a_value_is_an_answer():
     r = talk(say("I am a 39 year old widow. Can I get the widow pension?"), say("no income and nobody supports me"), say("there's an old house in my name, I don't know what it's worth"))[-1]
     assert block(r, "results")["more"]
+
+
+AMOUNT = re.compile(r"(?:Rs |ரூ\.)([\d.,]*\d(?: lakh| லட்ச)?)")
+
+
+@pytest.mark.parametrize("scheme", registry().values(), ids=lambda s: str(s["id"]))
+@pytest.mark.parametrize("ask", ["{ta} எவ்வளவு?", "{ta} எவ்வளவு பணம் கிடைக்கும்?", "How much is the {en}?", "How much money does {en} give?"])
+def test_how_much_is_answered_with_the_amount(scheme, ask):
+    r = talk(say(ask.format(ta=scheme["name_ta"].split(" (")[0], en=scheme["name_en"].split(" (")[0])))[0]
+    shown = block(r, "about")
+    assert shown["aspect"] == "benefit" and shown["scheme"]["id"] == scheme["id"]
+    amounts = set(AMOUNT.findall(shown["scheme"]["benefit"]))
+    for b in r["blocks"]:
+        if b["type"] == "answer":
+            assert set(AMOUNT.findall(b["text"])) & amounts if amounts else AMOUNT.search(b["text"])
+
+
+@pytest.mark.parametrize("text, amount", [
+    ("முதியோர் பென்ஷன் எவ்வளவு?", "1,200"), ("PMJJBY premium எவ்வளவு?", "436"), ("செல்வமகள் வட்டி எவ்வளவு?", "7.6%"),
+    ("விதவை உதவித்தொகைக்கு சொத்து வரம்பு எவ்வளவு?", "1 லட்ச"), ("மாத்ரு வந்தனா இரண்டாவது குழந்தைக்கு எவ்வளவு?", "6,000"),
+    ("How much loan does PM Vishwakarma give?", "Rs 1 lakh")])
+def test_how_much_about_one_part_keeps_its_own_answer(text, amount):
+    first = next(b for b in talk(say(text))[0]["blocks"] if b["type"] in ("answer", "about"))
+    assert amount in (first["text"] if first["type"] == "answer" else first["scheme"]["benefit"])
