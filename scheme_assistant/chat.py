@@ -143,7 +143,7 @@ class Conversation:
         return 1 if self.s.lang == "ta" else 0
 
     def say(self, key: str, **kw) -> None:
-        self.blocks.append({"type": "text", "text": TEXT[key][self.i].format(**kw)})
+        self.blocks.append({"type": "text", "key": key, "text": TEXT[key][self.i].format(**kw)})
 
     def name(self, s: dict) -> str:
         return s["name_ta" if self.i else "name_en"]

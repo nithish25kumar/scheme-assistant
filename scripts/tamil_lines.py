@@ -14,7 +14,7 @@ from scheme_assistant.profile import question  # noqa: E402
 
 PACKAGE = ROOT / "scheme_assistant"
 # The words of the page itself that aloud() in app.js can read.
-PAGE_KEYS = ("docs", "noHow", "rules", "onScreen", "yesH", "moreH", "missing", "nothing", "no", "confirm", "guide")
+PAGE_KEYS = ("docs", "noHow", "rules", "onScreen", "yesH", "moreH", "missing", "nothing", "yes", "more", "no", "confirm", "guide")
 
 
 def sentences(text: str) -> list[str]:

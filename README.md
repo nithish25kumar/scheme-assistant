@@ -44,8 +44,8 @@ Someone asks in Tamil or English, answers short questions and gets each verdict 
 ### Voice
 
 - **Speaking:** the microphone button turns speech into text and sends it. The words are shown, and wrong facts can be removed as usual. `voice.py` reads what speech leaves out: it adds the missing question mark, and lets someone say "farmer", "none" or "show results" instead of tapping.
-- **Listening:** every reply has a Listen button. After someone speaks once, replies are read aloud until they tap Stop. Quotes and links stay on the screen.
-- **Tamil voice:** many devices have no working Tamil voice, so all 1,017 Tamil sentences the app can say are recorded in advance (`static/tamil/`, 17 MB). This works because every reply is fixed text. `scripts/say_tamil.py` turns numbers, dates and short forms into Tamil words first. English uses the voice of the browser.
+- **Listening:** every reply has a Listen button that reads all of it. After someone speaks once, the app also reads the heading or question of each new reply by itself, until they tap Stop. Quotes and links stay on the screen.
+- **Tamil voice:** many devices have no working Tamil voice, so all 1,019 Tamil sentences the app can say are recorded in advance (`static/tamil/`, 17 MB). This works because every reply is fixed text. `scripts/say_tamil.py` turns numbers, dates and short forms into Tamil words first. English uses the voice of the browser.
 - **Privacy:** the server never gets any sound. Many browsers send speech to their maker, such as Google or Apple, so the page says so and asks first. It uses speech recognition on the device when the browser offers it for that language, and prefers voices on the device.
 - **Limits:** the microphone button is hidden in browsers without speech recognition, such as Firefox. The recorded voice is computer-made and was checked by speech recognition, not yet by a Tamil listener. How well a browser hears Tamil has not been measured.
 

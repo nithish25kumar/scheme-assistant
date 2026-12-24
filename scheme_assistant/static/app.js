@@ -8,7 +8,7 @@ const UI = {
     known: n => `What I understood (${n})`, knownHelp: "Remove anything that is wrong.", remove: "Remove",
     next: "Continue", unsure: "I don't know", none: "None of these", results: "Show results now",
     open: n => n === 1 ? "1 scheme still to decide" : `${n} schemes still to decide`, wait: "Checking the documents…",
-    yes: "You meet the rules", more: "More details needed", no: "You do not meet the rules",
+    yesN: n => `You meet the published rules for ${n} scheme${n === 1 ? "" : "s"}`, yes: "You meet the rules", more: "More details needed", no: "You do not meet the rules",
     yesH: "You meet the published rules for", moreH: "Not decided yet", noH: n => `Rules not met (${n})`,
     nothing: "No scheme here matches the answers you gave. Your local office may know of others.",
     why: "Why, with the official source", whyNot: "Rule not met", missing: "Still to find out", confirm: "Check this before you apply",
@@ -34,7 +34,7 @@ const UI = {
     known: n => `நான் புரிந்துகொண்டவை (${n})`, knownHelp: "தவறாக இருப்பதை நீக்குங்கள்.", remove: "நீக்கு",
     next: "தொடர்க", unsure: "தெரியாது", none: "இவை எதுவும் இல்லை", results: "இப்போதே முடிவைக் காட்டு",
     open: n => `இன்னும் ${n} திட்டம் பார்க்க வேண்டும்`, wait: "ஆவணங்களைப் பார்க்கிறேன்…",
-    yes: "விதிகள் பொருந்துகின்றன", more: "மேலும் விவரம் தேவை", no: "விதிகள் பொருந்தவில்லை",
+    yesN: () => UI.ta.yesH, yes: "விதிகள் பொருந்துகின்றன", more: "மேலும் விவரம் தேவை", no: "விதிகள் பொருந்தவில்லை",
     yesH: "இந்தத் திட்டங்களின் விதிகள் உங்களுக்குப் பொருந்துகின்றன", moreH: "இன்னும் முடிவாகவில்லை", noH: n => `விதிகள் பொருந்தாதவை (${n})`,
     nothing: "நீங்கள் சொன்ன விவரங்களுக்கு இங்குள்ள எந்தத் திட்டமும் பொருந்தவில்லை. உள்ளூர் அலுவலகத்தில் வேறு திட்டங்களைக் கேளுங்கள்.",
     why: "காரணமும் அதிகாரப்பூர்வ ஆதாரமும்", whyNot: "பொருந்தாத விதி", missing: "இன்னும் தெரிய வேண்டியவை", confirm: "விண்ணப்பிக்கும் முன் உறுதி செய்யுங்கள்",
@@ -191,7 +191,22 @@ const draw = {
   },
 };
 
-// What is read aloud: the reply itself, without the quotes and links that are on the screen.
+// What is read aloud by itself after a message: only the question or the heading. The rest is on the screen to read and tap.
+function heading(blocks) {
+  const u = t(), find = (...types) => blocks.find(b => types.includes(b.type));
+  const refusal = find("refusal"), asked = find("question", "family", "situations"), results = find("results"), answer = find("answer"), about = find("about");
+  const said = blocks.find(b => b.type === "text" && b.key !== "hello" && b.key !== "checking");
+  if (refusal) return asSentences([refusal.text]);  // it may hold a helpline number, so none of it is left out
+  if (asked) return asSentences(said ? [said.text, ...(said.key === "say_situation" ? [] : [asked.text])] : [asked.text]);
+  if (results) {
+    const { eligible, more, no, single } = results;
+    if (single) return asSentences([[eligible, u.yes], [more, u.more], [no, u.no]].flatMap(([schemes, verdict]) => schemes.flatMap(s => [s.name, verdict])));
+    return asSentences([eligible.length ? u.yesN(eligible.length) : more.length ? u.moreH : u.nothing]);
+  }
+  if (said) return asSentences(Voice.sentences(said.text).slice(0, 2));
+  return asSentences(about ? [about.scheme.name] : answer ? [answer.text] : []);
+}
+// What the Listen button reads: the reply itself, without the quotes and links that are on the screen.
 function aloud(blocks) {
   const u = t(), answered = blocks.some(b => b.type === "answer");
   const asks = b => [b.text, ...(b.options.some(o => o.key === "yes") ? [] : b.options.map(o => o.label))];
@@ -213,9 +228,10 @@ function aloud(blocks) {
       ];
     },
   };
-  // Every part ends as a sentence, so that the voice pauses between them.
-  return blocks.flatMap(b => Object.hasOwn(parts, b.type) ? parts[b.type](b) : []).map(x => /[.?!:]$/.test(x.trim()) ? x.trim() : `${x.trim()}.`).join("\n");
+  return asSentences(blocks.flatMap(b => Object.hasOwn(parts, b.type) ? parts[b.type](b) : []));
 }
+// Every part ends as a sentence, so that the voice pauses between them.
+const asSentences = parts => parts.map(x => /[.?!:]$/.test(x.trim()) ? x.trim() : `${x.trim()}.`).join("\n");
 
 function paint() {
   const u = t();
@@ -238,7 +254,8 @@ function showFacts(facts) {
 }
 
 const hold = on => { busy = $("send").disabled = $("mic").disabled = on; };
-// Voice. Replies are read aloud from the first time someone speaks or taps Listen, until they tap Stop.
+// Voice. The heading of each reply is read aloud from the first time someone speaks or taps Listen, until they tap Stop.
+// Listen reads the whole reply.
 let agreed = false, readAloud = false;
 function micLooks(on) {
   $("mic").replaceChildren(icon("mic"));
@@ -274,14 +291,14 @@ function listen() {
   });
 }
 function listenButton(blocks) {
-  const lang = state.lang, b = button("", "listen", () => { if (b.classList.contains("on")) { readAloud = false; Voice.stop(); } else { readAloud = true; play(); } });
+  const lang = state.lang, b = button("", "listen", () => { if (b.classList.contains("on")) { readAloud = false; Voice.stop(); } else { readAloud = true; play(aloud(blocks)); } });
   const look = on => { b.classList.toggle("on", on); b.replaceChildren(icon("speaker"), on ? UI[lang].stop : UI[lang].listen); };
-  const play = () => {
+  const play = text => {
     Voice.unlock();
     if (!Voice.hasVoice(lang)) return panel(UI[lang].noVoice);
-    if (Voice.onlineVoice(lang) && !agreed) return consent(UI[lang].agreeRead, UI[lang].agreeReadYes, UI[lang].agreeReadNo, play);
+    if (Voice.onlineVoice(lang) && !agreed) return consent(UI[lang].agreeRead, UI[lang].agreeReadYes, UI[lang].agreeReadNo, () => play(text));
     Voice.cancel(); panel();
-    Voice.speak(aloud(blocks), lang, why => { look(false); if (why) panel(UI[lang][why]); });
+    Voice.speak(text, lang, why => { look(false); if (why) panel(UI[lang][why]); });
     look(true);
   };
   look(false);
@@ -317,7 +334,7 @@ async function send(turn, shown) {
   wait.replaceWith(box);
   if (first) scrollTo(0, 0); else (shown ? box.previousElementSibling : box).scrollIntoView({ block: "start" });
   hold(false);
-  if (speaker && readAloud) speaker.play();
+  if (speaker && readAloud) speaker.play(heading(reply.blocks));
 }
 
 $("mic").hidden = !Voice.canListen;
