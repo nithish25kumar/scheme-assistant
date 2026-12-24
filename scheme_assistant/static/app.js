@@ -7,7 +7,7 @@ const UI = {
     privacy: "Your answers are not saved. Never type or say your Aadhaar number, bank number or OTP.",
     known: n => `What I understood (${n})`, knownHelp: "Remove anything that is wrong.", remove: "Remove",
     next: "Continue", unsure: "I don't know", none: "None of these", results: "Show results now",
-    open: n => n === 1 ? "1 scheme still to decide" : `${n} schemes still to decide`, wait: "Checking the documents…",
+    open: n => n === 1 ? "1 scheme still to decide" : `${n} schemes still to decide`, wait: "Checking the documents…", waking: "Starting up. The first reply can take about a minute.",
     yesN: n => `You meet the published rules for ${n} scheme${n === 1 ? "" : "s"}`, yes: "You meet the rules", more: "More details needed", no: "You do not meet the rules",
     yesH: "You meet the published rules for", moreH: "Not decided yet", noH: n => `Rules not met (${n})`,
     nothing: "No scheme here matches the answers you gave. Your local office may know of others.",
@@ -33,7 +33,7 @@ const UI = {
     privacy: "உங்கள் பதில்கள் சேமிக்கப்படுவதில்லை. ஆதார், வங்கி எண், ஓடிபி எதையும் எழுதவோ சொல்லவோ வேண்டாம்.",
     known: n => `நான் புரிந்துகொண்டவை (${n})`, knownHelp: "தவறாக இருப்பதை நீக்குங்கள்.", remove: "நீக்கு",
     next: "தொடர்க", unsure: "தெரியாது", none: "இவை எதுவும் இல்லை", results: "இப்போதே முடிவைக் காட்டு",
-    open: n => `இன்னும் ${n} திட்டம் பார்க்க வேண்டும்`, wait: "ஆவணங்களைப் பார்க்கிறேன்…",
+    open: n => `இன்னும் ${n} திட்டம் பார்க்க வேண்டும்`, wait: "ஆவணங்களைப் பார்க்கிறேன்…", waking: "தொடங்குகிறது. முதல் பதிலுக்கு ஒரு நிமிடம் வரை ஆகலாம்.",
     yesN: () => UI.ta.yesH, yes: "விதிகள் பொருந்துகின்றன", more: "மேலும் விவரம் தேவை", no: "விதிகள் பொருந்தவில்லை",
     yesH: "இந்தத் திட்டங்களின் விதிகள் உங்களுக்குப் பொருந்துகின்றன", moreH: "இன்னும் முடிவாகவில்லை", noH: n => `விதிகள் பொருந்தாதவை (${n})`,
     nothing: "நீங்கள் சொன்ன விவரங்களுக்கு இங்குள்ள எந்தத் திட்டமும் பொருந்தவில்லை. உள்ளூர் அலுவலகத்தில் வேறு திட்டங்களைக் கேளுங்கள்.",
@@ -305,6 +305,17 @@ function listenButton(blocks) {
   return { b, play };
 }
 
+// The free server sleeps when nobody uses it, and Netlify gives up on a request after 26 seconds, before the server is awake.
+// Asking again is safe, because the server keeps nothing between requests.
+async function ask(body) {
+  const giveUp = Date.now() + 90000;
+  for (;;) {
+    const r = await fetch("api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    if (![502, 503, 504].includes(r.status) || Date.now() > giveUp) return r;
+    await new Promise(next => setTimeout(next, 2000));
+  }
+}
+
 async function send(turn, shown) {
   if (busy) return;
   hush(); hold(true); turnNo += 1;
@@ -315,17 +326,20 @@ async function send(turn, shown) {
   const wait = el("div", { class: "box small" }, t().wait);
   log.append(wait);
   if (!first) wait.scrollIntoView({ block: "end" });
+  const slow = setTimeout(() => wait.replaceChildren(t().waking), 8000);
   let reply;
   try {
-    const r = await fetch("api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...turn, state }) });
+    const r = await ask(JSON.stringify({ ...turn, state }));
     reply = await r.json();
     if (!r.ok) throw Object.assign(new Error(), { shown: reply.error });
   } catch (e) {
+    clearTimeout(slow);
     hold(false);
     wait.replaceWith(el("div", { class: "turn" }, el("div", { class: "box refusal" }, el("p", {}, e.shown || t().offline), button(t().tryAgain, "main", () => send(turn, null)))));
     if (first) turnNo = 0; else log.lastChild.scrollIntoView({ block: "start" });
     return;
   }
+  clearTimeout(slow);
   state = reply.state; lastBlocks = reply.blocks;
   paint(); showFacts(reply.facts);
   const box = el("div", { class: "turn stack" }, ...reply.blocks.map(b => Object.hasOwn(draw, b.type) ? draw[b.type](b) : null).filter(Boolean));
